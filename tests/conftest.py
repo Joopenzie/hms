@@ -8,9 +8,9 @@ the CORRECT behaviour; they turn green when the bug is fixed.
 The database redirection happens earlier, in the ``legacy_harness`` plugin
 (see its docstring for why it cannot live in a fixture). Here:
 
-* each test gets its own copy of the template database;
-* the module-level shared state in ``Routes.py`` (finding F4) is reset before
-  each test, because it would otherwise leak from one test into the next.
+* each test gets its own copy of the template database. (Until #10 the
+  module-level shared state in ``Routes.py``, finding F4, also had to be reset
+  here; per-user state now lives in each client's session.)
 """
 import shutil
 import sqlite3
@@ -46,8 +46,6 @@ def db_path(tmp_path) -> Path:
 def app(legacy, db_path):
     legacy_harness.point_engine_at(db_path)
     legacy["db"].session.remove()
-    routes = legacy["routes"]
-    routes.pid, routes.issue_med, routes.add_test = 0, None, None
     yield legacy["app"]
     legacy["db"].session.remove()
     legacy_harness.point_engine_at(legacy_harness.template_path())

@@ -1,0 +1,12 @@
+# Mutation smoke test after #10 (refactored Routes.py, commit c31ef8c)
+# command: bash scripts/mutation_smoke.sh <python>
+# date: 2026-12-15 17:00 +0500
+# (git CRLF warnings removed)
+
+KILLED    billing: general ward rate 2000 -> 2001
+KILLED    pharmacy: stock not decremented
+KILLED    update: address not saved
+KILLED    discharge: wrong status value
+KILLED    access: pharmacy page open to desk role
+KILLED    login: password not checked
+killed=6 survived=0 skipped=0

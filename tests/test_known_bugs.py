@@ -11,10 +11,20 @@ import pytest
 from helpers import flashes, login
 
 
-# --- F4: module-level shared state (issue #10) --------------------------------
+# --- F4: module-level shared state. FIXED in #10: per-user state lives in the session ---
 
 
-@pytest.mark.xfail(reason="F4: selected patient is a module global shared by all users (#10)", strict=True)
+def test_views_hold_no_module_level_state():
+    """Regression guard for F4: no view may keep per-user data in a module global."""
+    import ast
+    import inspect
+
+    from hms import Routes
+
+    tree = ast.parse(inspect.getsource(Routes))
+    assert not [node.lineno for node in ast.walk(tree) if isinstance(node, ast.Global)]
+
+
 def test_two_desk_users_update_their_own_patients(make_client, query):
     user1, user2 = make_client(), make_client()
     login(user1, "desk")
@@ -32,7 +42,6 @@ def test_two_desk_users_update_their_own_patients(make_client, query):
     assert query("SELECT name FROM patient_details WHERE id = 2") == [("Bob",)]
 
 
-@pytest.mark.xfail(reason="F4: medicine cart and patient are module globals (#10)", strict=True)
 def test_two_pharmacists_issue_medicine_to_their_own_patients(make_client, query):
     user1, user2 = make_client(), make_client()
     login(user1, "pharmacy")
@@ -46,7 +55,6 @@ def test_two_pharmacists_issue_medicine_to_their_own_patients(make_client, query
     assert query("SELECT patient_id, medicine_id, medicine_quantity FROM patient__medicine") == [(1, 1, 5)]
 
 
-@pytest.mark.xfail(reason="F4: one user's cart is visible to another user (#10)", strict=True)
 def test_medicine_cart_is_private(make_client):
     user1, user2 = make_client(), make_client()
     login(user1, "pharmacy")
@@ -58,7 +66,6 @@ def test_medicine_cart_is_private(make_client):
     assert "<td>Amoxicillin</td>" not in user2.get("/IssueMedicine").get_data(as_text=True)
 
 
-@pytest.mark.xfail(reason="F4: diagnostics cart is a module global (#10)", strict=True)
 def test_two_diagnostic_users_record_tests_for_their_own_patients(make_client, query):
     query("INSERT INTO user_store (login, password) VALUES ('diag0002@D', 'Diag@5678D')")
     user1, user2 = make_client(), make_client()
