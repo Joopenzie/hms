@@ -107,11 +107,11 @@ Demo accounts are created by `flask seed-demo` (see Installation): `demo0001@A`
 (registration desk), `demo0001@P` (pharmacy), `demo0001@D` (diagnostics).
 Passwords are not published here.
 
-*Note While creating new login credentials please set the ending character with accordance to the role of the stakeholder.*
-
-    * Admission Desk Executive/Registration Desk executive: A
-    * Pharmacist: P
-    * Diagnostic Executive: D
+*Note:* the role is stored in the `role` column of `user_store`
+(`registration_desk_executive`, `pharmacy_executive` or `diagnostic_executive`);
+the last character of the login no longer decides it. A database created by the
+legacy version is upgraded once with `flask upgrade-db` (it backs up the file,
+adds the column, maps the old A/P/D suffixes and hashes plaintext passwords).
 
 
 <!-- CONTRIBUTING -->
