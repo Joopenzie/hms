@@ -24,7 +24,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from helpers import DIAGNOSES, MEDICINES, PATIENTS, TODAY, USERS
+from helpers import DIAGNOSES, MEDICINES, PATIENTS, TODAY, USERS, hashed
 
 REPO_DIR = Path(__file__).resolve().parents[1]
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -37,7 +37,10 @@ def build_database(path: Path) -> None:
     conn = sqlite3.connect(path)
     try:
         conn.executescript((FIXTURES / "legacy_schema.sql").read_text(encoding="utf-8"))
-        conn.executemany("INSERT INTO user_store (login, password) VALUES (?, ?)", list(USERS.values()))
+        conn.executemany(  # the app stores hashes since #11
+            "INSERT INTO user_store (login, password) VALUES (?, ?)",
+            [(login, hashed(password)) for login, password in USERS.values()],
+        )
         conn.executemany(
             "INSERT INTO medicine (id, medicine_name, medicine_amount, medicine_quantity) VALUES (?, ?, ?, ?)",
             MEDICINES,

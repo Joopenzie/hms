@@ -2,6 +2,8 @@
 import datetime
 import re
 
+from werkzeug.security import generate_password_hash
+
 # Passwords satisfy the legacy login validator (pass_val): exactly 10 characters,
 # at least one digit, one special character and one upper-case letter.
 USERS = {
@@ -26,6 +28,11 @@ PATIENTS = [  # id, name, age, ssn, admitted (days ago), bed, address, city, sta
     (2, "Bob", 55, "100000002", 10, "single room", "Park road 2", "Pune", "Maharashtra", "Admitted"),
     (3, "Carol", 30, "100000003", 5, "Semi sharing", "Lake view 3", "Delhi", "Delhi", "Discharged"),
 ]
+
+
+def hashed(password):
+    """What the application stores for ``password`` (issue #11)."""
+    return generate_password_hash(password)
 
 
 def login(client, role):
