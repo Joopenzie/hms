@@ -1,0 +1,8 @@
+# #21: the report PDF builds with pandoc
+# Command: bash scripts/build_report.sh
+image: pandoc/latex@sha256:8077a199a829a05e19b61a0de7e447eb797e2edbec925412dfc9694d1aaeb4dd
+pandoc: pandoc 3.14
+source: docs/report/report.md at 315f2c5 + working tree
+
+built docs/report/report.pdf (84378 bytes)
+pages: 10  (counted with pypdf)
