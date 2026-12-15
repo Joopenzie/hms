@@ -77,28 +77,37 @@ def init_db():
 def seed_demo():
     """Create demo users and a demo catalogue; print generated passwords once."""
     for login, env_var, role in DEMO_USERS:
-        if UserStore.query.filter_by(login=login).first():
-            click.echo("%s exists, password unchanged" % login)
-            continue
-        password = os.environ.get(env_var, "")
-        if password and not password_is_valid(password):
-            raise click.ClickException(
-                "%s must be 10 characters with a digit, an uppercase letter and a symbol" % env_var)
-        generated = not password
-        password = password or generate_password()
-        user = UserStore(login=login, role=role)
-        user.set_password(password)
-        db.session.add(user)
-        click.echo("%s created, password %s" % (
-            login, password + "  (generated, shown once)" if generated else "from " + env_var))
+        _seed_user(login, env_var, role)
+    _seed_catalogue()
+    db.session.commit()
+    click.echo("Demo catalogue: %d medicines, %d tests" % (Medicine.query.count(), Diagnosis.query.count()))
+
+
+def _seed_user(login, env_var, role):
+    if UserStore.query.filter_by(login=login).first():
+        click.echo("%s exists, password unchanged" % login)
+        return
+    password = os.environ.get(env_var, "")
+    if password and not password_is_valid(password):
+        raise click.ClickException(
+            "%s must be 10 characters with a digit, an uppercase letter and a symbol" % env_var)
+    source = "from " + env_var
+    if not password:
+        password = generate_password()
+        source = password + "  (generated, shown once)"
+    user = UserStore(login=login, role=role)
+    user.set_password(password)
+    db.session.add(user)
+    click.echo("%s created, password %s" % (login, source))
+
+
+def _seed_catalogue():
     for name, price, stock in DEMO_MEDICINES:
         if not Medicine.query.filter_by(medicine_name=name).first():
             db.session.add(Medicine(medicine_name=name, medicine_amount=price, medicine_quantity=stock))
     for name, price in DEMO_TESTS:
         if not Diagnosis.query.filter_by(test_name=name).first():
             db.session.add(Diagnosis(test_name=name, test_amount=price))
-    db.session.commit()
-    click.echo("Demo catalogue: %d medicines, %d tests" % (Medicine.query.count(), Diagnosis.query.count()))
 
 
 # A werkzeug hash: "pbkdf2:sha256:<iterations>$<salt>$<hex>" (Werkzeug 1.x default)
@@ -138,34 +147,49 @@ def upgrade_db():
     Idempotent: when nothing needs changing, no backup is made and the file is
     not touched.
     """
+    has_role, rows = _read_users()
+    plaintext, to_assign, without_role = _plan_upgrade(rows)
+    if has_role and not plaintext and not to_assign:
+        click.echo("nothing to upgrade")
+    else:
+        _backup()
+        _apply_upgrade(has_role, to_assign, plaintext)
+        click.echo("%d role(s) assigned from the legacy login suffix" % len(to_assign))
+    click.echo("%d password(s) hashed, %d already hashed" % (len(plaintext), len(rows) - len(plaintext)))
+    if without_role:
+        click.echo("%d user(s) without a role: %s" % (len(without_role), ", ".join(without_role)))
+
+
+def _read_users():
+    """Return (has_role_column, [(id, login, password, role or None), ...])."""
     # SQLAlchemy 2.0 style: explicit connections and text() for raw SQL (#15).
     with db.engine.connect() as conn:
         columns = {row[1] for row in conn.execute(text("PRAGMA table_info(user_store)"))}
         has_role = "role" in columns
         rows = conn.execute(text(
             "SELECT id, login, password, %s FROM user_store ORDER BY id" % ("role" if has_role else "NULL"))).fetchall()
+    return has_role, rows
+
+
+def _plan_upgrade(rows):
+    """Split users into (plaintext passwords, roles to assign, users left without a role)."""
     plaintext = [(uid, pw) for uid, _, pw, _ in rows if not is_password_hash(pw)]
     to_assign = [(uid, LEGACY_SUFFIX_ROLE[login[-1:]]) for uid, login, _, role in rows
                  if role is None and login[-1:] in LEGACY_SUFFIX_ROLE]
     without_role = [login for _, login, _, role in rows if role is None and login[-1:] not in LEGACY_SUFFIX_ROLE]
+    return plaintext, to_assign, without_role
 
-    if has_role and not plaintext and not to_assign:
-        click.echo("nothing to upgrade")
-    else:
-        _backup()
-        with db.engine.begin() as conn:  # one transaction
-            if not has_role:
-                conn.execute(text("ALTER TABLE user_store ADD COLUMN role VARCHAR(32)"))
-                click.echo("role column added")
-            for uid, role in to_assign:
-                conn.execute(text("UPDATE user_store SET role = :role WHERE id = :id"), {"role": role, "id": uid})
-            for uid, password in plaintext:
-                conn.execute(text("UPDATE user_store SET password = :password WHERE id = :id"),
-                             {"password": generate_password_hash(password), "id": uid})
-        click.echo("%d role(s) assigned from the legacy login suffix" % len(to_assign))
-    click.echo("%d password(s) hashed, %d already hashed" % (len(plaintext), len(rows) - len(plaintext)))
-    if without_role:
-        click.echo("%d user(s) without a role: %s" % (len(without_role), ", ".join(without_role)))
+
+def _apply_upgrade(has_role, to_assign, plaintext):
+    with db.engine.begin() as conn:  # one transaction
+        if not has_role:
+            conn.execute(text("ALTER TABLE user_store ADD COLUMN role VARCHAR(32)"))
+            click.echo("role column added")
+        for uid, role in to_assign:
+            conn.execute(text("UPDATE user_store SET role = :role WHERE id = :id"), {"role": role, "id": uid})
+        for uid, password in plaintext:
+            conn.execute(text("UPDATE user_store SET password = :password WHERE id = :id"),
+                         {"password": generate_password_hash(password), "id": uid})
 
 
 @click.command("migrate-passwords")
