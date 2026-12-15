@@ -1,6 +1,7 @@
 # Development and test dependencies (runtime pins come from requirements.txt).
-# Versions are the newest that still support Python 3.8, so the same set works on
-# the legacy baseline interpreter and on the target Python.
+# Tool versions are the newest that still support Python 3.8, so the same set ran
+# on the legacy baseline (3.8) and runs on the target (3.12, since #15): before and
+# after metrics come from identical tools.
 -r requirements.txt
 -r requirements-metrics.txt
 pytest==8.3.5

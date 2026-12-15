@@ -1,0 +1,40 @@
+# Upgrade step: 4 Flask 3 + Flask-SQLAlchemy 3 + SQLAlchemy 2
+# date: 2026-12-15 18:38 +0500, base commit c7ffd67
+# python: Python 3.12.10
+## requirements.txt
+blinker==1.9.0
+click==8.5.1
+Flask==3.1.3
+Flask-SQLAlchemy==3.1.1
+Flask-WTF==1.2.2
+gunicorn==20.0.4
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+python-dotenv==0.13.0
+SQLAlchemy==2.1.10
+typing_extensions==4.16.0
+Werkzeug==3.1.9
+WTForms==3.3.2
+## pip install -r requirements-dev.txt
+install exit=0
+## pip check
+No broken requirements found.
+## python -m pytest -q -p no:cacheprovider
+184 passed, 13 warnings in 29.66s
+## DeprecationWarnings by source (top 8)
+      1 C:\dev\venvs\py312\Lib\site-packages\wtforms\fields\core.py:427: DeprecationWarning: Passing SelectField choices as tuples is deprecated and will be removed in wtforms 3.4. Please use SelectChoice instead.
+## pip-audit -r requirements.txt
+Found 3 known vulnerabilities in 2 packages
+Name          Version ID              Fix Versions
+------------- ------- --------------- ------------
+gunicorn      20.0.4  PYSEC-2026-1434 22.0.0
+gunicorn      20.0.4  PYSEC-2026-1433 22.0.0
+python-dotenv 0.13.0  PYSEC-2026-2270 1.2.2
+## rendered form fields vs before step 2 (python scripts/render_form_fields.py; diff)
+1,2c1,2
+< Login_form username <input id="username" name="username" required type="text" value="">
+< Login_form password <input id="password" name="password" required type="password" value="">
+---
+> Login_form username <input id="username" minlength="8" name="username" required type="text" value="">
+> Login_form password <input id="password" maxlength="10" minlength="10" name="password" required type="password" value="">

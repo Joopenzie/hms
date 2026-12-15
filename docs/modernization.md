@@ -8,7 +8,7 @@ objectives and success criteria SC1–SC12 and the backlog ([`governance.md`](go
 
 | # | Constraint | Source |
 |---|---|---|
-| K1 | Runs on a supported Python (the 2020 stack crashes on Python ≥ 3.12; Python 3.8 is end-of-life) | F12, SC11 |
+| K1 | Runs on a supported Python (the 2020 stack crashes on Python ≥ 3.14 and only runs with deprecation warnings on 3.12–3.13; Python 3.8 is end-of-life) | F12, SC11 |
 | K2 | Known dependency vulnerabilities can be brought to 0 | F13, SC3 |
 | K3 | Existing users' workflows, screens and URLs keep working. The navigation bar hard-codes 10 URLs (`templates/layout.html`) and the templates reference 16 endpoints via `url_for` | SC6, R9 |
 | K4 | Deliverable by one developer within the 24 h window | governance §5 |

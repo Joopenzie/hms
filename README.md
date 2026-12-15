@@ -60,7 +60,7 @@ Clone the repository to get started
 
 ### Prerequisites
 
-* [python](https://www.python.org/)
+* [Python](https://www.python.org/) 3.12 (the dependencies were upgraded in #15; see `docs/migration_log.md`)
 
 ### Installation
 

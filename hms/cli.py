@@ -23,6 +23,7 @@ import string
 
 import click
 from flask.cli import with_appcontext
+from sqlalchemy import text
 from werkzeug.security import generate_password_hash
 
 from hms.auth.decorators import DESK, DIAGNOSTICS, LEGACY_SUFFIX_ROLE, PHARMACY
@@ -68,7 +69,7 @@ def generate_password():
 def init_db():
     """Create all tables (existing tables and data are kept)."""
     db.create_all()
-    click.echo("Database ready: %s" % db.engine.url)
+    click.echo("Database ready: %s" % (db.engine.url,))  # URL is a tuple since SQLAlchemy 1.4
 
 
 @click.command("seed-demo")
@@ -112,7 +113,7 @@ def is_password_hash(value):
 def _sqlite_file():
     url = db.engine.url
     if url.drivername != "sqlite" or not url.database:
-        raise click.ClickException("upgrade-db backs up SQLite files only; back up %s yourself" % url)
+        raise click.ClickException("upgrade-db backs up SQLite files only; back up %s yourself" % (url,))
     return url.database
 
 
@@ -137,11 +138,12 @@ def upgrade_db():
     Idempotent: when nothing needs changing, no backup is made and the file is
     not touched.
     """
-    engine = db.engine
-    columns = {row[1] for row in engine.execute("PRAGMA table_info(user_store)")}
-    has_role = "role" in columns
-    rows = engine.execute(
-        "SELECT id, login, password, %s FROM user_store ORDER BY id" % ("role" if has_role else "NULL")).fetchall()
+    # SQLAlchemy 2.0 style: explicit connections and text() for raw SQL (#15).
+    with db.engine.connect() as conn:
+        columns = {row[1] for row in conn.execute(text("PRAGMA table_info(user_store)"))}
+        has_role = "role" in columns
+        rows = conn.execute(text(
+            "SELECT id, login, password, %s FROM user_store ORDER BY id" % ("role" if has_role else "NULL"))).fetchall()
     plaintext = [(uid, pw) for uid, _, pw, _ in rows if not is_password_hash(pw)]
     to_assign = [(uid, LEGACY_SUFFIX_ROLE[login[-1:]]) for uid, login, _, role in rows
                  if role is None and login[-1:] in LEGACY_SUFFIX_ROLE]
@@ -153,13 +155,13 @@ def upgrade_db():
         _backup()
         with db.engine.begin() as conn:  # one transaction
             if not has_role:
-                conn.execute("ALTER TABLE user_store ADD COLUMN role VARCHAR(32)")
+                conn.execute(text("ALTER TABLE user_store ADD COLUMN role VARCHAR(32)"))
                 click.echo("role column added")
             for uid, role in to_assign:
-                conn.execute("UPDATE user_store SET role = ? WHERE id = ?", (role, uid))
+                conn.execute(text("UPDATE user_store SET role = :role WHERE id = :id"), {"role": role, "id": uid})
             for uid, password in plaintext:
-                conn.execute("UPDATE user_store SET password = ? WHERE id = ?",
-                             (generate_password_hash(password), uid))
+                conn.execute(text("UPDATE user_store SET password = :password WHERE id = :id"),
+                             {"password": generate_password_hash(password), "id": uid})
         click.echo("%d role(s) assigned from the legacy login suffix" % len(to_assign))
     click.echo("%d password(s) hashed, %d already hashed" % (len(plaintext), len(rows) - len(plaintext)))
     if without_role:

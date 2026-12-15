@@ -45,7 +45,7 @@ def make_app():
     for app in apps:
         with app.app_context():
             db.session.remove()
-            db.get_engine(app).dispose()
+            db.engine.dispose()  # db.get_engine(app) is gone in Flask-SQLAlchemy 3 (#15)
 
 
 @pytest.fixture

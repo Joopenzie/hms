@@ -17,15 +17,16 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Python 3.8 is what the pinned legacy stack supports (finding F12); it moves
-  # forward with the dependency upgrade (#15). ubuntu-22.04 still ships it.
-  PYTHON_VERSION: "3.8"
+  # Python 3.12 since the dependency upgrade (#15); the 2020 stack needed 3.8
+  # (finding F12). The tool pins in requirements-metrics.txt stay the same so
+  # before/after metrics come from identical tool versions.
+  PYTHON_VERSION: "3.12"
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
 
 jobs:
   test:
     name: test
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       # The code imports itself as package `hms`; the checkout folder is .../hms/hms.
@@ -54,7 +55,7 @@ jobs:
 
   security:
     name: security
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
@@ -70,11 +71,10 @@ jobs:
           bandit -r . -x ./tests,./scripts,./docs -f txt -o bandit.txt --exit-zero
           cat bandit.txt
           bandit -r . -x ./tests,./scripts,./docs -lll -q
-      - name: pip-audit (report only until the dependency upgrade, #15)
-        # The pinned legacy stack has known CVEs (finding F13). The job records
-        # them instead of failing; #15 upgrades the stack and makes this blocking.
-        continue-on-error: true
-        run: pip-audit -r requirements.txt --desc on 2>&1 | tee pip-audit.txt
+      - name: pip-audit (fails on any known vulnerability since #15)
+        run: |
+          set -o pipefail
+          pip-audit -r requirements.txt --desc on 2>&1 | tee pip-audit.txt
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -85,7 +85,7 @@ jobs:
 
   metrics:
     name: metrics
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
@@ -110,7 +110,7 @@ jobs:
 
   image:
     name: image
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     needs: test
     steps:
