@@ -1,0 +1,16 @@
+# #44: admission-date default, red (before the fix) and green
+# Command: python -m pytest -q -p no:cacheprovider tests/test_form_defaults.py | grep -E "^(FAILED|E   +AssertionError|[0-9]+ (failed|passed))"
+
+## red: hms/forms.py at 922b105
+E           AssertionError: assert datetime.date(2026, 12, 15) == datetime.date(2031, 5, 17)
+E           AssertionError: assert datetime.date(2026, 12, 15) == datetime.date(2031, 5, 17)
+FAILED tests/test_form_defaults.py::test_admission_date_default_is_computed_per_form[Patient_create]
+FAILED tests/test_form_defaults.py::test_admission_date_default_is_computed_per_form[Patient_update]
+2 failed, 2 warnings in 1.03s
+
+## green: fixed hms/forms.py (default=_today)
+2 passed, 2 warnings in 0.89s
+
+## rendered HTML of every form field unchanged
+$ python scripts/render_form_fields.py > after.txt; git stash -- hms/forms.py; python scripts/render_form_fields.py > before.txt; git stash pop; diff before.txt after.txt && echo identical
+identical
