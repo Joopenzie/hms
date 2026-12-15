@@ -17,6 +17,14 @@ creates a GitHub Release whose notes are the matching section below.
 
 - The admission date pre-filled on the create and update forms was the server's
   start-up date: the default was computed at import (#44).
+- The custom field validators inherited from `FlaskForm` without being forms,
+  and three of them replaced their default message with an empty one (#20; found
+  by pylint in the evaluation, `docs/evidence/tests/validators_20.txt`).
+
+### Security
+
+- `flask upgrade-db` no longer formats a column name into its SQL; it uses two
+  fixed statements (#20; bandit B608, Medium).
 
 ## [2.0.0] - 2026-12-15
 
