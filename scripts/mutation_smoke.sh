@@ -40,7 +40,7 @@ mutate "billing: general ward rate 2000 -> 2001"   's/charges = 2000/charges = 2
 mutate "pharmacy: stock not decremented"            's/new_quant = current_quant-med_quant/new_quant = current_quant/'
 mutate "update: address not saved"                  '0,/update({"address": address})/s//update({"address": "x"})/'
 mutate "discharge: wrong status value"              "s/patient.status = 'Discharged'/patient.status = 'Discharge'/"
-mutate "access: pharmacy page open to desk role"    "321s/pharmacy_executive/registration_desk_executive/"
+mutate "access: pharmacy page open to desk role"    "0,/check_session() != 'pharmacy_executive'/s//check_session() != 'registration_desk_executive'/"
 mutate "login: password not checked"                "s/UserStore.query.filter_by(login=request.form.get('username'), password=request.form.get('password'))/UserStore.query.filter_by(login=request.form.get('username'))/"
 
 echo "killed=$killed survived=$survived skipped=$skipped"
