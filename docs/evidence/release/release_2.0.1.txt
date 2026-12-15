@@ -1,0 +1,13 @@
+# GitHub Release v2.0.1 (patch: #44 and the #20 application fixes)
+# Commands:
+#   gh release view v2.0.1 --json tagName,name,isDraft,isPrerelease,publishedAt,targetCommitish,url
+#   git rev-parse v2.0.1^{commit}
+#   gh run view 49579857001 --json conclusion,event,headSha,url
+#   gh release view v2.0.1 --json body --jq .body | diff -B - <(python scripts/changelog_section.py 2.0.1) && echo 'notes == CHANGELOG [2.0.1]'
+
+{"isDraft":false,"isPrerelease":false,"name":"HMS v2.0.1","publishedAt":"2026-12-15T15:45:08Z","tagName":"v2.0.1","targetCommitish":"master","url":"https://github.com/Joopenzie/hms/releases/tag/v2.0.1"}
+tag commit: fc4fc4abac3e03f7863dabbb3881ba57276cf5a9
+{"conclusion":"success","event":"push","headSha":"fc4fc4abac3e03f7863dabbb3881ba57276cf5a9","url":"https://github.com/Joopenzie/hms/actions/runs/49579857001"}
+
+notes == CHANGELOG [2.0.1] (diff -B: GitHub appends a trailing newline)
+release workflow test step: 244 passed, 27 warnings in 20.58s
