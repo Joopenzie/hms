@@ -50,6 +50,10 @@ def billing():
                         charges = 4000
                     elif patient[0].bed_type.lower() == 'single room':
                         charges = 8000
+                    else:
+                        # Unknown bed type: no rate to bill with (F18, issue #13).
+                        flash("Unknown bed type '%s': room charges cannot be calculated." % patient[0].bed_type, "danger")
+                        return render_template('billing.html', form=form, tbill=0, mbill=0, total=0)
                     return render_template('billing.html', patient=patient, medicine=medicine, tests=test, mbill=mbill, tbill=tbill, days=days, charges=charges, total=str(days * charges).replace("days, 0:00:00", ""), pid=patient[0].id)
             flash("Patient not found!", "danger")
     return render_template('billing.html', form=form, tbill=tbill, mbill=mbill, total=0)

@@ -75,6 +75,13 @@ def issue_medicine():
 def update():
     issue_med = session.get('issue_med')
     pid = session.get('pid')
+    # An empty cart or a missing patient used to crash with HTTP 500 (F18, issue #13).
+    if not issue_med:
+        flash("No medicines selected: add at least one before updating.", "danger")
+        return redirect(url_for('pharmacy.get_patient'))
+    if not pid:
+        flash("No patient selected: search for the patient first.", "danger")
+        return redirect(url_for('pharmacy.get_patient'))
     for i in issue_med:
         med_name = str(issue_med[i]['name'])
         med_id = int(issue_med[i]['medid'])
