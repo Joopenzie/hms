@@ -1,16 +1,29 @@
-#Virtual ENV
+# Virtual environments
 .hms
 env/
-#_pycache_
+venv/
+.venv*/
+
+# Python bytecode and tool caches
 __pycache__
 *.pyc
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
 
-#config files
+# Local configuration and secrets (see .env.example)
+.env
+
+# Databases: created by the application, never committed.
+# Note: HMS.db is still tracked until issue #8 removes it; ignoring does not untrack it.
+*.db
+*.db-journal
+*.sqlite3
+*.db.bak*
+
+# Legacy Google App Engine deployment files (not part of this repository)
 app.yaml
 .gcloudignore
 main.py
-hms
-
-venv/
-
-HMS.db-journal
