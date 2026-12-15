@@ -1,0 +1,20 @@
+classDiagram
+  class hms {
+  }
+  class Config {
+  }
+  class Forms {
+  }
+  class Models {
+  }
+  class Routes {
+  }
+  hms --> hms
+  hms --> Routes
+  Config --> hms
+  Forms --> Models
+  Models --> Config
+  Routes --> hms
+  Routes --> Config
+  Routes --> Forms
+  Routes --> Models

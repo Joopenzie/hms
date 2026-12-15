@@ -1,0 +1,63 @@
+     79 Routes.py
+     36 HMS.db
+     30 Forms.py
+     24 templates/layout.html
+     13 static/css/styles.css
+     13 README.md
+     12 .gitignore
+     11 templates/index.html
+     11 templates/create_patient.html
+      9 Models.py
+      8 templates/issue_medicine.html
+      7 requirements.txt
+      6 templates/login.html
+      6 templates/delete_patient.html
+      6 templates/billing.html
+      5 templates/view_patients.html
+      5 templates/get_patient_details.html
+      5 __init__.py
+      5 Config.py
+      4 main.py
+      4 HMS.db-journal
+      3 templates/update_patient.html
+      3 templates/get_patient_diagnosis.html
+      3 static/js/cities.js
+      3 __pycache__/main.cpython-38.pyc
+      3 .flaskenv
+      2 templates/update_patient2.html
+      2 templates/search_patient2.html
+      2 templates/diagnostics.html
+      2 templates/delete_patient2.html
+      2 templates/create_patient copy 2.html
+      2 static/img/logo.svg
+      2 Database.py
+      1 templates/search_patient.html
+      1 static/img/screenshot.png
+      1 screenshots/view patient.jpg
+      1 screenshots/update patient 2.jpg
+      1 screenshots/update patient 1.jpg
+      1 screenshots/search patient2.jpg
+      1 screenshots/search patient.jpg
+      1 screenshots/patient billing.jpg
+      1 screenshots/logout.jpg
+      1 screenshots/login.jpg
+      1 screenshots/issue medicine2.jpg
+      1 screenshots/issue medicine1.jpg
+      1 screenshots/diagnosis 2.jpg
+      1 screenshots/diagnosis 1.jpg
+      1 screenshots/delete patient2.jpg
+      1 screenshots/delete patient1.jpg
+      1 screenshots/create patient.jpg
+      1 screenshots/Home.jpg
+      1 docs/python.xls
+      1 docs/jira_screenshot_1.JPG
+      1 docs/Sample_Sprint Backlog & Burndown Chart (2).xlsx
+      1 docs/Sample_Retrospective Backlog.xlsx
+      1 docs/README.docx
+      1 docs/Product Backlog_HMS.xls
+      1 docs/LOGIN CREDENTIALS.docx
+      1 docs/HMS Screens.pdf
+      1 docs/DOD.pdf
+      1 docs/DOD for User Stories.pdf
+      1 LICENSE
+      1 HMS.db.sql

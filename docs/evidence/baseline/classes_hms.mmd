@@ -1,0 +1,111 @@
+classDiagram
+  class Config {
+    SECRET_KEY : str
+  }
+  class Diagnosis {
+    id
+    patient_test
+    test_amount
+    test_name
+  }
+  class Login_form {
+    password : PasswordField
+    submit : SubmitField
+    username : StringField
+  }
+  class Medicine {
+    id
+    medicine_amount
+    medicine_name
+    medicine_quantity
+    patient_details
+  }
+  class Patient_Medicine {
+    id
+    medicine_id
+    medicine_quantity
+    patient_id
+  }
+  class Patient_create {
+    Type_of_bed : SelectField
+    address : StringField
+    date : DateField
+    patient_age : IntegerField
+    patient_name : StringField
+    ssn_id : IntegerField
+    submit : SubmitField
+    validate_address(address)
+    validate_date(date)
+    validate_patient_name(patient_name)
+  }
+  class Patient_delete {
+    patient_id : IntegerField
+    submit : SubmitField
+  }
+  class Patient_details {
+    address
+    admission_date
+    age
+    bed_type
+    city
+    id
+    name
+    ssn_id
+    state
+    status
+  }
+  class Patient_test {
+    id
+    patient_id
+    test_id
+  }
+  class Patient_update {
+    Type_of_bed : SelectField
+    address : StringField
+    date : DateField
+    patient_age : IntegerField
+    patient_name : StringField
+    submit : SubmitField
+    validate_address(address)
+    validate_date(date)
+    validate_patient_name(patient_name)
+  }
+  class UserStore {
+    date_created
+    id
+    login
+    password
+  }
+  class add_diagnosis {
+    diagnosis : SelectField
+    i
+    label : str
+    lst : list
+    submit : SubmitField
+    x
+  }
+  class check_alpha {
+    message : str
+  }
+  class check_length {
+    max : int
+    message
+    min : int
+  }
+  class check_med {
+    message : str
+  }
+  class delete_result {
+    submit : SubmitField
+  }
+  class issue_medicine_form {
+    med
+    medicine
+    medicine_name : SelectField
+    meds : list
+    quantity : IntegerField
+    submit : SubmitField
+  }
+  class pass_val {
+    message : str
+  }

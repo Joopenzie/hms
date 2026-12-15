@@ -1,0 +1,53 @@
+---
+title: HMS legacy data model (logical). Hand-written from Models.py and Routes.py
+---
+%% Solid lines: relationship declared in the ORM (db.ForeignKey + db.relationship).
+%% Dotted lines: relationship used by the code (joins on patient_id) but NOT declared
+%%               anywhere, so nothing stops orphans or deleting a patient with history.
+%% None of the relationships exist as FOREIGN KEY constraints in the shipped HMS.db
+%% (see er_physical.mmd, generated from the database itself).
+erDiagram
+    user_store {
+        INTEGER id PK
+        VARCHAR login "role = last character: A, D or P"
+        VARCHAR password "plaintext"
+        DATETIME date_created
+    }
+    patient_details {
+        INTEGER id PK
+        VARCHAR name
+        INTEGER age
+        VARCHAR ssn_id UK
+        DATE admission_date
+        VARCHAR bed_type "General ward | Semi sharing | single room"
+        VARCHAR address
+        VARCHAR city
+        VARCHAR state
+        VARCHAR status "Admitted | Discharged"
+    }
+    medicine {
+        INTEGER id PK
+        VARCHAR medicine_name
+        INTEGER medicine_amount "unit price"
+        INTEGER medicine_quantity "stock"
+    }
+    patient__medicine {
+        INTEGER id PK
+        INTEGER patient_id "not a declared FK"
+        INTEGER medicine_id FK
+        INTEGER medicine_quantity
+    }
+    diagnosis {
+        INTEGER id PK
+        VARCHAR test_name
+        INTEGER test_amount "price"
+    }
+    patient_test {
+        INTEGER id PK
+        INTEGER patient_id "not a declared FK"
+        INTEGER test_id FK
+    }
+    medicine ||--o{ patient__medicine : "ORM: medicine_id"
+    diagnosis ||--o{ patient_test : "ORM: test_id"
+    patient_details ||..o{ patient__medicine : "implicit: patient_id"
+    patient_details ||..o{ patient_test : "implicit: patient_id"
