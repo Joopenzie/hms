@@ -1,0 +1,123 @@
+# Continuous integration (issue #18, finding F14: the project had no CI).
+# Runs on every push and pull request. The `test` job is the required status
+# check on master (branch protection).
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Python 3.8 is what the pinned legacy stack supports (finding F12); it moves
+  # forward with the dependency upgrade (#15). ubuntu-22.04 still ships it.
+  PYTHON_VERSION: "3.8"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      # The code imports itself as package `hms`; the checkout folder is .../hms/hms.
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Tests with coverage (fails under 90 %)
+        run: >
+          python -m pytest -v
+          --cov=. --cov-report=term-missing --cov-report=xml
+          --cov-fail-under=90
+      - name: Mutation smoke test (every injected bug must be caught)
+        run: bash scripts/mutation_smoke.sh python
+      - name: Fresh clone -> init-db -> seed-demo -> login
+        run: bash scripts/fresh_clone_check.sh python
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: coverage
+          path: coverage.xml
+
+  security:
+    name: security
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install tools
+        run: pip install -r requirements-dev.txt
+      - name: bandit (fails on High severity)
+        run: |
+          bandit -r . -x ./tests,./scripts,./docs -f txt -o bandit.txt --exit-zero
+          cat bandit.txt
+          bandit -r . -x ./tests,./scripts,./docs -lll -q
+      - name: pip-audit (report only until the dependency upgrade, #15)
+        # The pinned legacy stack has known CVEs (finding F13). The job records
+        # them instead of failing; #15 upgrades the stack and makes this blocking.
+        continue-on-error: true
+        run: pip-audit -r requirements.txt --desc on 2>&1 | tee pip-audit.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: security-reports
+          path: |
+            bandit.txt
+            pip-audit.txt
+
+  metrics:
+    name: metrics
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install tools
+        run: pip install -r requirements-metrics.txt
+      - name: radon complexity and maintainability
+        run: |
+          mkdir -p radon
+          SRC=$(ls *.py | grep -v '^__init__.py$' | tr '\n' ' ')
+          radon cc -s -a $SRC | tee radon/cc.txt
+          radon mi -s $SRC | tee radon/mi.txt
+          radon raw -s $SRC > radon/raw.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: radon
+          path: radon/
+
+  image:
+    name: image
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    needs: test
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the container image (once a Dockerfile exists, #17)
+        if: hashFiles('Dockerfile') != ''
+        run: docker build -t hms:ci .
+      - name: No Dockerfile yet
+        if: hashFiles('Dockerfile') == ''
+        run: echo "Dockerfile arrives with issue 17; nothing to build."

@@ -1,0 +1,9 @@
+image	No Dockerfile yet	﻿2026-12-15T12:32:21.3469247Z ##[group]Run echo "Dockerfile arrives with
+image	No Dockerfile yet	2026-12-15T12:32:21.3470208Z ^[[36;1mecho "Dockerfile arrives with^[[0m
+image	No Dockerfile yet	2026-12-15T12:32:21.3646168Z shell: /usr/bin/bash -e {0}
+image	No Dockerfile yet	2026-12-15T12:32:21.3646919Z env:
+image	No Dockerfile yet	2026-12-15T12:32:21.3647401Z   PYTHON_VERSION: 3.8
+image	No Dockerfile yet	2026-12-15T12:32:21.3647999Z   PIP_DISABLE_PIP_VERSION_CHECK: 1
+image	No Dockerfile yet	2026-12-15T12:32:21.3648592Z ##[endgroup]
+image	No Dockerfile yet	2026-12-15T12:32:21.3736560Z /home/runner/work/_temp/2d342f8a-d86f-4073-94c1-177fe4bea80d.sh: line 1: unexpected EOF while looking for matching `"'
+image	No Dockerfile yet	2026-12-15T12:32:21.3749747Z ##[error]Process completed with exit code 2.
