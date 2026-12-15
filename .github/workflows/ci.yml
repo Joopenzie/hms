@@ -29,8 +29,8 @@ jobs:
     timeout-minutes: 15
     steps:
       # The code imports itself as package `hms`; the checkout folder is .../hms/hms.
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
@@ -46,7 +46,7 @@ jobs:
         run: bash scripts/mutation_smoke.sh python
       - name: Fresh clone -> init-db -> seed-demo -> login
         run: bash scripts/fresh_clone_check.sh python
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: coverage
@@ -57,8 +57,8 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
@@ -75,7 +75,7 @@ jobs:
         # them instead of failing; #15 upgrades the stack and makes this blocking.
         continue-on-error: true
         run: pip-audit -r requirements.txt --desc on 2>&1 | tee pip-audit.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: security-reports
@@ -88,8 +88,8 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
@@ -103,7 +103,7 @@ jobs:
           radon cc -s -a $SRC | tee radon/cc.txt
           radon mi -s $SRC | tee radon/mi.txt
           radon raw -s $SRC > radon/raw.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: radon
           path: radon/
@@ -114,10 +114,10 @@ jobs:
     timeout-minutes: 10
     needs: test
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build the container image (once a Dockerfile exists, #17)
         if: hashFiles('Dockerfile') != ''
         run: docker build -t hms:ci .
       - name: No Dockerfile yet
         if: hashFiles('Dockerfile') == ''
-        run: echo "Dockerfile arrives with #17; nothing to build."
+        run: echo "Dockerfile arrives with issue 17; nothing to build."
