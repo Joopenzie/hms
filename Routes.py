@@ -51,7 +51,9 @@ def main():
         # Validate the form
         if form.validate_on_submit():
             # Check the credentials
-            if UserStore.query.filter_by(login=request.form.get('username'), password=request.form.get('password')).first():
+            # Look the user up by login, then verify the hash (issue #11, F6).
+            user = UserStore.query.filter_by(login=request.form.get('username')).first()
+            if user is not None and user.check_password(request.form.get('password')):
                 flash("Login successful!", "success")
                 session['user'] = request.form.get('username')
                 return redirect(url_for('main'))

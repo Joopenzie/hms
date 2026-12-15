@@ -8,7 +8,7 @@ docs/evidence/baseline/FINDINGS.md; issue numbers to the backlog.
 """
 import pytest
 
-from helpers import flashes, login
+from helpers import flashes, hashed, login
 
 
 # --- F4: module-level shared state. FIXED in #10: per-user state lives in the session ---
@@ -67,7 +67,7 @@ def test_medicine_cart_is_private(make_client):
 
 
 def test_two_diagnostic_users_record_tests_for_their_own_patients(make_client, query):
-    query("INSERT INTO user_store (login, password) VALUES ('diag0002@D', 'Diag@5678D')")
+    query("INSERT INTO user_store (login, password) VALUES ('diag0002@D', ?)", (hashed("Diag@5678D"),))
     user1, user2 = make_client(), make_client()
     login(user1, "diagnostics")
     user2.post("/login", data={"username": "diag0002@D", "password": "Diag@5678D"})

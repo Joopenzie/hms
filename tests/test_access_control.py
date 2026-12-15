@@ -5,7 +5,7 @@ session is missing or belongs to another role.
 """
 import pytest
 
-from helpers import flashes, location, login
+from helpers import flashes, hashed, location, login
 
 DENIED = ("danger", "You are not authorised to access that! Please login with proper credentials.")
 
@@ -73,6 +73,6 @@ def test_role_comes_from_last_character_of_login(client, query):
     Issue #12 replaces this with an explicit role field; this test is then
     rewritten to assert the new rule (the change is part of that issue's scope).
     """
-    query("INSERT INTO user_store (login, password) VALUES ('pharmacistA', 'Phar@1234P')")
+    query("INSERT INTO user_store (login, password) VALUES ('pharmacistA', ?)", (hashed("Phar@1234P"),))
     client.post("/login", data={"username": "pharmacistA", "password": "Phar@1234P"})
     assert client.get("/CreatePatient").status_code == 200

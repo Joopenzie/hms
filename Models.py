@@ -1,13 +1,22 @@
 from .Config import db
 from datetime import datetime
+from werkzeug.security import check_password_hash, generate_password_hash
 
 # UserStore
 class UserStore(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     login = db.Column(db.String(45), nullable=False)
-    password = db.Column(db.String(45), nullable=False)
+    # A werkzeug password hash, never the password itself (issue #11, F6).
+    # SQLite ignores VARCHAR lengths, so existing databases need no ALTER.
+    password = db.Column(db.String(255), nullable=False)
     date_created = db.Column(db.DateTime, nullable=False,
                              default=datetime.utcnow)
+
+    def set_password(self, password):
+        self.password = generate_password_hash(password)
+
+    def check_password(self, password):
+        return check_password_hash(self.password, password)
 
     def __repr__(self):
         return 'User ' + str(self.id)
