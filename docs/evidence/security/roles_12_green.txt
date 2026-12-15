@@ -1,0 +1,46 @@
+# Issue #12 evidence: explicit roles, @role_required, upgrade-db on the legacy database
+# commit: 0e87416, date: 2026-12-15 17:25 +0500, Python 3.8.10
+
+## 1. test suite: python -m pytest -q
+154 passed, 3 xfailed in 10.81s
+
+## 2. mutation smoke: bash scripts/mutation_smoke.sh <python>
+KILLED    billing: general ward rate 2000 -> 2001
+KILLED    pharmacy: stock not decremented
+KILLED    update: address not saved
+KILLED    discharge: wrong status value
+KILLED    access: pharmacy page open to desk role
+KILLED    login: password not checked
+killed=6 survived=0 skipped=0
+
+## 3. guards in Routes.py: suffix checks left / decorators
+$ grep -c "check_session() !=" Routes.py ; grep -cE '^@(role|login)_required' Routes.py
+0
+17
+
+## 4. upgrade-db on the legacy HMS.db from tag v0-legacy-baseline (run twice)
+# setup: git show v0-legacy-baseline:HMS.db > <tmp>/HMS.db ; HMS_ENV=development DATABASE_URL=sqlite:///<tmp>/HMS.db python -m flask upgrade-db
+Backup: <tmp>/HMS.db.bak-20261215-172624
+role column added
+6 role(s) assigned from the legacy login suffix
+6 password(s) hashed, 0 already hashed
+-- second run
+nothing to upgrade
+0 password(s) hashed, 6 already hashed
+-- users after upgrade (login, role, password is a hash)
+('12345678@A', 'registration_desk_executive', 1)
+('12345677@A', 'registration_desk_executive', 1)
+('12345678@D', 'diagnostic_executive', 1)
+('12345678@P', 'pharmacy_executive', 1)
+('12345677@D', 'diagnostic_executive', 1)
+('12345677@P', 'pharmacy_executive', 1)
+-- backups: 1
+
+## 5. legacy pharmacy account after upgrade: logs in, gets only pharmacy pages
+/IssueMedicine 200 | /CreatePatient 302
+
+## 6. fresh clone: bash scripts/fresh_clone_check.sh <python>
+[PASS] login demo0001@A
+[PASS] login demo0001@P
+[PASS] login demo0001@D
+FRESH CLONE OK

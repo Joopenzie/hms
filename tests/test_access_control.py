@@ -67,12 +67,55 @@ def test_follow_up_routes_deny_other_roles(client, route, owner):
     assert response.status_code == 302
 
 
-def test_role_comes_from_last_character_of_login(client, query):
-    """F5, characterised as-is: any login that ends in "A" gets the desk pages.
+def test_login_suffix_does_not_grant_a_role(client, query):
+    """F5 fixed in #12: the role is a column, not the last character of the login.
 
-    Issue #12 replaces this with an explicit role field; this test is then
-    rewritten to assert the new rule (the change is part of that issue's scope).
+    Before #12 this test asserted the opposite: 'pharmacistA' got the desk pages.
     """
-    query("INSERT INTO user_store (login, password) VALUES ('pharmacistA', ?)", (hashed("Phar@1234P"),))
+    query(
+        "INSERT INTO user_store (login, password, role) VALUES ('pharmacistA', ?, 'pharmacy_executive')",
+        (hashed("Phar@1234P"),),
+    )
     client.post("/login", data={"username": "pharmacistA", "password": "Phar@1234P"})
-    assert client.get("/CreatePatient").status_code == 200
+    assert client.get("/CreatePatient").status_code == 302
+    assert client.get("/IssueMedicine").status_code == 200
+
+
+def test_account_without_role_cannot_log_in(client, query):
+    query("INSERT INTO user_store (login, password, role) VALUES ('norole01@A', ?, NULL)", (hashed("Nore@1234A"),))
+    response = client.post("/login", data={"username": "norole01@A", "password": "Nore@1234A"}, follow_redirects=True)
+    assert ("danger", "This account has no role. Ask an administrator to assign one.") in flashes(response)
+    with client.session_transaction() as session:
+        assert not session.get("user")
+    assert client.get("/index").status_code == 302
+
+
+@pytest.mark.parametrize("role", ["pharmacy", "diagnostics"])
+def test_discharge_is_denied_to_other_roles(client, query, role):
+    login(client, role)
+    response = client.post("/Discharge", data={"pid": 1})
+    assert response.status_code == 302
+    assert query("SELECT status FROM patient_details WHERE id = 1") == [("Admitted",)]
+
+
+ROLE_NAME = {"desk": "registration_desk_executive", "pharmacy": "pharmacy_executive",
+             "diagnostics": "diagnostic_executive"}
+EXPECTED_ROLES = {route: role for route, role in {**GET_ROUTES, **DENY_ONLY_ROUTES}.items()}
+EXPECTED_ROLES.update({"/Discharge": "desk", "/logout": None})
+
+
+def test_every_protected_view_declares_the_tested_roles(app):
+    """Each URL except login/static is guarded by @role_required, and the roles it
+    declares are the ones this module tests (so no route escapes the matrix)."""
+    seen = {}
+    for rule in app.url_map.iter_rules():
+        if rule.endpoint in ("main", "static"):
+            continue
+        view = app.view_functions[rule.endpoint]
+        assert hasattr(view, "required_roles"), "%s has no @role_required" % rule.rule
+        seen[rule.rule] = set(view.required_roles)
+    all_roles = set(ROLE_NAME.values())
+    expected = {
+        route: all_roles if role is None else {ROLE_NAME[role]} for route, role in EXPECTED_ROLES.items()
+    }
+    assert seen == expected

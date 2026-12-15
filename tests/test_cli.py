@@ -13,7 +13,7 @@ from hms.cli import DEMO_USERS, generate_password, password_is_valid
 @pytest.fixture
 def fresh(legacy, tmp_path, monkeypatch):
     """The app pointed at a database file that does not exist yet."""
-    for _, env_var in DEMO_USERS:
+    for _, env_var, _ in DEMO_USERS:
         monkeypatch.delenv(env_var, raising=False)
     path = tmp_path / "fresh.db"
     legacy_harness.point_engine_at(path)
@@ -50,7 +50,7 @@ def test_fresh_clone_flow_gives_a_working_login(fresh):
     result = runner.invoke(args=["seed-demo"])
     assert result.exit_code == 0, result.output
     passwords = dict(re.findall(r"^(\S+@[APD]) created, password (\S+)", result.output, re.M))
-    assert set(passwords) == {login for login, _ in DEMO_USERS}
+    assert set(passwords) == {login for login, _, _ in DEMO_USERS}
     for login, password in passwords.items():
         assert ("success", "Login successful!") in flashes(_login(fresh["app"], login, password)), login
     assert ("danger", "Invalid credentials!") in flashes(_login(fresh["app"], "demo0001@A", "Wrong@Pas1"))

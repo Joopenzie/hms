@@ -9,6 +9,8 @@ class UserStore(db.Model):
     # A werkzeug password hash, never the password itself (issue #11, F6).
     # SQLite ignores VARCHAR lengths, so existing databases need no ALTER.
     password = db.Column(db.String(255), nullable=False)
+    # One of auth.ROLES (issue #12, F5); NULL means the account cannot log in.
+    role = db.Column(db.String(32), nullable=True)
     date_created = db.Column(db.DateTime, nullable=False,
                              default=datetime.utcnow)
 

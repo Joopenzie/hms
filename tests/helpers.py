@@ -13,6 +13,14 @@ USERS = {
     "pharmacy2": ("pharm002@P", "Phar@5678P"),
     "diagnostics": ("diag0001@D", "Diag@1234D"),
 }
+# Explicit role of each test user (issue #12); the login suffix no longer decides it.
+ROLE = {
+    "desk": "registration_desk_executive",
+    "desk2": "registration_desk_executive",
+    "pharmacy": "pharmacy_executive",
+    "pharmacy2": "pharmacy_executive",
+    "diagnostics": "diagnostic_executive",
+}
 
 TODAY = datetime.date.today()
 MEDICINES = [  # id, name, unit price, stock
