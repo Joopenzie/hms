@@ -3,10 +3,10 @@
 Room rate per day: General ward 2000, Semi sharing 4000, single room 8000.
 Bill = days since admission x room rate + sum(medicine price x qty) + sum(test prices).
 """
+
 import re
 
 import pytest
-
 from helpers import flashes, location, login
 
 
@@ -30,16 +30,20 @@ def amounts(body):
 @pytest.mark.parametrize(
     "patient_id,days,room",
     [
-        (1, 3, 3 * 2000),   # Alice: General ward, admitted 3 days ago
+        (1, 3, 3 * 2000),  # Alice: General ward, admitted 3 days ago
         (2, 10, 10 * 8000),  # Bob: single room, 10 days
-        (3, 5, 5 * 4000),   # Carol: Semi sharing, 5 days (already discharged, still billable)
+        (3, 5, 5 * 4000),  # Carol: Semi sharing, 5 days (already discharged, still billable)
     ],
 )
 def test_room_charges(desk, patient_id, days, room):
     response = desk.post("/FinalBilling", data={"patient_id": str(patient_id)})
     assert ("success", "Patient found") in flashes(response)
     assert amounts(response.get_data(as_text=True)) == {
-        "days": str(days), "room": str(room), "medicines": "0", "tests": "0", "total": str(room),
+        "days": str(days),
+        "room": str(room),
+        "medicines": "0",
+        "tests": "0",
+        "total": str(room),
     }
 
 

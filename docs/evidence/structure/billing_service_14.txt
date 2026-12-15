@@ -10,8 +10,8 @@ ERROR tests/test_billing_service.py
 
 
 # The two page tests alone against the legacy view (same commit d004bcc): imports (lines 1-4) and
-# lines 59-end copied into tests/test_billing_page_only.py, so the missing services import does not hide them.
-# Command: { sed -n 1,4p tests/test_billing_service.py; sed -n "59,$p" tests/test_billing_service.py; } > <tmp>/tests/test_billing_page_only.py && cd <tmp> && python -m pytest -q -p no:cacheprovider -W ignore::DeprecationWarning tests/test_billing_page_only.py | grep -E "^(FAILED|E  |[0-9]+ (failed|passed))"
+# lines 59-end of that commit's file copied into tests/test_billing_page_only.py, so the missing services import does not hide them.
+# Command: { git show d004bcc:tests/test_billing_service.py | sed -n 1,4p; git show d004bcc:tests/test_billing_service.py | sed -n "59,$p"; } > <tmp>/tests/test_billing_page_only.py && cd <tmp> && python -m pytest -q -p no:cacheprovider -W ignore::DeprecationWarning tests/test_billing_page_only.py | grep -E "^(FAILED|E  |[0-9]+ (failed|passed))"
 E       AssertionError: assert '0:00:00' == '0'
 E         
 E         - 0

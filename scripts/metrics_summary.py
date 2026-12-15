@@ -8,6 +8,7 @@ summary can be regenerated at any time:
 
 Compatible with Python 3.8+ (it also runs on the legacy baseline interpreter).
 """
+
 import json
 import os
 import re
@@ -47,8 +48,13 @@ def cc_functions(radon_cc: Dict[str, Any]) -> List[Dict[str, Any]]:
                 if block.get("classname"):
                     name = f"{block['classname']}.{name}"
                 result.append(
-                    {"file": short(path), "name": name, "cc": block["complexity"],
-                     "rank": block["rank"], "line": block.get("lineno")}
+                    {
+                        "file": short(path),
+                        "name": name,
+                        "cc": block["complexity"],
+                        "rank": block["rank"],
+                        "line": block.get("lineno"),
+                    }
                 )
         for inner in block.get("methods", []) + block.get("closures", []):
             visit(path, inner)
@@ -125,7 +131,10 @@ def main(directory: str) -> int:
         emit(f"| LOC (total lines) | {sum(v['loc'] for v in files.values())} | radon_raw.json |")
         emit(f"| SLOC (source lines) | {sum(v['sloc'] for v in files.values())} | radon_raw.json |")
         biggest = max(files.items(), key=lambda kv: kv[1]["sloc"])
-        emit(f"| Largest module (SLOC) | `{biggest[0]}` ({biggest[1]['sloc']} SLOC, {biggest[1]['loc']} LOC) | radon_raw.json |")
+        emit(
+            f"| Largest module (SLOC) | `{biggest[0]}` "
+            f"({biggest[1]['sloc']} SLOC, {biggest[1]['loc']} LOC) | radon_raw.json |"
+        )
 
     # --- complexity -----------------------------------------------------
     radon_cc = load_json(directory, "radon_cc.json") or {}
@@ -160,7 +169,9 @@ def main(directory: str) -> int:
             emit(f"| {label}: score | {stats.get('score', 0):.2f}/10 | {report} |")
             emit(
                 f"| {label}: messages fatal/error/warning/refactor/convention/info | "
-                + "/".join(str(counts.get(k, 0)) for k in ("fatal", "error", "warning", "refactor", "convention", "info"))
+                + "/".join(
+                    str(counts.get(k, 0)) for k in ("fatal", "error", "warning", "refactor", "convention", "info")
+                )
                 + f" (total {sum(counts.values())}) | {report} |"
             )
 
@@ -186,7 +197,8 @@ def main(directory: str) -> int:
     junit = junit_counts(directory)
     if junit:
         emit(
-            f"| Tests (passed+xfail / failed / errors / skipped) | {junit['tests'] - junit['failures'] - junit['errors'] - junit['skipped']}"
+            "| Tests (passed+xfail / failed / errors / skipped) | "
+            f"{junit['tests'] - junit['failures'] - junit['errors'] - junit['skipped']}"
             f" / {junit['failures']} / {junit['errors']} / {junit['skipped']} (total {junit['tests']}) | junit.xml |"
         )
     else:

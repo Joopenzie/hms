@@ -38,6 +38,10 @@ jobs:
           cache-dependency-path: requirements*.txt
       - name: Install dependencies
         run: pip install -r requirements-dev.txt
+      - name: Lint and format check (ruff, #16)
+        run: |
+          ruff check --output-format github .
+          ruff format --check --diff .
       - name: Tests with coverage (fails under 90 %)
         run: >
           python -m pytest -v
@@ -103,6 +107,10 @@ jobs:
           radon cc -s -a $SRC | tee radon/cc.txt
           radon mi -s $SRC | tee radon/mi.txt
           radon raw -s $SRC > radon/raw.txt
+      - name: Complexity gate (no function above CC 10, #14)
+        run: |
+          radon cc -s -n C hms | tee radon/over_10.txt
+          test ! -s radon/over_10.txt
       - uses: actions/upload-artifact@v7
         with:
           name: radon

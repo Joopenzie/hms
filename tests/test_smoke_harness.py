@@ -1,4 +1,5 @@
 """The harness itself: the legacy app runs against a temporary database."""
+
 import hashlib
 from pathlib import Path
 
@@ -37,9 +38,9 @@ def test_login_page_renders(client):
 
 def test_forms_read_the_test_database(app):
     """Form choices must come from the test database, never from a real HMS.db."""
-    from hms import forms as Forms
-
     from helpers import DIAGNOSES
+
+    from hms import forms as Forms
 
     with app.test_request_context():
         form = Forms.add_diagnosis()

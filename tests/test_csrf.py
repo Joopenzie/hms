@@ -3,11 +3,11 @@
 The testing profile switches CSRF off so the characterisation tests can post
 forms directly; these tests switch it back on, as in production.
 """
+
 import re
 from pathlib import Path
 
 import pytest
-
 from helpers import USERS, flashes
 
 TEMPLATES = Path(__file__).resolve().parents[1] / "hms" / "templates"
@@ -35,7 +35,8 @@ def test_every_post_form_in_the_templates_carries_a_token():
         text = template.read_text(encoding="utf-8")
         for form in re.findall(r"<form\b.*?</form>", text, flags=re.S | re.I):
             if re.search(r'method\s*=\s*["\']?post', form, flags=re.I) and not (
-                    "csrf_token()" in form or "hidden_tag()" in form):
+                "csrf_token()" in form or "hidden_tag()" in form
+            ):
                 missing.append("%s: %s" % (template.name, form.split(">")[0][:80]))
     assert not missing
 
@@ -52,12 +53,14 @@ def test_discharge_works_with_the_token_from_the_page(csrf_app, query):
     client = csrf_app.test_client()
     login_page = client.get("/login").get_data(as_text=True)
     username, password = USERS["desk"]
-    client.post("/login", data={"username": username, "password": password,
-                                "csrf_token": _token(login_page)})
-    bill = client.post("/FinalBilling", data={"patient_id": "1",
-                                              "csrf_token": _token(client.get("/FinalBilling").get_data(as_text=True))})
-    response = client.post("/Discharge", data={"pid": "1", "csrf_token": _token(bill.get_data(as_text=True))},
-                           follow_redirects=True)
+    client.post("/login", data={"username": username, "password": password, "csrf_token": _token(login_page)})
+    bill = client.post(
+        "/FinalBilling",
+        data={"patient_id": "1", "csrf_token": _token(client.get("/FinalBilling").get_data(as_text=True))},
+    )
+    response = client.post(
+        "/Discharge", data={"pid": "1", "csrf_token": _token(bill.get_data(as_text=True))}, follow_redirects=True
+    )
     assert ("success", "Successfully Discharged the patient!") in flashes(response)
     assert query("SELECT status FROM patient_details WHERE id = 1") == [("Discharged",)]
 
@@ -68,7 +71,14 @@ def test_state_changing_routes_refuse_get(make_client, query, route, role):
 
     client = make_client()
     login(client, role)
-    before = query("SELECT * FROM medicine"), query("SELECT * FROM patient__medicine"), query("SELECT * FROM patient_test")
+    before = (
+        query("SELECT * FROM medicine"),
+        query("SELECT * FROM patient__medicine"),
+        query("SELECT * FROM patient_test"),
+    )
     assert client.get(route).status_code == 405
-    assert (query("SELECT * FROM medicine"), query("SELECT * FROM patient__medicine"),
-            query("SELECT * FROM patient_test")) == before
+    assert (
+        query("SELECT * FROM medicine"),
+        query("SELECT * FROM patient__medicine"),
+        query("SELECT * FROM patient_test"),
+    ) == before

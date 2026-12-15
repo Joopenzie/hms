@@ -16,6 +16,7 @@ Production refuses to start without SECRET_KEY or with the Flask debugger
 switched on, so a misconfigured deployment fails fast instead of running
 with a guessable key or an interactive debugger.
 """
+
 import os
 import secrets
 import warnings
@@ -95,7 +96,7 @@ def _secret_key(name, environ):
         return secret
     if name == "production":
         raise ConfigError("SECRET_KEY must be set in production (see .env.example)")
-    warnings.warn("SECRET_KEY is not set; using a random key, sessions end on restart")
+    warnings.warn("SECRET_KEY is not set; using a random key, sessions end on restart", stacklevel=2)
     return secrets.token_hex(32)
 
 

@@ -10,6 +10,7 @@ the package created a global app and queried the database while being
 imported (findings F15, F16), so the database had to be redirected before
 anything imported ``hms``. With the application factory that seam is gone.
 """
+
 import datetime
 import sqlite3
 from pathlib import Path
@@ -48,7 +49,8 @@ def build_database(path: Path, legacy: bool = False) -> None:
         )
         conn.executemany("INSERT INTO diagnosis (id, test_name, test_amount) VALUES (?, ?, ?)", DIAGNOSES)
         conn.executemany(
-            "INSERT INTO patient_details (id, name, age, ssn_id, admission_date, bed_type, address, city, state, status)"
+            "INSERT INTO patient_details"
+            " (id, name, age, ssn_id, admission_date, bed_type, address, city, state, status)"
             " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             [
                 (pid, name, age, ssn, (TODAY - datetime.timedelta(days=ago)).isoformat(), *rest)

@@ -1,0 +1,19 @@
+# Lint and format settings (#16). Run: ruff check . && ruff format --check .
+line-length = 120
+target-version = "py312"
+extend-exclude = ["docs"]
+
+[lint]
+# Explicit set, so a ruff upgrade does not silently change what is checked.
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]
+# printf-style formatting is used consistently by the legacy code and its
+# user-visible messages; converting it is churn without a defect behind it.
+ignore = ["UP031"]
+
+[lint.isort]
+known-first-party = ["hms"]
+
+[format]
+# Keep the legacy quote style: a smaller diff and stable patterns for
+# scripts/mutation_smoke.sh.
+quote-style = "preserve"

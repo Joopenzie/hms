@@ -3,6 +3,7 @@
 Keeping them here, not in hms/__init__.py, lets models and blueprints import
 `db` without importing the application (no import cycle, finding F15).
 """
+
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf.csrf import CSRFProtect
 

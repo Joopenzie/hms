@@ -3,6 +3,7 @@
 The view in ``hms/patients/routes.py`` used to issue one UPDATE per column,
 duplicated for the "state changed" and "state unchanged" branches.
 """
+
 from hms.models import Patient_details
 
 

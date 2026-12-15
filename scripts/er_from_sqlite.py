@@ -8,6 +8,7 @@ Usage:
     python scripts/er_from_sqlite.py HMS.db > docs/evidence/baseline/er_diagram.mmd
     python scripts/er_from_sqlite.py HMS.db --stats   # row counts + FK summary
 """
+
 import argparse
 import sqlite3
 import sys
@@ -24,8 +25,7 @@ def connect(path: str) -> sqlite3.Connection:
 
 def tables(conn: sqlite3.Connection) -> list:
     rows = conn.execute(
-        "SELECT name FROM sqlite_master "
-        "WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
     )
     return [name for (name,) in rows]
 
@@ -40,9 +40,7 @@ def render(conn: sqlite3.Connection) -> str:
             # (id, seq, ref_table, from_col, to_col, ...)
             relations.append(f'    {fk[2]} ||--o{{ {table} : "{fk[3]} -> {fk[4]}"')
         lines.append(f"    {table} {{")
-        for _cid, col, col_type, _notnull, _default, pk in conn.execute(
-            f'PRAGMA table_info("{table}")'
-        ):
+        for _cid, col, col_type, _notnull, _default, pk in conn.execute(f'PRAGMA table_info("{table}")'):
             keys = []
             if pk:
                 keys.append("PK")

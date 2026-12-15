@@ -7,6 +7,7 @@
 `flask --app hms ...` / FLASK_APP=hms finds create_app automatically.
 Importing this package does not create an app or touch a database.
 """
+
 import os
 from datetime import date
 

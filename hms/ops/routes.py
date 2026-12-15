@@ -2,6 +2,7 @@
 
 Public by design: it reveals only "ok" or "unavailable", never error details.
 """
+
 from flask import Blueprint, jsonify
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError

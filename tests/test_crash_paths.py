@@ -3,6 +3,7 @@
 The strict-xfail tests in test_known_bugs.py pinned the crashes; these tests
 pin the intended handling: a clear message and no change to the database.
 """
+
 import html
 
 from helpers import flashes, login

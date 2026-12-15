@@ -3,8 +3,8 @@
 Every protected route redirects to "/login" with the same flash message when the
 session is missing or belongs to another role.
 """
-import pytest
 
+import pytest
 from helpers import flashes, hashed, location, login
 
 DENIED = ("danger", "You are not authorised to access that! Please login with proper credentials.")
@@ -104,8 +104,11 @@ def test_discharge_is_denied_to_other_roles(client, query, role):
     assert query("SELECT status FROM patient_details WHERE id = 1") == [("Admitted",)]
 
 
-ROLE_NAME = {"desk": "registration_desk_executive", "pharmacy": "pharmacy_executive",
-             "diagnostics": "diagnostic_executive"}
+ROLE_NAME = {
+    "desk": "registration_desk_executive",
+    "pharmacy": "pharmacy_executive",
+    "diagnostics": "diagnostic_executive",
+}
 EXPECTED_ROLES = {route: role for route, role in {**GET_ROUTES, **DENY_ONLY_ROUTES}.items()}
 EXPECTED_ROLES.update({"/Discharge": "desk", "/logout": None})
 
@@ -121,7 +124,5 @@ def test_every_protected_view_declares_the_tested_roles(app):
         assert hasattr(view, "required_roles"), "%s has no @role_required" % rule.rule
         seen[rule.rule] = set(view.required_roles)
     all_roles = set(ROLE_NAME.values())
-    expected = {
-        route: all_roles if role is None else {ROLE_NAME[role]} for route, role in EXPECTED_ROLES.items()
-    }
+    expected = {route: all_roles if role is None else {ROLE_NAME[role]} for route, role in EXPECTED_ROLES.items()}
     assert seen == expected

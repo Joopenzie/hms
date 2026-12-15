@@ -18,6 +18,7 @@ is put on sys.path below. Run from anywhere:
 
     python scripts/smoke_legacy.py
 """
+
 import os
 import platform
 import sys
@@ -57,9 +58,7 @@ def main() -> int:
     def check(label, response, expected_status, must_contain=None):
         nonlocal ok
         body = response.get_data(as_text=True)
-        passed = response.status_code == expected_status and (
-            must_contain is None or must_contain in body
-        )
+        passed = response.status_code == expected_status and (must_contain is None or must_contain in body)
         ok &= passed
         print(f"[{'PASS' if passed else 'FAIL'}] {label}: HTTP {response.status_code}")
 

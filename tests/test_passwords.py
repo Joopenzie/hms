@@ -1,12 +1,12 @@
 """Password storage (issue #11, finding F6): hashes only, never plaintext."""
+
 import re
 import sqlite3
 
-import pytest
-from werkzeug.security import generate_password_hash
-
 import legacy_harness
+import pytest
 from helpers import USERS, flashes
+from werkzeug.security import generate_password_hash
 
 HASH = re.compile(r"^(pbkdf2:sha256:\d+\$[^$]+\$[0-9a-f]{64}|scrypt:\d+:\d+:\d+\$[^$]+\$[0-9a-f]+)$")
 
@@ -28,8 +28,10 @@ def test_test_database_stores_only_hashes(db_path):
 
 
 def test_hashed_password_logs_in(client, query):
-    query("INSERT INTO user_store (login, password, role) VALUES (?, ?, 'registration_desk_executive')",
-          ("hash0001@A", generate_password_hash("Hash@1234A")))
+    query(
+        "INSERT INTO user_store (login, password, role) VALUES (?, ?, 'registration_desk_executive')",
+        ("hash0001@A", generate_password_hash("Hash@1234A")),
+    )
     assert ("success", "Login successful!") in _login(client, "hash0001@A", "Hash@1234A")
 
 

@@ -1,4 +1,5 @@
 """Final bill and discharge (blueprint ``billing``; split from Routes.py in #9)."""
+
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 
 from hms.auth.decorators import DESK, role_required
@@ -26,26 +27,37 @@ def billing():
     flash("Patient found", "success")
     medicine = patient_medicines(found)
     test = Patient_test.query.join(Diagnosis, Patient_test.test_id == Diagnosis.id).filter(
-        Patient_test.patient_id == found.id)
+        Patient_test.patient_id == found.id
+    )
     try:
         bill = calculate_bill(
-            found.admission_date, found.bed_type,
+            found.admission_date,
+            found.bed_type,
             medicines=[(m.medicine.medicine_amount, m.medicine_quantity) for m in (medicine or [])],
-            tests=[t.diagnosis.test_amount for t in test])
+            tests=[t.diagnosis.test_amount for t in test],
+        )
     except UnknownBedType:
         # Unknown bed type: no rate to bill with (F18, issue #13).
         flash("Unknown bed type '%s': room charges cannot be calculated." % found.bed_type, "danger")
         return render_template('billing.html', form=form, tbill=0, mbill=0, total=0)
-    return render_template('billing.html', patient=patient, medicine=medicine, tests=test,
-                           mbill=bill.medicines, tbill=bill.tests, days=bill.days, charges=bill.rate,
-                           total=bill.room, pid=found.id)
+    return render_template(
+        'billing.html',
+        patient=patient,
+        medicine=medicine,
+        tests=test,
+        mbill=bill.medicines,
+        tbill=bill.tests,
+        days=bill.days,
+        charges=bill.rate,
+        total=bill.room,
+        pid=found.id,
+    )
 
 
 @bp.route('/Discharge', methods=["POST"])
 @role_required(DESK)
 def discharge():
-    patient = Patient_details.query.filter_by(
-        id=request.form.get('pid')).first()
+    patient = Patient_details.query.filter_by(id=request.form.get('pid')).first()
     if patient:
         # Check if the patient is already discharged
         if patient.status == 'Discharged':
