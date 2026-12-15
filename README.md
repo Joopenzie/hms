@@ -12,8 +12,9 @@ This repository is a fork of [`ayushgd/hms`](https://github.com/ayushgd/hms)
 (MIT licence, 2020, see [Credits](#credits)). It was re-engineered for the course
 SFT7303 *Software Development Management and Reengineering*. The screens and URLs
 are unchanged; the code, security, tests and delivery were rebuilt step by step.
-Release: [v2.0.0](https://github.com/Joopenzie/hms/releases/tag/v2.0.0); changes
-are listed in [`CHANGELOG.md`](CHANGELOG.md).
+Latest release: [v2.0.1](https://github.com/Joopenzie/hms/releases/tag/v2.0.1)
+(the re-engineered version is [v2.0.0](https://github.com/Joopenzie/hms/releases/tag/v2.0.0));
+changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
 
 | | Legacy (tag `v0-legacy-baseline`) | Now |
 |---|---|---|
