@@ -11,6 +11,11 @@ creates a GitHub Release whose notes are the matching section below.
 
 ## [Unreleased]
 
+### Fixed
+
+- The admission date pre-filled on the create and update forms was the server's
+  start-up date: the default was computed at import (#44).
+
 ## [2.0.0] - 2026-12-15
 
 Re-engineering of the 2020 application (course SFT7303). The user interface and

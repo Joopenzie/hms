@@ -428,17 +428,17 @@ Three practices did most of the work:
 - The mutation test covers 6 hand-written mutations.
 - The legacy class names and message texts were kept on purpose, because the tests
   pin the behaviour. They account for most of the remaining pylint messages.
-- A bug found during the evaluation is not fixed: the default admission date is
-  computed when the module is imported. It is tracked as issue #44.
+- A bug found during the evaluation (the default admission date was computed
+  when the module was imported) was fixed after it, in #44, test first. The
+  evaluation metrics were measured before that fix.
 
 **Recommendations.**
 
-1. Fix #44.
-2. Introduce Flask-Migrate before the next schema change, and PostgreSQL for more
+1. Introduce Flask-Migrate before the next schema change, and PostgreSQL for more
    than one site.
-3. Add login rate limiting and an audit log; consider MFA for staff.
-4. Replace tuple `SelectField` choices before WTForms 3.4.
-5. Add a pylint gate and a real mutation-testing run on the service modules.
+2. Add login rate limiting and an audit log; consider MFA for staff.
+3. Replace tuple `SelectField` choices before WTForms 3.4.
+4. Add a pylint gate and a real mutation-testing run on the service modules.
 
 # References {-}
 
