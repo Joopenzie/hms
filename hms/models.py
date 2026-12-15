@@ -1,6 +1,11 @@
 from .extensions import db
-from datetime import datetime
+from datetime import datetime, timezone
 from werkzeug.security import check_password_hash, generate_password_hash
+
+def _utc_now():
+    """Naive UTC timestamp, as datetime.utcnow() gave (deprecated in Python 3.12, #15)."""
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
 
 # UserStore
 class UserStore(db.Model):
@@ -12,7 +17,7 @@ class UserStore(db.Model):
     # One of auth.ROLES (issue #12, F5); NULL means the account cannot log in.
     role = db.Column(db.String(32), nullable=True)
     date_created = db.Column(db.DateTime, nullable=False,
-                             default=datetime.utcnow)
+                             default=_utc_now)
 
     def set_password(self, password):
         self.password = generate_password_hash(password)
