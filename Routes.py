@@ -5,11 +5,11 @@ from .Forms import Login_form, Patient_create, Patient_delete, delete_result, Pa
 from .Models import UserStore, Patient_test, Patient_Medicine, Patient_details, Diagnosis, Medicine
 from .Config import db
 
-# store patient ID for querying
-pid = 0
-issue_med = None
-quantity = []
-add_test = None
+# Per-user working state lives in the user's own session (a signed cookie),
+# never in module variables shared by every request (finding F4, issue #10):
+#   session['pid']       - patient selected in the current workflow
+#   session['issue_med'] - pharmacy cart {medicine name: {...}}
+#   session['add_test']  - diagnostics cart {test name: {...}}
 
 
 @app.context_processor
@@ -117,8 +117,7 @@ def delete_patient():
 
     form = Patient_delete()
     if form.validate_on_submit():
-        global pid
-        pid = int(form.patient_id.data)
+        session['pid'] = int(form.patient_id.data)
         # Query for patient_details
         patient = Patient_details.query.filter(
             Patient_details.id == int(form.patient_id.data))
@@ -141,8 +140,7 @@ def delete_patient2():
 
     form2 = delete_result()
     if form2.validate_on_submit():
-        global pid
-        print(pid)
+        pid = session.get('pid')
         # delete query
         Patient_details.query.filter_by(id=pid).delete()
         db.session.commit()
@@ -170,8 +168,7 @@ def search_patient():
     form = Patient_delete()
     if request.method == 'POST':
         if form.validate_on_submit():
-            global pid
-            pid = int(form.patient_id.data)
+            session['pid'] = int(form.patient_id.data)
             # Query for patient_details
             patient = Patient_details.query.filter(
                 Patient_details.id == int(form.patient_id.data))
@@ -199,8 +196,7 @@ def update_patient():
 
     form = Patient_delete()
     if form.validate_on_submit():
-        global pid
-        pid = int(form.patient_id.data)
+        session['pid'] = int(form.patient_id.data)
         # Query for patient details
         patient = Patient_details.query.filter(
             Patient_details.id == int(form.patient_id.data))
@@ -225,9 +221,9 @@ def update_result():
         return redirect(url_for('main'))
 
     form = Patient_update()
+    pid = session.get('pid')
     if request.method == "POST":
         if form.validate_on_submit():
-            global pid
             if request.form.get('stt') != "":
                 if request.form.get('state_list') == None or request.form.get('state_list') == "":
                     # Query for patient Details
@@ -325,16 +321,14 @@ def get_patient():
     form = Patient_delete()
     if request.method == 'POST':
         if form.validate_on_submit():
-            global pid
-            global issue_med
-            pid = int(form.patient_id.data)
+            session['pid'] = int(form.patient_id.data)
             # Query for patient details
             patient = Patient_details.query.filter(
                 Patient_details.id == int(form.patient_id.data))
             for patient_1 in patient:
                 if patient_1:
                     flash("Patient found!", "success")
-                    issue_med = None
+                    session['issue_med'] = None
                     medicine = med_patient(patient_1)
                     if medicine != None:
                         return render_template("get_patient_details.html", title="Search patient", patient=patient, medicine=medicine.all())
@@ -350,8 +344,7 @@ def issue_medicine():
     if check_session() != 'pharmacy_executive':
         flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
         return redirect(url_for('main'))
-    global issue_med
-    global pid
+    issue_med = session.get('issue_med')
     form = issue_medicine_form()
     form.medicine_name.choices = []
     medicine = Medicine.query.all()
@@ -374,6 +367,7 @@ def issue_medicine():
         else:
             issue_med[name] = {
                 'name': name, 'quantity': quantity, 'medid': medid, 'rate': rate}
+        session['issue_med'] = issue_med
         flash("Medicine Added!", "success")
         return render_template("issue_medicine.html", form=form, medicine=issue_med)
     return render_template("issue_medicine.html", form=form, medicine=issue_med)
@@ -385,8 +379,8 @@ def update():
     if check_session() != 'pharmacy_executive':
         flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
         return redirect(url_for('main'))
-    global issue_med
-    global pid
+    issue_med = session.get('issue_med')
+    pid = session.get('pid')
     for i in issue_med:
         med_name = str(issue_med[i]['name'])
         med_id = int(issue_med[i]['medid'])
@@ -410,7 +404,7 @@ def update():
             medicine.medicine_quantity = new_quant
             patient.medicine_quantity += med_quant
             db.session.commit()
-    issue_med = None
+    session['issue_med'] = None
     flash("successfully updated", "success")
     return redirect(url_for('get_patient'))
 
@@ -442,14 +436,13 @@ def patient_diagnosis():
     form = Patient_delete()
     if request.method == 'POST':
         if form.validate_on_submit():
-            global pid
-            global add_test
             pid = int(form.patient_id.data)
+            session['pid'] = pid
             patient = Patient_details.query.filter(
                 Patient_details.id == int(form.patient_id.data))
             for patient_1 in patient:
                 if patient_1:
-                    add_test = None
+                    session['add_test'] = None
                     flash("patient found", "success")
                     # Query for patient_diagnostics
                     if Patient_test.query.filter(Patient_test.patient_id == patient_1.id).first() == None:
@@ -469,8 +462,8 @@ def diagnostics():
     if check_session() != 'diagnostic_executive':
         flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
         return redirect(url_for('main'))
-    global pid
-    global add_test
+    pid = session.get('pid')
+    add_test = session.get('add_test')
     form = add_diagnosis()
     if form.validate_on_submit():
         testname = form.diagnosis.data
@@ -481,6 +474,7 @@ def diagnostics():
             add_test[testname] = {'name': testname, 'amount': test.test_amount}
         else:
             add_test[testname] = {'name': testname, 'amount': test.test_amount}
+        session['add_test'] = add_test
         flash("medicine added", "success")
         return render_template("diagnostics.html", pid=pid, title="Conduct Diagnostics", form=form, tests=add_test)
     return render_template("diagnostics.html", pid=pid, title="Conduct Diagnostics", form=form, tests=add_test)
@@ -491,8 +485,8 @@ def update_test():
     if check_session() != 'diagnostic_executive':
         flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
         return redirect(url_for('main'))
-    global pid
-    global add_test
+    pid = session.get('pid')
+    add_test = session.get('add_test')
     for i in add_test:
         name = add_test[i]['name']
         # Query for diagnostics
@@ -501,7 +495,7 @@ def update_test():
         # Add the diagnostic to db
         db.session.add(Patient_test(patient_id=pid, test_id=tid))
         db.session.commit()
-    add_test = None
+    session['add_test'] = None
     flash("Successfully updated", "success")
     return redirect(url_for('patient_diagnosis'))
 
