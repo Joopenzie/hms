@@ -14,7 +14,7 @@ set -u
 PY="${1:-python}"
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
-TARGETS="hms/auth/routes.py hms/patients/routes.py hms/pharmacy/routes.py hms/billing/routes.py"
+TARGETS="hms/auth/routes.py hms/patients/routes.py hms/patients/services.py hms/pharmacy/routes.py hms/billing/routes.py hms/billing/services.py"
 if ! git diff --quiet -- $TARGETS; then
   echo "uncommitted changes in $TARGETS; refusing to mutate them." >&2
   exit 2
@@ -36,7 +36,7 @@ mutate() {
   git checkout -q -- "$target"
 }
 
-mutate "billing: general ward rate 2000 -> 2001"   hms/billing/routes.py   's/charges = 2000/charges = 2001/'
+mutate "billing: general ward rate 2000 -> 2001"   hms/billing/services.py '/general ward/s/2000/2001/'
 mutate "pharmacy: stock not decremented"            hms/pharmacy/routes.py  's/new_quant = current_quant-med_quant/new_quant = current_quant/'
 mutate "update: address not saved"                  hms/patients/routes.py  '0,/update({"address": address})/s//update({"address": "x"})/'
 mutate "discharge: wrong status value"              hms/billing/routes.py   "s/patient.status = 'Discharged'/patient.status = 'Discharge'/"
