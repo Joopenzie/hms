@@ -1,0 +1,41 @@
+erDiagram
+    diagnosis {
+        INTEGER id PK
+        VARCHAR test_name
+        INTEGER test_amount
+    }
+    medicine {
+        INTEGER id PK
+        VARCHAR medicine_name
+        INTEGER medicine_amount
+        INTEGER medicine_quantity
+    }
+    patient__medicine {
+        INTEGER id PK
+        INTEGER patient_id
+        INTEGER medicine_id
+        INTEGER medicine_quantity
+    }
+    patient_details {
+        INTEGER id PK
+        VARCHAR name
+        INTEGER age
+        VARCHAR ssn_id
+        DATE admission_date
+        VARCHAR bed_type
+        VARCHAR address
+        VARCHAR city
+        VARCHAR state
+        VARCHAR status
+    }
+    patient_test {
+        INTEGER id PK
+        INTEGER patient_id
+        INTEGER test_id
+    }
+    user_store {
+        INTEGER id PK
+        VARCHAR login
+        VARCHAR password
+        DATETIME date_created
+    }

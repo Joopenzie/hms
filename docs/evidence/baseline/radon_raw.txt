@@ -1,0 +1,72 @@
+Config.py
+    LOC: 12
+    LLOC: 8
+    SLOC: 8
+    Comments: 1
+    Single comments: 1
+    Multi: 0
+    Blank: 3
+    - Comment Stats
+        (C % L): 8%
+        (C % S): 12%
+        (C + M % L): 8%
+Forms.py
+    LOC: 190
+    LLOC: 125
+    SLOC: 143
+    Comments: 8
+    Single comments: 8
+    Multi: 4
+    Blank: 35
+    - Comment Stats
+        (C % L): 4%
+        (C % S): 6%
+        (C + M % L): 6%
+Models.py
+    LOC: 85
+    LLOC: 58
+    SLOC: 61
+    Comments: 8
+    Single comments: 8
+    Multi: 0
+    Blank: 16
+    - Comment Stats
+        (C % L): 9%
+        (C % S): 13%
+        (C + M % L): 9%
+Routes.py
+    LOC: 592
+    LLOC: 416
+    SLOC: 429
+    Comments: 80
+    Single comments: 80
+    Multi: 0
+    Blank: 83
+    - Comment Stats
+        (C % L): 14%
+        (C % S): 19%
+        (C + M % L): 14%
+__init__.py
+    LOC: 11
+    LLOC: 7
+    SLOC: 7
+    Comments: 1
+    Single comments: 1
+    Multi: 0
+    Blank: 3
+    - Comment Stats
+        (C % L): 9%
+        (C % S): 14%
+        (C + M % L): 9%
+** Total **
+    LOC: 890
+    LLOC: 614
+    SLOC: 648
+    Comments: 98
+    Single comments: 98
+    Multi: 4
+    Blank: 140
+    - Comment Stats
+        (C % L): 11%
+        (C % S): 15%
+        (C + M % L): 11%

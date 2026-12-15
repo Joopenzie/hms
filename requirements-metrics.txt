@@ -1,0 +1,8 @@
+# Pinned tool versions used by scripts/metrics.sh.
+# The SAME versions are used for the "before" (Python 3.8, legacy stack) and
+# "after" snapshots, so differences in scores come from the code, not the tools.
+# These are the newest releases that still support Python 3.8.
+radon==6.0.1
+pylint==3.2.7
+bandit==1.7.10
+pip-audit==2.7.3
