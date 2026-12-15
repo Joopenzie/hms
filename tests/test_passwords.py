@@ -1,6 +1,5 @@
 """Password storage (issue #11, finding F6): hashes only, never plaintext."""
 import re
-import shutil
 import sqlite3
 
 import pytest
@@ -29,7 +28,8 @@ def test_test_database_stores_only_hashes(db_path):
 
 
 def test_hashed_password_logs_in(client, query):
-    query("INSERT INTO user_store (login, password) VALUES (?, ?)", ("hash0001@A", generate_password_hash("Hash@1234A")))
+    query("INSERT INTO user_store (login, password, role) VALUES (?, ?, 'registration_desk_executive')",
+          ("hash0001@A", generate_password_hash("Hash@1234A")))
     assert ("success", "Login successful!") in _login(client, "hash0001@A", "Hash@1234A")
 
 
@@ -70,11 +70,7 @@ def test_seed_demo_stores_hashes(legacy, tmp_path, monkeypatch):
 def plaintext_db(legacy, tmp_path):
     """A copy of the legacy-format database where passwords are stored in plaintext."""
     path = tmp_path / "legacy.db"
-    shutil.copyfile(legacy_harness.template_path(), path)
-    conn = sqlite3.connect(path)
-    conn.executemany("UPDATE user_store SET password = ? WHERE login = ?", [(pw, lg) for lg, pw in USERS.values()])
-    conn.commit()
-    conn.close()
+    legacy_harness.build_database(path, legacy=True)
     legacy_harness.point_engine_at(path)
     legacy["db"].session.remove()
     yield path

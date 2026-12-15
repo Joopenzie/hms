@@ -1,0 +1,13 @@
+# Issue #12: role tests run BEFORE the implementation (expected to fail)
+# commit: 807f161 + uncommitted test changes
+# date: 2026-12-15 17:23 +0500
+# command: python -m pytest -q
+
+FAILED tests/test_access_control.py::test_login_suffix_does_not_grant_a_role
+FAILED tests/test_access_control.py::test_account_without_role_cannot_log_in
+FAILED tests/test_access_control.py::test_every_protected_view_declares_the_tested_roles
+FAILED tests/test_roles.py::test_upgrade_adds_role_column_and_assigns_roles_from_the_old_suffix
+FAILED tests/test_roles.py::test_upgraded_legacy_user_logs_in_with_the_migrated_role
+FAILED tests/test_roles.py::test_upgrade_is_idempotent - AssertionError: Usag...
+FAILED tests/test_roles.py::test_seed_demo_assigns_roles - sqlite3.Operationa...
+7 failed, 145 passed, 3 xfailed in 9.82s

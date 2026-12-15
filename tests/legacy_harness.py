@@ -24,7 +24,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from helpers import DIAGNOSES, MEDICINES, PATIENTS, TODAY, USERS, hashed
+from helpers import DIAGNOSES, MEDICINES, PATIENTS, ROLE, TODAY, USERS, hashed
 
 REPO_DIR = Path(__file__).resolve().parents[1]
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -32,15 +32,25 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 _STATE = {"uri": None, "template": None}
 
 
-def build_database(path: Path) -> None:
-    """Create the legacy schema and the deterministic seed data in ``path``."""
+def build_database(path: Path, legacy: bool = False) -> None:
+    """Create the schema and the deterministic seed data in ``path``.
+
+    ``legacy=True`` reproduces a database as the legacy version left it:
+    plaintext passwords (until #11) and no ``role`` column (until #12). It is
+    the input for the migration tests. The default is the current format, the
+    state ``flask migrate-passwords`` + ``flask migrate-roles`` produce.
+    """
     conn = sqlite3.connect(path)
     try:
         conn.executescript((FIXTURES / "legacy_schema.sql").read_text(encoding="utf-8"))
-        conn.executemany(  # the app stores hashes since #11
-            "INSERT INTO user_store (login, password) VALUES (?, ?)",
-            [(login, hashed(password)) for login, password in USERS.values()],
-        )
+        if legacy:
+            conn.executemany("INSERT INTO user_store (login, password) VALUES (?, ?)", list(USERS.values()))
+        else:
+            conn.execute("ALTER TABLE user_store ADD COLUMN role VARCHAR(32)")
+            conn.executemany(
+                "INSERT INTO user_store (login, password, role) VALUES (?, ?, ?)",
+                [(login, hashed(password), ROLE[key]) for key, (login, password) in USERS.items()],
+            )
         conn.executemany(
             "INSERT INTO medicine (id, medicine_name, medicine_amount, medicine_quantity) VALUES (?, ?, ?, ?)",
             MEDICINES,
