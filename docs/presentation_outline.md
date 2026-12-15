@@ -111,8 +111,8 @@ evidence files. The live demo follows slide 11 (`docs/demo_script.md`).
   migration
 - Drill: old code fails on upgraded data, works after the restore (checksum
   equal); container rollback keeps the data
-- Limits: SQLite, no MFA or audit log, test-client tests only, issue #44 found and
-  not fixed
+- Limits: SQLite, no MFA or audit log, test-client tests only. Issue #44 was
+  found during the evaluation and fixed after it, test first
 - **Visual:** the drill log excerpt (`evidence/rollback_drill.txt`)
 
 ## 13. What I learned and how AI was used

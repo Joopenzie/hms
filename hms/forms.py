@@ -10,6 +10,16 @@ from wtforms.validators import DataRequired, Length, ValidationError
 # legacy type="text" via widget=TextInput() so the UI does not change (#15).
 from .models import Diagnosis, Medicine, Patient_details
 
+
+def _today():
+    """Default admission date, computed each time a form is built (#44).
+
+    Until #44 the forms used ``default=datetime.date.today()``, evaluated once at
+    import: a long-running server pre-filled its start-up date.
+    """
+    return datetime.date.today()
+
+
 # Field validators are plain callables (WTForms calls validator(form, field)).
 # Until #20 they inherited from FlaskForm without being forms, and three of them
 # overwrote their default message with an empty one.
@@ -116,9 +126,7 @@ class Patient_create(FlaskForm):
             check_length(min=1, max=3, message="age should be 1-3 digits long"),
         ],
     )
-    date = DateField(
-        'enter date', format="%Y-%m-%d", validators=[DataRequired('please enter date')], default=datetime.date.today()
-    )
+    date = DateField('enter date', format="%Y-%m-%d", validators=[DataRequired('please enter date')], default=_today)
     Type_of_bed = SelectField(
         'bed type',
         choices=[('General ward', 'General ward'), ('Semi sharing', 'Semi sharing'), ('single room', 'single room')],
@@ -163,9 +171,7 @@ class Patient_update(FlaskForm):
             check_length(min=1, max=3, message="age should be 1-3 digits long"),
         ],
     )
-    date = DateField(
-        'enter date', format="%Y-%m-%d", validators=[DataRequired('please enter date')], default=datetime.date.today()
-    )
+    date = DateField('enter date', format="%Y-%m-%d", validators=[DataRequired('please enter date')], default=_today)
     Type_of_bed = SelectField(
         'bed type',
         choices=[('General ward', 'General ward'), ('Semi sharing', 'Semi sharing'), ('single room', 'single room')],

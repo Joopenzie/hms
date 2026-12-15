@@ -136,12 +136,12 @@ smaller. The report discusses this under governance.
   bug, not the database limit.
 - **No schema migration tool.** `flask upgrade-db` handles the one 2020 → 2.0
   migration. Future schema changes need Alembic (Flask-Migrate).
-- **Default admission date is computed once.** Found during this evaluation and
-  not fixed: `Patient_create` and `Patient_update` use
-  `default=datetime.date.today()`, which is evaluated when the module is imported.
-  In a long-running process the pre-filled date stays the start-up date. The fix
-  is to pass the function (`default=datetime.date.today`) with a test; it is
-  listed as a follow-up.
+- **Default admission date was computed once.** Found during this evaluation:
+  `Patient_create` and `Patient_update` used `default=datetime.date.today()`,
+  which is evaluated when the module is imported, so a long-running process kept
+  pre-filling its start-up date. Not fixed in #20; filed as #44 and fixed
+  afterwards, test first (`tests/form_defaults_44.txt`). The metrics above were
+  measured before that fix.
 - **Tests run in Flask's test client.** There is no browser end-to-end test. The
   Docker check and the rollback drill log in over real HTTP, with a CSRF token, but
   cover only a few pages.
@@ -154,10 +154,9 @@ smaller. The report discusses this under governance.
 
 ## 7. Recommendations
 
-1. Fix the admission-date default (section 6).
-2. Add Flask-Migrate before the next schema change, and move to PostgreSQL for
+1. Add Flask-Migrate before the next schema change, and move to PostgreSQL for
    more than one site.
-3. Add login rate limiting and an audit log. Consider MFA for staff accounts.
-4. Replace tuple `SelectField` choices before upgrading WTForms.
-5. Raise the CI gates gradually: pylint score in CI, and a real mutation-testing
+2. Add login rate limiting and an audit log. Consider MFA for staff accounts.
+3. Replace tuple `SelectField` choices before upgrading WTForms.
+4. Raise the CI gates gradually: pylint score in CI, and a real mutation-testing
    run (mutmut) on the service modules.
