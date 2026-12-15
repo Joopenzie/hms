@@ -1,0 +1,57 @@
+# #21: git workflow figures for the report
+# commit: cf884c8 (v2.0.0-16-gcf884c8)
+
+## commits after the baseline tag on master
+$ git rev-list --count v0-legacy-baseline..master
+131
+$ git rev-list --count --no-merges v0-legacy-baseline..master
+110
+$ git rev-list --count --merges v0-legacy-baseline..master
+21
+
+## non-merge commits by Conventional Commits type
+$ git log --no-merges --format=%s v0-legacy-baseline..master | sed -E 's/^([a-z]+)(\(.*\))?!?:.*/\1/' | sort | uniq -c | sort -rn
+     40 docs
+     21 test
+     20 chore
+      8 refactor
+      8 feat
+      7 ci
+      5 fix
+      1 style
+
+## non-merge commits whose body references an issue (refs/closes #N)
+$ git log --no-merges --format=%H v0-legacy-baseline..master | while read h; do git log -1 --format=%B $h | grep -qiE '(refs|closes|fixes) #[0-9]+' && echo y; done | wc -l
+110 of 110
+
+## pull requests (merged into master)
+$ gh pr list --state merged --base master --limit 100 --json number,title,mergedAt
+#2	2026-12-15T11:04:19Z	2026-12-15T11:38:41Z	Phase 1: legacy baseline (metrics, diagrams, findings)
+#23	2026-12-15T11:39:11Z	2026-12-15T11:42:54Z	Phase 2: governance, backlog, risks, change control
+#24	2026-12-15T11:41:55Z	2026-12-15T11:43:03Z	Phase 3: modernization strategy and target architecture
+#25	2026-12-15T11:44:41Z	2026-12-15T11:55:47Z	docs: correct phase 1 actual time in the schedule
+#26	2026-12-15T11:45:43Z	2026-12-15T11:55:52Z	Reproducible environment: UTF-8 requirements, dev requirements, .gitignore
+#27	2026-12-15T11:54:44Z	2026-12-15T11:55:58Z	Characterisation test safety net for the legacy behaviour
+#28	2026-12-15T12:00:52Z	2026-12-15T12:02:26Z	refactor: move per-user workflow state to the session (#10)
+#29	2026-12-15T12:05:40Z	2026-12-15T12:07:31Z	feat: configuration and secrets from the environment (#7)
+#30	2026-12-15T12:11:18Z	2026-12-15T12:13:08Z	chore: remove committed database and credentials; add init-db/seed-demo (#8)
+#31	2026-12-15T12:17:25Z	2026-12-15T12:20:59Z	feat: hash passwords and migrate existing ones (#11)
+#32	2026-12-15T12:26:59Z	2026-12-15T12:30:38Z	feat: explicit user role and @role_required (#12)
+#33	2026-12-15T12:36:52Z	2026-12-15T12:41:11Z	ci: GitHub Actions for tests, security, metrics and image (#18)
+#35	2026-12-15T12:51:09Z	2026-12-15T12:58:34Z	refactor: application factory and blueprints (#9)
+#36	2026-12-15T13:01:48Z	2026-12-15T13:07:41Z	fix: messages instead of HTTP 500 on billing and cart crash paths (#13)
+#37	2026-12-15T13:11:00Z	2026-12-15T13:14:49Z	fix: CSRF on every POST; data-changing routes POST-only (#34)
+#38	2026-12-15T13:45:18Z	2026-12-15T13:51:52Z	chore: upgrade to Flask 3 / SQLAlchemy 2 on Python 3.12; pip-audit 0 (#15)
+#39	2026-12-15T13:56:27Z	2026-12-15T14:00:32Z	feat: Docker image, compose and /healthz (#17)
+#40	2026-12-15T14:13:21Z	2026-12-15T14:17:44Z	refactor: service layer for billing and patient update; no function above CC 10 (#14)
+#41	2026-12-15T14:26:07Z	2026-12-15T14:28:38Z	chore: ruff lint and format, CI gates (#16)
+#42	2026-12-15T14:31:14Z	2026-12-15T14:36:05Z	feat: CHANGELOG and tag-driven release workflow (#19)
+#43	2026-12-15T14:53:29Z	2026-12-15T14:57:05Z	docs: evaluation, success criteria and rehearsed rollback (#20)
+count: 21
+
+## first and last merge
+2026-12-15T11:38:41Z .. 2026-12-15T14:57:05Z
+
+## issues
+$ gh issue list --state all --limit 100 --json number,state --jq 'group_by(.state) | map({state: .[0].state, n: length})'
+[{"n":20,"state":"CLOSED"},{"n":2,"state":"OPEN"}]

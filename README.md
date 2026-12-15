@@ -1,173 +1,154 @@
-
-<!-- PROJECT LOGO -->
-<br />
 <p align="center">
-    <img src="static/img/logo.svg" alt="Logo" width="180" height="180">
-  </a>
-
-  <h2 align="center">Hospital Management System</h2>
-  <h5 align="center"><em>(Using Flask)</em></h5>
-
-  <p align="center">
-    <br />
-    <a href="https://github.com/ayushgd/hms/docs/"><strong>Explore the docs »</strong></a>
-    <br />
-    <br />
-    <a href="http://hms-tcs.el.r.appspot.com" target="_blank">View Demo</a>
-    ·
-    <a href="https://github.com/ayushgd/hms/issues">Report Bug | Request features</a>
-    ·
-  </p>
+  <img src="hms/static/img/logo.svg" alt="Logo" width="140" height="140">
 </p>
 
+# Hospital Management System (re-engineered)
 
+A Flask web application for a hospital's registration desk, pharmacy and
+diagnostics staff: register and update patients, issue medicines, record
+diagnostic tests and produce the discharge bill.
 
-<!-- TABLE OF CONTENTS -->
-## Table of Contents
+This repository is a fork of [`ayushgd/hms`](https://github.com/ayushgd/hms)
+(MIT licence, 2020, see [Credits](#credits)). It was re-engineered for the course
+SFT7303 *Software Development Management and Reengineering*. The screens and URLs
+are unchanged; the code, security, tests and delivery were rebuilt step by step.
+Release: [v2.0.0](https://github.com/Joopenzie/hms/releases/tag/v2.0.0); changes
+are listed in [`CHANGELOG.md`](CHANGELOG.md).
 
-* [About the Project](#about-the-project)
-  * [Built With](#built-with)
-* [Getting Started](#getting-started)
-  * [Prerequisites](#prerequisites)
-  * [Installation](#installation)
-  * [Usage](#usage)
-* [Contributing](#contributing)
-* [License](#license)
-* [Contact](#contact)
-* [Acknowledgements](#acknowledgements)
+| | Legacy (tag `v0-legacy-baseline`) | Now |
+|---|---|---|
+| Python | 3.8 only (end of life) | 3.12 |
+| Known vulnerabilities (pip-audit) | 20 | 0 |
+| Tests / line coverage | 0 / 0 % | 239 / 96.9 % |
+| Passwords | plaintext | salted hashes |
+| Roles | last character of the login | explicit `role` column, checked on every route |
+| Concurrent users | shared module globals | per-user session state |
+| Delivery | none | CI on every PR, Docker image, tagged releases |
 
+Figures: [`docs/evaluation.md`](docs/evaluation.md), measured with
+`scripts/metrics.sh` (raw output in [`docs/evidence/`](docs/evidence/)).
 
+## Quick start (local)
 
-<!-- ABOUT THE PROJECT -->
-## About The Project
+Requires Python 3.12.
 
-[![Product Name Screen Shot][product-screenshot]](https://hms-tcs.el.r.appspot.com)
-
-This project was done as a part of TCS Xplore Case Study, by a team of 5 soon-to-be TCSers. This application meets the end user specification but has it's features limited to the functional requirements mentioned in the SRS, due to a short time frame of 6 days. That being said, it's a possibility to add new features to this app over time. Fell free to create a PR and implement any features that you'd like to be a part of this application.
-
-### Built With
-
-* [Bootstrap](https://getbootstrap.com)
-* [JQuery](https://jquery.com)
-* [Flask](https://palletsprojects.com/p/flask/)
-
-
-
-<!-- GETTING STARTED -->
-## Getting Started
-
-Clone the repository to get started
-
-### Prerequisites
-
-* [Python](https://www.python.org/) 3.12 (the dependencies were upgraded in #15; see `docs/migration_log.md`)
-
-### Installation
-
-1. Clone the repo
 ```sh
-git clone https://github.com/ayushgd/hms.git
-```
-2a. Create a Virtual Environment (Optional)
-```sh
-python -m venv .hms
-```
-2b. Activate the virtual environment 
-```sh
-.hms\Scripts\activate
-```
-3. Install the requirements and dependancies
-```sh
+git clone https://github.com/Joopenzie/hms.git
+cd hms
+python -m venv .venv
+. .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.example .env            # sets HMS_ENV=development for a local run
+flask init-db                   # create the tables (instance/HMS.db, git-ignored)
+flask seed-demo                 # demo users and a demo catalogue
+flask run                       # http://localhost:5000
 ```
-4. Configure and create the database (nothing secret is committed; see `.env.example`)
-```sh
-cp .env.example .env        # set HMS_ENV=development for a local run
-flask init-db               # create the tables
-flask seed-demo             # demo users (one per role) + demo catalogue
-```
-The database is created in the Flask instance folder (`instance/HMS.db`,
-git-ignored); set `DATABASE_URL` to use another file. `seed-demo` prints each generated demo password once. Set `DEMO_PASSWORD_DESK`,
-`DEMO_PASSWORD_PHARMACY` and `DEMO_PASSWORD_DIAGNOSTICS` to choose them instead.
 
-5. Run the application
-```sh
-flask run
-```
-Or with Docker (Python 3.12, gunicorn, non-root user, database on a volume):
+`flask seed-demo` prints each generated demo password once. To choose them, set
+`DEMO_PASSWORD_DESK`, `DEMO_PASSWORD_PHARMACY` and `DEMO_PASSWORD_DIAGNOSTICS`
+(10 characters, with a digit, an upper-case letter and a symbol).
+
+## Quick start (Docker)
+
 ```sh
 export SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))")
-docker compose up --build -d          # http://localhost:8000, health at /healthz
+docker compose up --build -d                 # http://localhost:8000, health: /healthz
 docker compose exec web flask seed-demo
 ```
 
-6. View the application on localhost
+The image runs gunicorn as a non-root user. The database lives on the volume
+`hms-data` (`/data/HMS.db`).
+
+## Demo accounts
+
+| Login | Role | Pages |
+|---|---|---|
+| `demo0001@A` | registration desk executive | patients, billing, discharge |
+| `demo0001@P` | pharmacy executive | issue medicines |
+| `demo0001@D` | diagnostic executive | record diagnostic tests |
+
+Passwords are not published; see `flask seed-demo` above.
+
+## Configuration
+
+Settings come from the environment; [`.env.example`](.env.example) lists them.
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `HMS_ENV` | `production`, `development` or `testing` | `production` |
+| `SECRET_KEY` | session signing key; **required** in production | random in development |
+| `DATABASE_URL` | SQLAlchemy URL | `sqlite:///<instance>/HMS.db` |
+| `SESSION_COOKIE_SECURE` | send the session cookie over HTTPS only | `true` in production |
+
+Production refuses to start without `SECRET_KEY` or with the Flask debugger on.
+
+### Upgrading a 2020 database
+
+```sh
+flask upgrade-db     # backs up the file, adds the role column, hashes passwords
 ```
-http://localhost:5000/
+
+The command is idempotent. Password hashes cannot be reversed, so a rollback
+means restoring the backup: see [`docs/rollback.md`](docs/rollback.md).
+
+## Development
+
+```sh
+pip install -r requirements-dev.txt
+python -m pytest                          # 240 tests (CI fails under 90 % coverage)
+ruff check . && ruff format --check .     # lint and format
+bash scripts/mutation_smoke.sh python     # 6 injected bugs, all must be caught
+bash scripts/metrics.sh docs/evidence/after python    # radon, pylint, bandit, pip-audit, coverage
 ```
 
+CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs four jobs on every
+push and pull request: `test`, `security`, `metrics` and `image`. Branch protection
+requires `test` and `security` on `master`. A tag `vX.Y.Z` publishes a GitHub
+Release with notes taken from `CHANGELOG.md`.
 
-### Usage
+## Project structure
 
-#### Login Credentials:
+```text
+hms/                    application package
+  __init__.py           create_app(): config, extensions, blueprints
+  config.py             environment-based profiles
+  models.py, forms.py   ORM models, WTForms forms and validators
+  cli.py                flask init-db / seed-demo / upgrade-db
+  auth/                 login, logout, role_required
+  patients/             create, search, update, delete, list (+ services.py)
+  pharmacy/             issue medicines
+  diagnostics/          record tests
+  billing/              bill and discharge (+ services.py)
+  ops/                  /healthz
+  templates/, static/   the original UI
+tests/                  characterisation, unit, security and isolation tests
+scripts/                metrics, mutation smoke, Docker and rollback checks
+docs/                   governance, strategy, evaluation, report, evidence
+```
 
-Demo accounts are created by `flask seed-demo` (see Installation): `demo0001@A`
-(registration desk), `demo0001@P` (pharmacy), `demo0001@D` (diagnostics).
-Passwords are not published here.
+## Documentation
 
-*Note:* the role is stored in the `role` column of `user_store`
-(`registration_desk_executive`, `pharmacy_executive` or `diagnostic_executive`);
-the last character of the login no longer decides it. A database created by the
-legacy version is upgraded once with `flask upgrade-db` (it backs up the file,
-adds the column, maps the old A/P/D suffixes and hashes plaintext passwords).
+| Document | Content |
+|---|---|
+| [`docs/report/report.pdf`](docs/report/report.pdf) | technical report (source: [`report.md`](docs/report/report.md)) |
+| [`docs/governance.md`](docs/governance.md) | problem, stakeholders, objectives, SDLC, backlog, estimates, risks |
+| [`docs/modernization.md`](docs/modernization.md) | alternatives, decision matrix, target architecture |
+| [`docs/evidence/baseline/FINDINGS.md`](docs/evidence/baseline/FINDINGS.md) | measured state of the legacy system (F1–F21) |
+| [`docs/migration_log.md`](docs/migration_log.md) | dependency upgrade, step by step |
+| [`docs/evaluation.md`](docs/evaluation.md) | before/after, success criteria, limitations |
+| [`docs/rollback.md`](docs/rollback.md) | rollback plan; drill log in `docs/evidence/rollback_drill.txt` |
+| [`docs/presentation_outline.md`](docs/presentation_outline.md), [`docs/demo_script.md`](docs/demo_script.md) | defence material |
 
+## Credits
 
-<!-- CONTRIBUTING -->
-## Contributing
+The original application was written in 2020 for the TCS Xplore case study by
+RamVignesh B., Ayush Saini, Vibhor Aggarwal and Chittaranjan Sahu
+([`ayushgd/hms`](https://github.com/ayushgd/hms)). It uses
+[Bootstrap](https://getbootstrap.com), [jQuery](https://jquery.com),
+[Bootstrap-Select](https://developer.snapappointments.com/bootstrap-select/) and
+[State-City JS](https://github.com/ajayrandhawa/Indian-States-Cities-Database).
+The re-engineering (2026) is by Nikita Stepanenko.
 
-Contributions are what make the open source community such an amazing place to be learn, inspire, and create. Any contributions you make are **greatly appreciated**.
-
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-
-
-<!-- LICENSE -->
 ## License
 
-Distributed under the MIT License. See `LICENSE` for more information.
-
-
-<!-- CONTACT -->
-## Contact
-
-* RamVignesh B. - [![linkedin-shield]](https://linkedin.com/in/ramvigneshb) - ramvignesh.codes@gmail.com
-* Ayush Saini - [![linkedin-shield]](https://www.linkedin.com/in/ayush-saini-570345137/) - ayushgd@gmail.com
-* Vibhor Aggarwal - [![linkedin-shield]](https://www.linkedin.com/in/vibhor-aggarwal-6585a5185/) - vibhor.msn@gmail.com
-* Chittaranjan Sahu - [![linkedin-shield]](https://www.linkedin.com/in/chittaranjan-sahu-7a7289129/) - @gmail.com
-
-Project Link: [https://github.com/ayushgd/hms](https://github.com/ayushgd/repo_name)
-
-
-<!-- ACKNOWLEDGEMENTS -->
-## Acknowledgements
-
-*Thanks to.....*
-* [Bootstrap-Select](https://developer.snapappointments.com/bootstrap-select/)
-* [State-City JS](https://github.com/ajayrandhawa/Indian-States-Cities-Database)
-* [Choose an Open Source License](https://choosealicense.com)
-* [StackOverflow](https://stackoverflow.com)
-
-
-
-<!-- MARKDOWN LINKS & IMAGES -->
-[stars-shield]: https://img.shields.io/github/stars/othneildrew/Best-README-Template.svg?style=flat-square
-[stars-url]: https://github.com/othneildrew/Best-README-Template/stargazers
-[issues-shield]: https://img.shields.io/github/issues/othneildrew/Best-README-Template.svg?style=flat-square
-[issues-url]: https://github.com/othneildrew/Best-README-Template/issues
-[linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=flat-square&logo=linkedin&colorB=555
-[linkedin-url]: https://linkedin.com/in/ramvigneshb
-[product-screenshot]: static/img/screenshot.png
+MIT, see [`LICENSE`](LICENSE).
