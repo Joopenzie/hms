@@ -3,11 +3,11 @@
 
 It must run before any fixture. The repository root contains ``__init__.py``,
 so pytest treats the root as a package and imports it when setting up the first
-test, before that test's fixtures run. That import runs ``Routes.py`` ->
-``Forms.py``, which query the database at import time (finding F16). Without
-this module, that first import would read the committed ``HMS.db``. With it,
-every engine Flask-SQLAlchemy creates points at a temporary database built from
-the legacy schema and deterministic seed data.
+test, before that test's fixtures run. Until #8, that import made ``Forms.py``
+query the database (finding F16); the engine must already point at the test
+database by then, so nothing can read or create a real ``HMS.db``. With this
+module every engine Flask-SQLAlchemy creates points at a temporary database
+built from the legacy schema and deterministic seed data.
 
 How the redirection works: Flask-SQLAlchemy 2.x calls
 ``_EngineConnector.get_uri()`` on every engine access and reconnects when the
