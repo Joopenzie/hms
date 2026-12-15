@@ -160,15 +160,20 @@ def upgrade_db():
         click.echo("%d user(s) without a role: %s" % (len(without_role), ", ".join(without_role)))
 
 
+_USERS_WITH_ROLE = "SELECT id, login, password, role FROM user_store ORDER BY id"
+_USERS_WITHOUT_ROLE = "SELECT id, login, password, NULL FROM user_store ORDER BY id"
+
+
 def _read_users():
     """Return (has_role_column, [(id, login, password, role or None), ...])."""
     # SQLAlchemy 2.0 style: explicit connections and text() for raw SQL (#15).
     with db.engine.connect() as conn:
         columns = {row[1] for row in conn.execute(text("PRAGMA table_info(user_store)"))}
         has_role = "role" in columns
-        rows = conn.execute(
-            text("SELECT id, login, password, %s FROM user_store ORDER BY id" % ("role" if has_role else "NULL"))
-        ).fetchall()
+        # Two fixed statements instead of formatting a column name into the SQL
+        # (bandit B608, found by the after-metrics run in #20).
+        query = _USERS_WITH_ROLE if has_role else _USERS_WITHOUT_ROLE
+        rows = conn.execute(text(query)).fetchall()
     return has_role, rows
 
 
