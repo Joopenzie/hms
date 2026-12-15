@@ -94,6 +94,13 @@ git-ignored); set `DATABASE_URL` to use another file. `seed-demo` prints each ge
 ```sh
 flask run
 ```
+Or with Docker (Python 3.12, gunicorn, non-root user, database on a volume):
+```sh
+export SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))")
+docker compose up --build -d          # http://localhost:8000, health at /healthz
+docker compose exec web flask seed-demo
+```
+
 6. View the application on localhost
 ```
 http://localhost:5000/

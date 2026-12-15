@@ -25,6 +25,7 @@ LEGACY_RULES = {
     ("/updatetest", ("POST",)),  # was GET+POST until #34
     ("/FinalBilling", ("GET", "POST")), ("/Discharge", ("POST",)),
     ("/logout", ("GET",)),
+    ("/healthz", ("GET",)),  # new in #17: container healthcheck, no login
 }
 
 
@@ -37,7 +38,7 @@ def test_urls_are_unchanged(app):
 
 
 def test_each_business_area_is_its_own_blueprint(app):
-    assert set(app.blueprints) == {"auth", "patients", "pharmacy", "diagnostics", "billing"}
+    assert set(app.blueprints) == {"auth", "patients", "pharmacy", "diagnostics", "billing", "ops"}
 
 
 def test_app_is_created_without_touching_a_database(tmp_path):

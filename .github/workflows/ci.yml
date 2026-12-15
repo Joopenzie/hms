@@ -115,9 +115,5 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v7
-      - name: Build the container image (once a Dockerfile exists, #17)
-        if: hashFiles('Dockerfile') != ''
-        run: docker build -t hms:ci .
-      - name: No Dockerfile yet
-        if: hashFiles('Dockerfile') == ''
-        run: echo "Dockerfile arrives with issue 17; nothing to build."
+      - name: Build, start with compose, check health, non-root user, login and restart (#17)
+        run: bash scripts/docker_check.sh

@@ -1,0 +1,17 @@
+.git
+.github
+.venv*
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.coverage
+htmlcov
+instance
+*.db
+*.db.bak*
+.env
+docs
+tests
+scripts
+screenshots
+TZ_HMS_reengineering.md

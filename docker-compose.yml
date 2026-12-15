@@ -1,0 +1,21 @@
+# Local demo: docker compose up --build   then open http://localhost:8000
+# Demo users:  docker compose exec web flask seed-demo
+services:
+  web:
+    build: .
+    image: hms:local
+    ports:
+      - "8000:8000"
+    environment:
+      # Required. Example: export SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))")
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in the shell or in .env}
+      HMS_ENV: production
+      # Plain HTTP on localhost: Secure cookies would never be sent back.
+      # Behind HTTPS set this to true (the production default).
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+    volumes:
+      - hms-data:/data
+    restart: unless-stopped
+
+volumes:
+  hms-data:
