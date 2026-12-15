@@ -54,7 +54,7 @@ def test_two_pharmacists_issue_medicine_to_their_own_patients(make_client, query
     user1.post("/GetPatientDetails/Medicine", data={"patient_id": "1"})
     user1.post("/IssueMedicine", data={"medicine_name": "Paracetamol", "quantity": "5"})
     user2.post("/GetPatientDetails/Medicine", data={"patient_id": "2"})  # resets the shared cart and patient
-    user1.get("/medicine_update")
+    user1.post("/medicine_update")
 
     assert query("SELECT patient_id, medicine_id, medicine_quantity FROM patient__medicine") == [(1, 1, 5)]
 
@@ -79,7 +79,7 @@ def test_two_diagnostic_users_record_tests_for_their_own_patients(make_client, q
     user1.post("/GetPatientDetails/Diagnostics", data={"patient_id": "1"})
     user1.post("/Diagnostics", data={"diagnosis": "MRI"})
     user2.post("/GetPatientDetails/Diagnostics", data={"patient_id": "2"})
-    user1.get("/updatetest")
+    user1.post("/updatetest")
 
     assert query("SELECT patient_id, test_id FROM patient_test") == [(1, 2)]
 
@@ -97,13 +97,13 @@ def test_billing_with_unknown_bed_type_shows_an_error(client, query):
 
 def test_confirming_empty_medicine_cart_is_handled(client):
     login(client, "pharmacy")
-    response = client.get("/medicine_update")
+    response = client.post("/medicine_update")
     assert response.status_code in (200, 302)
 
 
 def test_confirming_empty_test_cart_is_handled(client):
     login(client, "diagnostics")
-    response = client.get("/updatetest")
+    response = client.post("/updatetest")
     assert response.status_code in (200, 302)
 
 

@@ -11,7 +11,8 @@ from hms import create_app
 REPO_DIR = Path(__file__).resolve().parents[1]
 
 # The 18 URL rules of the legacy Routes.py (plus /static), as they were at
-# v0-legacy-baseline. Blueprints must not change a single URL or method.
+# v0-legacy-baseline. Blueprints must not change a single URL or method; the
+# only deliberate change is #34: two routes that change data became POST-only.
 LEGACY_RULES = {
     ("/", ("GET", "POST")), ("/login", ("GET", "POST")), ("/index", ("GET",)),
     ("/CreatePatient", ("GET", "POST")), ("/DeletePatient", ("GET", "POST")),
@@ -19,9 +20,9 @@ LEGACY_RULES = {
     ("/UpdatePatient", ("GET", "POST")), ("/UpdatePatient2", ("GET", "POST")),
     ("/ViewAllPatients", ("GET",)),
     ("/GetPatientDetails/Medicine", ("GET", "POST")), ("/IssueMedicine", ("GET", "POST")),
-    ("/medicine_update", ("GET", "POST")),
+    ("/medicine_update", ("POST",)),  # was GET+POST until #34
     ("/GetPatientDetails/Diagnostics", ("GET", "POST")), ("/Diagnostics", ("GET", "POST")),
-    ("/updatetest", ("GET", "POST")),
+    ("/updatetest", ("POST",)),  # was GET+POST until #34
     ("/FinalBilling", ("GET", "POST")), ("/Discharge", ("POST",)),
     ("/logout", ("GET",)),
 }

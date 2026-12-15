@@ -60,7 +60,7 @@ def diagnostics():
     return render_template("diagnostics.html", pid=pid, title="Conduct Diagnostics", form=form, tests=add_test)
 
 
-@bp.route('/updatetest', methods=['GET', 'POST'])
+@bp.route('/updatetest', methods=['POST'])  # changes data: POST only (#34)
 @role_required(DIAGNOSTICS)
 def update_test():
     pid = session.get('pid')

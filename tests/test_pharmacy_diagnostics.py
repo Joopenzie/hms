@@ -36,7 +36,7 @@ def test_issue_medicine_updates_stock_and_patient_record(pharmacy, query):
     assert ("success", "Medicine Added!") in flashes(added)
     assert "<td>Paracetamol</td>" in added.get_data(as_text=True)  # cart row
 
-    response = pharmacy.get("/medicine_update")
+    response = pharmacy.post("/medicine_update")
     assert response.status_code == 302
     assert location(response) == "/GetPatientDetails/Medicine"
     assert query("SELECT medicine_quantity FROM medicine WHERE id = 1") == [(95,)]
@@ -47,7 +47,7 @@ def test_issuing_same_medicine_again_adds_to_patient_quantity(pharmacy, query):
     for _ in range(2):
         pharmacy.post("/GetPatientDetails/Medicine", data={"patient_id": "1"})
         pharmacy.post("/IssueMedicine", data={"medicine_name": "Amoxicillin", "quantity": "2"})
-        pharmacy.get("/medicine_update")
+        pharmacy.post("/medicine_update")
     assert query("SELECT medicine_quantity FROM medicine WHERE id = 2") == [(46,)]
     assert query("SELECT medicine_quantity FROM patient__medicine WHERE medicine_id = 2") == [(4,)]
 
@@ -88,7 +88,7 @@ def test_add_diagnostic_test(diagnostics, query):
     assert ("success", "medicine added") in flashes(added)
     assert "<td>MRI</td>" in added.get_data(as_text=True)
 
-    response = diagnostics.get("/updatetest")
+    response = diagnostics.post("/updatetest")
     assert response.status_code == 302
     assert location(response) == "/GetPatientDetails/Diagnostics"
     assert query("SELECT patient_id, test_id FROM patient_test") == [(1, 2)]

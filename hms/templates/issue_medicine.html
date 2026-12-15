@@ -64,6 +64,7 @@
     </tbody>
   </table>
   <form method="POST" action="{{url_for('pharmacy.update')}}" style="padding: 10px 10% 0px">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
   <div class="form-group text-center">
     <input type="submit" class="btnSubmit" value="Update" style="color: var(--light); border-radius:2px; background-color: var(--origin); width: 200px; padding: 10px;"/>                   
   </div>

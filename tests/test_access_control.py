@@ -31,11 +31,17 @@ DENY_ONLY_ROUTES = {
     "/updatetest": "diagnostics",
 }
 ROLES = ["desk", "pharmacy", "diagnostics"]
+# Since #34 these change data on POST only (GET answers 405), so they are requested with POST.
+POST_ONLY = {"/medicine_update", "/updatetest"}
+
+
+def _request(client, route):
+    return client.post(route) if route in POST_ONLY else client.get(route)
 
 
 @pytest.mark.parametrize("route", sorted({**GET_ROUTES, **DENY_ONLY_ROUTES}))
 def test_anonymous_user_is_redirected(client, route):
-    response = client.get(route)
+    response = _request(client, route)
     assert response.status_code == 302
     assert location(response) == "/login"
     assert DENIED in flashes(client.get("/login"))
@@ -63,7 +69,7 @@ def test_role_matrix(client, role, route, allowed):
 def test_follow_up_routes_deny_other_roles(client, route, owner):
     other = next(r for r in ROLES if r != owner)
     login(client, other)
-    response = client.get(route)
+    response = _request(client, route)
     assert response.status_code == 302
 
 

@@ -13,7 +13,7 @@ from datetime import date
 from flask import Flask
 
 from hms.config import load_config
-from hms.extensions import db
+from hms.extensions import csrf, db
 
 
 def create_app(config_name=None, environ=None, **overrides):
@@ -37,6 +37,7 @@ def create_app(config_name=None, environ=None, **overrides):
         app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(app.instance_path, "HMS.db")
 
     db.init_app(app)
+    csrf.init_app(app)
 
     # Imported here so that importing `hms` alone stays cheap and cycle-free.
     from hms import auth, billing, cli, diagnostics, patients, pharmacy

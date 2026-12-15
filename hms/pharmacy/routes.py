@@ -70,7 +70,7 @@ def issue_medicine():
     return render_template("issue_medicine.html", form=form, medicine=issue_med)
 
 
-@bp.route("/medicine_update", methods=["GET", "POST"])
+@bp.route("/medicine_update", methods=["POST"])  # changes data: POST only (#34)
 @role_required(PHARMACY)
 def update():
     issue_med = session.get('issue_med')

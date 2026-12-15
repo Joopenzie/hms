@@ -28,7 +28,7 @@ def test_empty_medicine_cart_is_refused_and_nothing_changes(client, query):
     login(client, "pharmacy")
     client.post("/GetPatientDetails/Medicine", data={"patient_id": "1"})
     stock_before = query("SELECT medicine_name, medicine_quantity FROM medicine ORDER BY id")
-    response = client.get("/medicine_update", follow_redirects=True)
+    response = client.post("/medicine_update", follow_redirects=True)
     assert response.status_code == 200
     assert ("danger", "No medicines selected: add at least one before updating.") in flashes(response)
     assert query("SELECT medicine_name, medicine_quantity FROM medicine ORDER BY id") == stock_before
@@ -38,7 +38,7 @@ def test_empty_medicine_cart_is_refused_and_nothing_changes(client, query):
 def test_medicine_cart_without_a_selected_patient_is_refused(client, query):
     login(client, "pharmacy")
     client.post("/IssueMedicine", data={"medicine_name": "Paracetamol", "quantity": "2"})
-    response = client.get("/medicine_update", follow_redirects=True)
+    response = client.post("/medicine_update", follow_redirects=True)
     assert ("danger", "No patient selected: search for the patient first.") in flashes(response)
     assert query("SELECT medicine_quantity FROM medicine WHERE medicine_name = 'Paracetamol'") == [(100,)]
     assert query("SELECT COUNT(*) FROM patient__medicine") == [(0,)]
@@ -47,7 +47,7 @@ def test_medicine_cart_without_a_selected_patient_is_refused(client, query):
 def test_empty_test_cart_is_refused_and_nothing_changes(client, query):
     login(client, "diagnostics")
     client.post("/GetPatientDetails/Diagnostics", data={"patient_id": "1"})
-    response = client.get("/updatetest", follow_redirects=True)
+    response = client.post("/updatetest", follow_redirects=True)
     assert response.status_code == 200
     assert ("danger", "No tests selected: add at least one before updating.") in flashes(response)
     assert query("SELECT COUNT(*) FROM patient_test") == [(0,)]
@@ -56,6 +56,6 @@ def test_empty_test_cart_is_refused_and_nothing_changes(client, query):
 def test_test_cart_without_a_selected_patient_is_refused(client, query):
     login(client, "diagnostics")
     client.post("/Diagnostics", data={"diagnosis": "MRI"})
-    response = client.get("/updatetest", follow_redirects=True)
+    response = client.post("/updatetest", follow_redirects=True)
     assert ("danger", "No patient selected: search for the patient first.") in flashes(response)
     assert query("SELECT COUNT(*) FROM patient_test") == [(0,)]
