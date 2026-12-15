@@ -1,0 +1,28 @@
+# #20: checks for the success criteria that are not a metric (governance.md section 3)
+commit: 7d10993 (v2.0.0-9-g7d10993), Python 3.12.10
+
+## SC1a: secret literals in application code (expect no match)
+$ git grep -nE "hospitalMS|SECRET_KEY *= *['\"]|secret_key *= *|os\.urandom" -- hms
+(no match)
+
+## SC1b: passwords compared or stored in plaintext (expect no match)
+$ git grep -nE "password *== *|filter_by\([^)]*password" -- hms
+(no match)
+$ python -m pytest -q -p no:cacheprovider tests/test_passwords.py | tail -1
+8 passed in 3.75s
+
+## SC4: two-client isolation tests (finding F4)
+$ python -m pytest -p no:cacheprovider -k test_two_ -v | grep -E 'PASSED|FAILED|XFAIL'
+tests/test_known_bugs.py::test_two_desk_users_update_their_own_patients PASSED
+tests/test_known_bugs.py::test_two_pharmacists_issue_medicine_to_their_own_patients PASSED
+tests/test_known_bugs.py::test_two_diagnostic_users_record_tests_for_their_own_patients PASSED
+
+## SC5: every protected view declares its roles; access tested per route
+$ python -m pytest -q -p no:cacheprovider tests/test_access_control.py tests/test_roles.py | tail -1
+62 passed, 1 warning in 12.03s
+
+## SC6: whole suite incl. the characterisation tests of #5; no xfail left
+$ python -m pytest -q -p no:cacheprovider -rxX | tail -1
+239 passed, 25 warnings in 31.78s
+$ git grep -n 'mark.xfail' -- tests | wc -l
+0
