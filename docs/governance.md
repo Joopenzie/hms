@@ -194,12 +194,12 @@ Issue #1 (Phase 1 baseline, Must, done) is not repeated below.
 
 ### Capacity check
 
-Phase 1 used ≈1.5 h of the 24 h window (15:00–16:30), which leaves 22.5 h.
+Phase 1, including tool installation and forking, used ≈1.1 h of the 24 h window (15:00–16:05; the last Phase 1 commit is at 16:05), which leaves ≈22.9 h. The window start (15:00) is a planning assumption; actual hours per issue are recorded on the issues.
 
-| Scope | PERT E | Fits in 22.5 h? |
+| Scope | PERT E | Fits in 22.9 h? |
 |---|---|---|
 | Must (12 items) | 18.54 h | yes |
-| Must + #9 blueprints + #13 crash fixes (the **committed plan**) | 21.67 h | yes, with little margin (2 h buffer in the schedule, scheduled at the most-likely M values) |
+| Must + #9 blueprints + #13 crash fixes (the **committed plan**) | 21.67 h | yes, with little margin (≈2.4 h buffer in the schedule, scheduled at the most-likely M values) |
 | Everything (19 items) | 27.08 h (95% ≈ 29.1 h = E + 1.645σ) | **no** |
 
 The overrun is resolved by priority, not by optimistic re-estimation:
@@ -220,7 +220,7 @@ each closed issue will show whether it did, and that comparison is part of the e
 ## 6. Schedule
 
 Window: 2026-12-15 15:00 → 2026-12-16 15:00 (+05). Phase 1 is shown as actual time.
-Durations are the most-likely (M) estimates. The committed plan ends at 13:00, which leaves a 2 h buffer.
+Durations are the most-likely (M) estimates. The committed plan ends at 12:35, which leaves a ≈2.4 h buffer.
 Implementation order follows the brief's value order: tests → shared state → secrets →
 hashing → CI → blueprints. CI (#18, Phase 6) is pulled forward into the implementation
 phase, so every later PR is gated by it. Actual dates come from the PR merge timestamps.
@@ -233,7 +233,7 @@ gantt
     todayMarker off
 
     section 1 Baseline
-    #1 Baseline metrics (actual)           :done, p1, 2026-12-15 15:00, 90m
+    #1 Baseline metrics (actual)           :done, p1, 2026-12-15 15:00, 65m
     section 2 Governance
     #3 Governance, backlog, board          :active, p2, after p1, 120m
     section 3 Strategy
@@ -255,7 +255,7 @@ gantt
     section 8 Documents
     #21 README, report, slides outline     :p8, after p7, 180m
     section Buffer
-    Buffer, demo rehearsal                 :p9, after p8, 120m
+    Buffer, demo rehearsal                 :p9, after p8, 145m
     Deadline                               :milestone, m1, 2026-12-16 15:00, 0m
 ```
 
