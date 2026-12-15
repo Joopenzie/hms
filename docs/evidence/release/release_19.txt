@@ -1,0 +1,13 @@
+# Issue #19 evidence: GitHub Release v2.0.0
+# Commands:
+#   gh release view v2.0.0 --json tagName,name,isDraft,isPrerelease,publishedAt,targetCommitish,url
+#   git rev-parse v2.0.0^{commit}
+#   gh run view 49564923354 --json conclusion,event,headSha,url
+#   gh release view v2.0.0 --json body --jq .body | diff -B - <(python scripts/changelog_section.py 2.0.0) && echo 'notes == CHANGELOG [2.0.0]'
+
+{"isDraft":false,"isPrerelease":false,"name":"HMS v2.0.0","publishedAt":"2026-12-15T14:36:56Z","tagName":"v2.0.0","targetCommitish":"master","url":"https://github.com/Joopenzie/hms/releases/tag/v2.0.0"}
+tag commit: 33093344428186d775802ea82905e1a6015f3f20
+{"conclusion":"success","event":"push","headSha":"33093344428186d775802ea82905e1a6015f3f20","url":"https://github.com/Joopenzie/hms/actions/runs/49564923354"}
+
+notes == CHANGELOG [2.0.0] (diff -B: GitHub appends a trailing newline)
+release workflow test step: 230 passed, 25 warnings in 20.62s
