@@ -41,7 +41,7 @@ mutate "pharmacy: stock not decremented"            's/new_quant = current_quant
 mutate "update: address not saved"                  '0,/update({"address": address})/s//update({"address": "x"})/'
 mutate "discharge: wrong status value"              "s/patient.status = 'Discharged'/patient.status = 'Discharge'/"
 mutate "access: pharmacy page open to desk role"    "0,/check_session() != 'pharmacy_executive'/s//check_session() != 'registration_desk_executive'/"
-mutate "login: password not checked"                "s/UserStore.query.filter_by(login=request.form.get('username'), password=request.form.get('password'))/UserStore.query.filter_by(login=request.form.get('username'))/"
+mutate "login: password not checked"                "s/user is not None and user.check_password(request.form.get('password'))/user is not None/"
 
 echo "killed=$killed survived=$survived skipped=$skipped"
 [ "$survived" -eq 0 ]
