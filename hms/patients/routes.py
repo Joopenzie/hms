@@ -9,6 +9,7 @@ from hms.auth.decorators import DESK, role_required
 from hms.extensions import db
 from hms.forms import Patient_create, Patient_delete, Patient_update, delete_result
 from hms.models import Patient_details
+from hms.patients import services
 
 bp = Blueprint("patients", __name__)
 
@@ -120,73 +121,38 @@ def update_patient():
 @bp.route("/UpdatePatient2", methods=["GET", "POST"])
 @role_required(DESK)
 def update_result():
-
+    # Refactored in #14 (CC 11 -> lower). GET and a missing
+    # patient used to fall off the end of the function (HTTP 500).
     form = Patient_update()
     pid = session.get('pid')
-    if request.method == "POST":
-        if form.validate_on_submit():
-            if request.form.get('stt') != "":
-                if request.form.get('state_list') == None or request.form.get('state_list') == "":
-                    # Query for patient Details
-                    patient = Patient_details.query.filter(
-                        Patient_details.id == pid)
-                    for patient_1 in patient:
-                        if patient_1:
+    patient = db.session.get(Patient_details, pid) if pid is not None else None
+    if request.method != "POST" or patient is None:
+        if request.method == "POST":
+            flash("Patient not found", "danger")
+        return redirect(url_for('patients.update_patient'))
+    if not form.validate_on_submit():
+        return _render_update_error(
+            form, patient, "Please enter AGE in integer format and less than or equal to 3 digits in length!")
+    state = request.form.get('stt')
+    city = request.form.get('state_list')
+    if state != "" and not city:
+        return _render_update_error(form, patient, "You have to select city if you change state")
+    services.update_patient(
+        patient.id, form.patient_name.data, form.patient_age.data, form.date.data,
+        form.Type_of_bed.data, form.address.data,
+        **({} if state == "" else {"city": city, "state": state}))
+    db.session.commit()
+    flash("Patient update intiated successfully!", "success")
+    return redirect(url_for('patients.update_patient'))
 
-                            flag = 1
-                            flash(
-                                "You have to select city if you change state", "danger")
-                            form2 = Patient_update(Type_of_bed=patient_1.bed_type, date=patient_1.admission_date,
-                                                   address=patient_1.address, patient_name=patient_1.name, patient_age=patient_1.age)
-                            return render_template("update_patient.html", title="Update Patient", form=form, form2=form2, flag=flag, patient_s=patient)
-            if request.form.get('stt') == "":
-                name = form.patient_name.data
-                age = form.patient_age.data
-                date = form.date.data
-                bed_type = form.Type_of_bed.data
-                address = form.address.data
-                # Update the patient_details table
-                Patient_details.query.filter_by(id=pid).update({"name": name})
-                Patient_details.query.filter_by(
-                    id=pid).update({"admission_date": date})
-                Patient_details.query.filter_by(id=pid).update({"age": age})
-                Patient_details.query.filter_by(
-                    id=pid).update({"bed_type": bed_type})
-                Patient_details.query.filter_by(
-                    id=pid).update({"address": address})
-            else:
-                name = form.patient_name.data
-                age = form.patient_age.data
-                date = form.date.data
-                bed_type = form.Type_of_bed.data
-                address = form.address.data
-                city = request.form.get('state_list')
-                state = request.form.get('stt')
-                # Update the patient_details table
-                Patient_details.query.filter_by(id=pid).update({"name": name})
-                Patient_details.query.filter_by(
-                    id=pid).update({"admission_date": date})
-                Patient_details.query.filter_by(id=pid).update({"city": city})
-                Patient_details.query.filter_by(
-                    id=pid).update({"state": state})
-                Patient_details.query.filter_by(id=pid).update({"age": age})
-                Patient_details.query.filter_by(
-                    id=pid).update({"bed_type": bed_type})
-                Patient_details.query.filter_by(
-                    id=pid).update({"address": address})
-            # Commit the changes
-            db.session.commit()
-            flash("Patient update intiated successfully!", "success")
-            return redirect(url_for('patients.update_patient'))
-        # Query for patient_details
-        patient = Patient_details.query.filter(Patient_details.id == pid)
-        for patient_1 in patient:
-            if patient_1:
-                flag = 1
-                flash("Please enter AGE in integer format and less than or equal to 3 digits in length!", "danger")
-                form2 = Patient_update(Type_of_bed=patient_1.bed_type, date=patient_1.admission_date,
-                                       address=patient_1.address, patient_name=patient_1.name, patient_age=patient_1.age)
-                return render_template("update_patient.html", title="Update Patient", form=form, form2=form2, flag=flag, patient_s=patient)
+
+def _render_update_error(form, patient, message):
+    """Re-show the update form pre-filled from the stored patient, with an error."""
+    flash(message, "danger")
+    form2 = Patient_update(Type_of_bed=patient.bed_type, date=patient.admission_date,
+                           address=patient.address, patient_name=patient.name, patient_age=patient.age)
+    return render_template("update_patient.html", title="Update Patient", form=form, form2=form2,
+                           flag=1, patient_s=[patient])
 
 
 @bp.route("/ViewAllPatients")
