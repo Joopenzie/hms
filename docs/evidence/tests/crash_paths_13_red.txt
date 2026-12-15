@@ -1,0 +1,20 @@
+# Issue #13: crash-path tests BEFORE the fix (expected to fail)
+# commit: 2c9abb0 + uncommitted tests/test_crash_paths.py
+# date: 2026-12-15 17:59 +0500
+# command: python -m pytest -q tests/test_crash_paths.py
+# note: the two 'without a selected patient' tests reveal a 5th crash path (IntegrityError,
+#       NOT NULL patient_id) that the baseline F18 list did not contain.
+
+E                       UnboundLocalError: local variable 'charges' referenced before assignment
+E       TypeError: 'NoneType' object is not iterable
+E       sqlite3.IntegrityError: NOT NULL constraint failed: patient__medicine.patient_id
+E       sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) NOT NULL constraint failed: patient__medicine.patient_id
+E       TypeError: 'NoneType' object is not iterable
+E       sqlite3.IntegrityError: NOT NULL constraint failed: patient_test.patient_id
+E       sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) NOT NULL constraint failed: patient_test.patient_id
+FAILED tests/test_crash_paths.py::test_unknown_bed_type_gives_a_message_not_a_500
+FAILED tests/test_crash_paths.py::test_empty_medicine_cart_is_refused_and_nothing_changes
+FAILED tests/test_crash_paths.py::test_medicine_cart_without_a_selected_patient_is_refused
+FAILED tests/test_crash_paths.py::test_empty_test_cart_is_refused_and_nothing_changes
+FAILED tests/test_crash_paths.py::test_test_cart_without_a_selected_patient_is_refused
+5 failed, 1 passed in 2.11s

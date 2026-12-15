@@ -65,6 +65,13 @@ def diagnostics():
 def update_test():
     pid = session.get('pid')
     add_test = session.get('add_test')
+    # An empty cart or a missing patient used to crash with HTTP 500 (F18, issue #13).
+    if not add_test:
+        flash("No tests selected: add at least one before updating.", "danger")
+        return redirect(url_for('diagnostics.patient_diagnosis'))
+    if not pid:
+        flash("No patient selected: search for the patient first.", "danger")
+        return redirect(url_for('diagnostics.patient_diagnosis'))
     for i in add_test:
         name = add_test[i]['name']
         # Query for diagnostics

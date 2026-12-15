@@ -84,14 +84,9 @@ def test_two_diagnostic_users_record_tests_for_their_own_patients(make_client, q
     assert query("SELECT patient_id, test_id FROM patient_test") == [(1, 2)]
 
 
-# --- F18: crash paths (issue #13) ------------------------------------------------
+# --- F18: crash paths. FIXED in #13 (more checks in test_crash_paths.py) -------
 
 
-@pytest.mark.xfail(
-    reason="F18: unknown bed type leaves `charges` unbound -> HTTP 500 (#13)",
-    raises=UnboundLocalError,
-    strict=True,
-)
 def test_billing_with_unknown_bed_type_shows_an_error(client, query):
     query("UPDATE patient_details SET bed_type = 'ICU' WHERE id = 1")
     login(client, "desk")
@@ -100,22 +95,12 @@ def test_billing_with_unknown_bed_type_shows_an_error(client, query):
     assert any(category == "danger" for category, _ in flashes(response))
 
 
-@pytest.mark.xfail(
-    reason="F18: confirming an empty medicine cart iterates None -> HTTP 500 (#13)",
-    raises=TypeError,
-    strict=True,
-)
 def test_confirming_empty_medicine_cart_is_handled(client):
     login(client, "pharmacy")
     response = client.get("/medicine_update")
     assert response.status_code in (200, 302)
 
 
-@pytest.mark.xfail(
-    reason="F18: confirming an empty test cart iterates None -> HTTP 500 (#13)",
-    raises=TypeError,
-    strict=True,
-)
 def test_confirming_empty_test_cart_is_handled(client):
     login(client, "diagnostics")
     response = client.get("/updatetest")

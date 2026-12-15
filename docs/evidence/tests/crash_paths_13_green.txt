@@ -1,0 +1,24 @@
+# Issue #13: after the fix
+# date: 2026-12-15 17:59 +0500
+
+## 1. full suite with the F18 xfail markers STILL in place (strict XPASS = proof the bugs are fixed)
+$ python -m pytest -q
+[XPASS(strict)] F18: unknown bed type leaves `charges` unbound -> HTTP 500 (#13)
+[XPASS(strict)] F18: confirming an empty medicine cart iterates None -> HTTP 500 (#13)
+[XPASS(strict)] F18: confirming an empty test cart iterates None -> HTTP 500 (#13)
+FAILED tests/test_known_bugs.py::test_billing_with_unknown_bed_type_shows_an_error
+FAILED tests/test_known_bugs.py::test_confirming_empty_medicine_cart_is_handled
+FAILED tests/test_known_bugs.py::test_confirming_empty_test_cart_is_handled
+3 failed, 176 passed in 14.36s
+
+## 2. after removing the markers: python -m pytest -q (commit e05d474)
+179 passed in 13.93s
+
+## 3. mutation smoke: bash scripts/mutation_smoke.sh <python>
+KILLED    billing: general ward rate 2000 -> 2001
+KILLED    pharmacy: stock not decremented
+KILLED    update: address not saved
+KILLED    discharge: wrong status value
+KILLED    access: pharmacy page open to desk role
+KILLED    login: password not checked
+killed=6 survived=0 skipped=0
