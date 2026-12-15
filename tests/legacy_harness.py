@@ -16,6 +16,8 @@ test its own copy of the template database.
 """
 import atexit
 import datetime
+import os
+import secrets
 import shutil
 import sqlite3
 import sys
@@ -86,3 +88,5 @@ def install() -> None:
     _STATE["template"] = template
     _patch_flask_sqlalchemy()
     point_engine_at(template)
+    os.environ.setdefault("HMS_ENV", "testing")  # Config.py reads both at import (#7)
+    os.environ.setdefault("SECRET_KEY", secrets.token_hex(32))
