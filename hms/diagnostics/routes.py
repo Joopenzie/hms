@@ -3,6 +3,7 @@
 Split from Routes.py in #9. The cart lives in session['add_test'] and the
 selected patient in session['pid'] (finding F4, issue #10).
 """
+
 from flask import Blueprint, flash, redirect, render_template, request, session, url_for
 
 from hms.auth.decorators import DIAGNOSTICS, role_required
@@ -22,19 +23,23 @@ def patient_diagnosis():
         if form.validate_on_submit():
             pid = int(form.patient_id.data)
             session['pid'] = pid
-            patient = Patient_details.query.filter(
-                Patient_details.id == int(form.patient_id.data))
+            patient = Patient_details.query.filter(Patient_details.id == int(form.patient_id.data))
             for patient_1 in patient:
                 if patient_1:
                     session['add_test'] = None
                     flash("patient found", "success")
                     # Query for patient_diagnostics
                     if Patient_test.query.filter(Patient_test.patient_id == patient_1.id).first() == None:
-                        return render_template("get_patient_diagnosis.html", title="Search patient", patient=patient, pid=pid)
+                        return render_template(
+                            "get_patient_diagnosis.html", title="Search patient", patient=patient, pid=pid
+                        )
                     else:
                         x = Patient_test.query.join(Diagnosis, Patient_test.test_id == Diagnosis.id).filter(
-                            Patient_test.patient_id == patient_1.id)
-                        return render_template("get_patient_diagnosis.html", title="Search patient", patient=patient, pid=pid, tests=x)
+                            Patient_test.patient_id == patient_1.id
+                        )
+                        return render_template(
+                            "get_patient_diagnosis.html", title="Search patient", patient=patient, pid=pid, tests=x
+                        )
             flash("patient not found", "danger")
     return render_template("get_patient_diagnosis.html", title="Get Patient Diagnostics", form=form)
 

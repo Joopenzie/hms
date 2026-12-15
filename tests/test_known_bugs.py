@@ -6,6 +6,7 @@ marker must be removed in the same PR. That makes "the bug is fixed" a
 checked fact instead of a claim. Finding IDs refer to
 docs/evidence/baseline/FINDINGS.md; issue numbers to the backlog.
 """
+
 import pytest
 
 from helpers import flashes, hashed, login
@@ -38,8 +39,14 @@ def test_two_desk_users_update_their_own_patients(make_client, query):
     user2.post("/UpdatePatient", data={"patient_id": "2"})  # user 2 opens Bob
     user1.post(
         "/UpdatePatient2",
-        data={"patient_name": "Alicia", "patient_age": "41", "date": "2026-01-01",
-              "Type_of_bed": "General ward", "address": "Main street 1", "stt": ""},
+        data={
+            "patient_name": "Alicia",
+            "patient_age": "41",
+            "date": "2026-01-01",
+            "Type_of_bed": "General ward",
+            "address": "Main street 1",
+            "stt": "",
+        },
     )
 
     assert query("SELECT name FROM patient_details WHERE id = 1") == [("Alicia",)]

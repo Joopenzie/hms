@@ -1,4 +1,5 @@
 """Unit tests for the bill calculation (issue #14): no Flask, no database."""
+
 import datetime
 
 import pytest
@@ -8,9 +9,15 @@ from hms.billing.services import ROOM_RATES, Bill, UnknownBedType, calculate_bil
 TODAY = datetime.date(2026, 12, 15)
 
 
-@pytest.mark.parametrize("bed_type,rate", [
-    ("General ward", 2000), ("general WARD", 2000), ("Semi sharing", 4000), ("single room", 8000),
-])
+@pytest.mark.parametrize(
+    "bed_type,rate",
+    [
+        ("General ward", 2000),
+        ("general WARD", 2000),
+        ("Semi sharing", 4000),
+        ("single room", 8000),
+    ],
+)
 def test_room_rate_ignores_case(bed_type, rate):
     assert room_rate(bed_type) == rate
 
@@ -26,8 +33,9 @@ def test_rates_match_the_legacy_tariff():
 
 
 def test_full_bill():
-    bill = calculate_bill(TODAY - datetime.timedelta(days=3), "General ward",
-                          medicines=[(10, 10)], tests=[200, 3000], today=TODAY)
+    bill = calculate_bill(
+        TODAY - datetime.timedelta(days=3), "General ward", medicines=[(10, 10)], tests=[200, 3000], today=TODAY
+    )
     assert bill == Bill(days=3, rate=2000, room=6000, medicines=100, tests=3200)
     assert bill.total == 9300
 

@@ -1,4 +1,5 @@
 """Test data and helpers shared by the characterisation tests."""
+
 import datetime
 import re
 
@@ -45,9 +46,7 @@ def hashed(password):
 
 def login(client, role):
     username, password = USERS[role]
-    return client.post(
-        "/login", data={"username": username, "password": password}, follow_redirects=True
-    )
+    return client.post("/login", data={"username": username, "password": password}, follow_redirects=True)
 
 
 def flashes(response):

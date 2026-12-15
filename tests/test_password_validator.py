@@ -3,6 +3,7 @@
 Written before pass_val was simplified in #14 (CC 11): the messages and the
 order in which the rules are checked must not change.
 """
+
 from types import SimpleNamespace
 
 import pytest
@@ -18,15 +19,15 @@ CRITERIA = "criteria message"
     [
         ("Abc1!xyz 9", "Space not allowed in passwords"),
         (" ", "Space not allowed in passwords"),
-        ("abcdefg1!x", CRITERIA),            # no upper-case letter
-        ("Abcdefgh!x", CRITERIA),            # no digit
-        ("Abcdefgh1x", CRITERIA),            # no special character
+        ("abcdefg1!x", CRITERIA),  # no upper-case letter
+        ("Abcdefgh!x", CRITERIA),  # no digit
+        ("Abcdefgh1x", CRITERIA),  # no special character
         ("", CRITERIA),
         ("Ab1!", "Password must be 10 characters long"),
         ("Abcdefgh1!x", "Password must be 10 characters long"),
         ("Ab 1!", "Space not allowed in passwords"),  # space wins over length
         ("ab cdefghi", "Space not allowed in passwords"),  # space wins over criteria
-        ("abc", CRITERIA),                   # criteria win over length
+        ("abc", CRITERIA),  # criteria win over length
     ],
 )
 def test_rejected_passwords(password, message):

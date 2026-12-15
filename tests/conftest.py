@@ -8,6 +8,7 @@ xfail tests that assert the CORRECT behaviour; they turn green when fixed.
 Since #9 every test gets a fresh application from ``create_app("testing")``
 bound to its own copy of the template database (see ``legacy_harness``).
 """
+
 import secrets
 import shutil
 import sqlite3
@@ -36,8 +37,9 @@ def make_app():
     apps = []
 
     def make(path, **settings):
-        app = create_app("testing", environ=TEST_ENVIRON,
-                         SQLALCHEMY_DATABASE_URI=legacy_harness.sqlite_uri(path), **settings)
+        app = create_app(
+            "testing", environ=TEST_ENVIRON, SQLALCHEMY_DATABASE_URI=legacy_harness.sqlite_uri(path), **settings
+        )
         apps.append(app)
         return app
 

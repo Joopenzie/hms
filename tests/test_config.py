@@ -1,4 +1,5 @@
 """Configuration and secrets (issue #7, findings F7-F9)."""
+
 import re
 from pathlib import Path
 
@@ -62,10 +63,14 @@ def test_development_without_key_gets_a_random_one():
 
 
 def test_environment_overrides_database_and_cookie_flag():
-    settings = load_config({
-        "HMS_ENV": "production", "SECRET_KEY": "k" * 64,
-        "DATABASE_URL": "sqlite:////data/hms.db", "SESSION_COOKIE_SECURE": "false",
-    })
+    settings = load_config(
+        {
+            "HMS_ENV": "production",
+            "SECRET_KEY": "k" * 64,
+            "DATABASE_URL": "sqlite:////data/hms.db",
+            "SESSION_COOKIE_SECURE": "false",
+        }
+    )
     assert settings["SQLALCHEMY_DATABASE_URI"] == "sqlite:////data/hms.db"
     assert settings["SESSION_COOKIE_SECURE"] is False
 

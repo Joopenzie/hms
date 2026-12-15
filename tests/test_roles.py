@@ -1,4 +1,5 @@
 """Role migration (issue #12, finding F5): `flask upgrade-db` on a legacy database."""
+
 import sqlite3
 
 import pytest

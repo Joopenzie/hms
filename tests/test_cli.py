@@ -1,4 +1,5 @@
 """`flask init-db` and `flask seed-demo` on an empty database (issue #8)."""
+
 import re
 import sqlite3
 
@@ -28,15 +29,20 @@ def _tables(path):
 
 
 def _login(app, username, password):
-    return app.test_client().post(
-        "/login", data={"username": username, "password": password}, follow_redirects=True)
+    return app.test_client().post("/login", data={"username": username, "password": password}, follow_redirects=True)
 
 
 def test_init_db_creates_the_schema(fresh):
     result = fresh["runner"].invoke(args=["init-db"])
     assert result.exit_code == 0, result.output
     assert _tables(fresh["path"]) >= {
-        "user_store", "patient_details", "medicine", "patient__medicine", "diagnosis", "patient_test"}
+        "user_store",
+        "patient_details",
+        "medicine",
+        "patient__medicine",
+        "diagnosis",
+        "patient_test",
+    }
 
 
 def test_fresh_clone_flow_gives_a_working_login(fresh):

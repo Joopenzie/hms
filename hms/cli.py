@@ -14,6 +14,7 @@ Demo passwords are read from DEMO_PASSWORD_DESK, DEMO_PASSWORD_PHARMACY and
 DEMO_PASSWORD_DIAGNOSTICS; a missing one is generated and printed once.
 Both commands are idempotent: existing users and catalogue rows are kept.
 """
+
 import datetime
 import os
 import re
@@ -89,8 +90,7 @@ def _seed_user(login, env_var, role):
         return
     password = os.environ.get(env_var, "")
     if password and not password_is_valid(password):
-        raise click.ClickException(
-            "%s must be 10 characters with a digit, an uppercase letter and a symbol" % env_var)
+        raise click.ClickException("%s must be 10 characters with a digit, an uppercase letter and a symbol" % env_var)
     source = "from " + env_var
     if not password:
         password = generate_password()
@@ -166,16 +166,20 @@ def _read_users():
     with db.engine.connect() as conn:
         columns = {row[1] for row in conn.execute(text("PRAGMA table_info(user_store)"))}
         has_role = "role" in columns
-        rows = conn.execute(text(
-            "SELECT id, login, password, %s FROM user_store ORDER BY id" % ("role" if has_role else "NULL"))).fetchall()
+        rows = conn.execute(
+            text("SELECT id, login, password, %s FROM user_store ORDER BY id" % ("role" if has_role else "NULL"))
+        ).fetchall()
     return has_role, rows
 
 
 def _plan_upgrade(rows):
     """Split users into (plaintext passwords, roles to assign, users left without a role)."""
     plaintext = [(uid, pw) for uid, _, pw, _ in rows if not is_password_hash(pw)]
-    to_assign = [(uid, LEGACY_SUFFIX_ROLE[login[-1:]]) for uid, login, _, role in rows
-                 if role is None and login[-1:] in LEGACY_SUFFIX_ROLE]
+    to_assign = [
+        (uid, LEGACY_SUFFIX_ROLE[login[-1:]])
+        for uid, login, _, role in rows
+        if role is None and login[-1:] in LEGACY_SUFFIX_ROLE
+    ]
     without_role = [login for _, login, _, role in rows if role is None and login[-1:] not in LEGACY_SUFFIX_ROLE]
     return plaintext, to_assign, without_role
 
@@ -188,8 +192,10 @@ def _apply_upgrade(has_role, to_assign, plaintext):
         for uid, role in to_assign:
             conn.execute(text("UPDATE user_store SET role = :role WHERE id = :id"), {"role": role, "id": uid})
         for uid, password in plaintext:
-            conn.execute(text("UPDATE user_store SET password = :password WHERE id = :id"),
-                         {"password": generate_password_hash(password), "id": uid})
+            conn.execute(
+                text("UPDATE user_store SET password = :password WHERE id = :id"),
+                {"password": generate_password_hash(password), "id": uid},
+            )
 
 
 @click.command("migrate-passwords")

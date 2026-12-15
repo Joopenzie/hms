@@ -4,6 +4,7 @@ The role is stored in ``user_store.role`` and copied into the session at login.
 Before #12 it was derived from the last character of the login name, so any
 user could get any role by choosing a login that ends in A, P or D.
 """
+
 from functools import wraps
 
 from flask import flash, redirect, session, url_for

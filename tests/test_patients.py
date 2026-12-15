@@ -3,6 +3,7 @@
 Note on field names, kept as-is: the "stt" select carries the STATE and the
 "state_list" select carries the CITY (templates/create_patient.html).
 """
+
 import datetime
 
 import pytest

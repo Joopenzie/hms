@@ -1,4 +1,5 @@
 """The harness itself: the legacy app runs against a temporary database."""
+
 import hashlib
 from pathlib import Path
 

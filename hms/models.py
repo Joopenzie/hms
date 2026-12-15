@@ -2,6 +2,7 @@ from .extensions import db
 from datetime import datetime, timezone
 from werkzeug.security import check_password_hash, generate_password_hash
 
+
 def _utc_now():
     """Naive UTC timestamp, as datetime.utcnow() gave (deprecated in Python 3.12, #15)."""
     return datetime.now(timezone.utc).replace(tzinfo=None)
@@ -16,8 +17,7 @@ class UserStore(db.Model):
     password = db.Column(db.String(255), nullable=False)
     # One of auth.ROLES (issue #12, F5); NULL means the account cannot log in.
     role = db.Column(db.String(32), nullable=True)
-    date_created = db.Column(db.DateTime, nullable=False,
-                             default=_utc_now)
+    date_created = db.Column(db.DateTime, nullable=False, default=_utc_now)
 
     def set_password(self, password):
         self.password = generate_password_hash(password)
@@ -27,6 +27,7 @@ class UserStore(db.Model):
 
     def __repr__(self):
         return 'User ' + str(self.id)
+
 
 # PatientDetails
 class Patient_details(db.Model):
@@ -61,13 +62,13 @@ class Patient_details(db.Model):
 class Patient_Medicine(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     patient_id = db.Column(db.Integer, nullable=False)
-    medicine_id = db.Column(db.Integer, db.ForeignKey(
-        'medicine.id'), nullable=False)
+    medicine_id = db.Column(db.Integer, db.ForeignKey('medicine.id'), nullable=False)
     medicine_quantity = db.Column(db.Integer, nullable=False)
-    #patient_details_ssn_id = db.Column(db.String(45), nullable=False)
+    # patient_details_ssn_id = db.Column(db.String(45), nullable=False)
 
     def __repr__(self):
         return 'P_medicine ' + str(self.id)
+
 
 # Medicine
 class Medicine(db.Model):
@@ -75,7 +76,7 @@ class Medicine(db.Model):
     medicine_name = db.Column(db.String(45), nullable=False)
     medicine_amount = db.Column(db.Integer, nullable=False)
     medicine_quantity = db.Column(db.Integer, nullable=False)
-    #patient_medicine_id = db.Column(db.Integer, nullable=False)
+    # patient_medicine_id = db.Column(db.Integer, nullable=False)
     patient_details = db.relationship(Patient_Medicine, backref="medicine")
 
     def __repr__(self):
@@ -86,8 +87,7 @@ class Medicine(db.Model):
 class Patient_test(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     patient_id = db.Column(db.Integer, nullable=False)
-    test_id = db.Column(db.Integer, db.ForeignKey(
-        'diagnosis.id'), nullable=False)
+    test_id = db.Column(db.Integer, db.ForeignKey('diagnosis.id'), nullable=False)
 
 
 # Diagnosis

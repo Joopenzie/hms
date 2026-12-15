@@ -10,6 +10,7 @@ the package created a global app and queried the database while being
 imported (findings F15, F16), so the database had to be redirected before
 anything imported ``hms``. With the application factory that seam is gone.
 """
+
 import datetime
 import sqlite3
 from pathlib import Path

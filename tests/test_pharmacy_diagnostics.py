@@ -1,4 +1,5 @@
 """Characterisation: pharmacy (US007) and diagnostics (US008)."""
+
 import pytest
 
 from helpers import flashes, location, login
@@ -55,9 +56,8 @@ def test_issuing_same_medicine_again_adds_to_patient_quantity(pharmacy, query):
 def test_issue_more_than_stock_is_refused(pharmacy, query):
     pharmacy.post("/GetPatientDetails/Medicine", data={"patient_id": "1"})
     response = pharmacy.post("/IssueMedicine", data={"medicine_name": "Paracetamol", "quantity": "1000"})
-    assert (
-        "Medicine quantity entered is more than available Quantity!. Available Quantity=100"
-        in response.get_data(as_text=True)
+    assert "Medicine quantity entered is more than available Quantity!. Available Quantity=100" in response.get_data(
+        as_text=True
     )
     assert query("SELECT medicine_quantity FROM medicine WHERE id = 1") == [(100,)]
 

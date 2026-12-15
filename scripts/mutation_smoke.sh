@@ -37,7 +37,7 @@ mutate() {
 }
 
 mutate "billing: general ward rate 2000 -> 2001"   hms/billing/services.py '/general ward/s/2000/2001/'
-mutate "pharmacy: stock not decremented"            hms/pharmacy/routes.py  's/new_quant = current_quant-med_quant/new_quant = current_quant/'
+mutate "pharmacy: stock not decremented"            hms/pharmacy/routes.py  's/new_quant = current_quant - med_quant/new_quant = current_quant/'
 mutate "update: address not saved"                  hms/patients/services.py '0,/"address": address,/s//"address": "x",/'
 mutate "discharge: wrong status value"              hms/billing/routes.py   "s/patient.status = 'Discharged'/patient.status = 'Discharge'/"
 mutate "access: pharmacy page open to desk role"    hms/pharmacy/routes.py  "0,/@role_required(PHARMACY)/s//@role_required(DESK)/"

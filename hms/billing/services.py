@@ -3,6 +3,7 @@
 bill = days since admission x room rate
        + sum(medicine unit price x quantity) + sum(test prices)
 """
+
 import datetime
 from dataclasses import dataclass
 

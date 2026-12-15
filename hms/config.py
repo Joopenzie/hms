@@ -16,6 +16,7 @@ Production refuses to start without SECRET_KEY or with the Flask debugger
 switched on, so a misconfigured deployment fails fast instead of running
 with a guessable key or an interactive debugger.
 """
+
 import os
 import secrets
 import warnings
