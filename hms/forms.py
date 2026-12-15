@@ -2,7 +2,10 @@ from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField, IntegerField, SelectField
 from wtforms.validators import DataRequired, Email, Length, ValidationError
 import datetime
-from wtforms.fields.html5 import DateField, widgets
+from wtforms import widgets
+from wtforms.fields import DateField  # wtforms.fields.html5 was removed in WTForms 3.0 (#15)
+# WTForms 3 renders IntegerField as type="number"; ssn_id and patient_id keep the
+# legacy type="text" via widget=TextInput() so the UI does not change (#15).
 from .models import UserStore, Patient_test, Patient_Medicine, Patient_details, Diagnosis, Medicine
 import re
 
@@ -98,11 +101,11 @@ class check_length(FlaskForm):
 
 # class for patient registration form
 class Patient_create(FlaskForm):
-    ssn_id = IntegerField('ssn id', validators=[DataRequired(
+    ssn_id = IntegerField('ssn id', widget=widgets.TextInput(), validators=[DataRequired(
         'please enter SSN ID in integer format'), check_length(message="id must be 9 digits long", min=9, max=9)])
     patient_name = StringField('patient name', validators=[
                                DataRequired('please enter name')])
-    patient_age = IntegerField('patient age', widget=widgets.Input(input_type="number"), validators=[DataRequired(
+    patient_age = IntegerField('patient age', widget=widgets.NumberInput(), validators=[DataRequired(
         'please enter age'), check_length(min=1, max=3, message="age should be 1-3 digits long")])
     date = DateField('enter date', format="%Y-%m-%d", validators=[
                      DataRequired('please enter date')], default=datetime.date.today())
@@ -128,7 +131,7 @@ class Patient_create(FlaskForm):
 # class for delete patient form
 class Patient_delete(FlaskForm):
     # check_length(message="id must be 9 digits long",min=9, max=9)])
-    patient_id = IntegerField('Patient id', validators=[
+    patient_id = IntegerField('Patient id', widget=widgets.TextInput(), validators=[
                               DataRequired('please enter Patient ID in integer format')])
     submit = SubmitField('Search')
 
@@ -140,7 +143,7 @@ class delete_result(FlaskForm):
 class Patient_update(FlaskForm):
     patient_name = StringField('patient name', validators=[
                                DataRequired('please enter name')])
-    patient_age = IntegerField('patient age', widget=widgets.Input(input_type="number"), validators=[
+    patient_age = IntegerField('patient age', widget=widgets.NumberInput(), validators=[
                                DataRequired('please enter age'), check_length(min=1, max=3, message="age should be 1-3 digits long")])
     date = DateField('enter date', format="%Y-%m-%d", validators=[
                      DataRequired('please enter date')], default=datetime.date.today())
@@ -170,7 +173,7 @@ class issue_medicine_form(FlaskForm):
     #medicine_name=StringField('Medicine name',validators=[DataRequired('Please enter medicine name '),check_alpha('medicine name has to be alphabet only')])
     medicine_name = SelectField(
         'Select a medicine', choices=[], validators=[DataRequired()])
-    quantity = IntegerField('QUANTITY', widget=widgets.Input(input_type="number"), validators=[
+    quantity = IntegerField('QUANTITY', widget=widgets.NumberInput(), validators=[
                             DataRequired('Please enter quantity'), check_med('medicine not found')])
     submit = SubmitField('Add')
 
