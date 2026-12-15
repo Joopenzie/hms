@@ -1,0 +1,8 @@
+# Development and test dependencies (runtime pins come from requirements.txt).
+# Versions are the newest that still support Python 3.8, so the same set works on
+# the legacy baseline interpreter and on the target Python.
+-r requirements.txt
+-r requirements-metrics.txt
+pytest==8.3.5
+pytest-cov==5.0.0
+coverage==7.6.1
