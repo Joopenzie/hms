@@ -32,12 +32,12 @@ def template_db(tmp_path_factory) -> Path:
 
 @pytest.fixture
 def make_app():
-    """Factory: ``make_app(path)`` returns a testing app bound to the SQLite file ``path``."""
+    """Factory: ``make_app(path, **settings)`` returns a testing app bound to the SQLite file ``path``."""
     apps = []
 
-    def make(path):
+    def make(path, **settings):
         app = create_app("testing", environ=TEST_ENVIRON,
-                         SQLALCHEMY_DATABASE_URI=legacy_harness.sqlite_uri(path))
+                         SQLALCHEMY_DATABASE_URI=legacy_harness.sqlite_uri(path), **settings)
         apps.append(app)
         return app
 
