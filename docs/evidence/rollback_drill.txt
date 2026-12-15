@@ -1,0 +1,45 @@
+# Command: bash scripts/rollback_drill.sh <python 3.12 venv> <python 3.8 legacy venv>
+#   (here: C:/dev/venvs/py312 and C:/dev/venvs/legacy-py38; Docker Desktop 29.10.1)
+
+# Rollback drill
+date:   2026-12-15T14:47:28Z
+commit: f01d848 (v2.0.0-6-gf01d848)
+python: Python 3.12.10 / legacy Python 3.8.10
+
+## A0. a database as the 2020 version left it (plaintext passwords, no role column)
+user_store columns: id, login, password, date_created
+users: 5, patients: 3
+sha256 (first 16): 85e942acf94afb17
+
+## A1. legacy code v0-legacy-baseline on that database
+legacy app, desk0001@A: LOGIN OK
+
+## A2. upgrade with the current code: flask upgrade-db (makes the backup itself)
+Backup: <tmp>/HMS.db.bak-20261215-194731
+role column added
+5 role(s) assigned from the legacy login suffix
+5 password(s) hashed, 0 already hashed
+backup sha256 (first 16): 85e942acf94afb17  (equal to the original: yes)
+upgraded sha256 (first 16): 75eab04e03d3c0f9
+current app, desk0001@A: LOGIN OK
+
+## B1. code-only rollback: legacy code on the UPGRADED database (expected to fail)
+legacy app, desk0001@A: LOGIN FAILED
+as expected: hashes cannot be turned back into passwords, so the data must be restored
+
+## A3 + B2. rollback: stop the app, restore the backup, start the previous code
+restored sha256 (first 16): 85e942acf94afb17  (equal to the original: yes)
+legacy app, desk0001@A: LOGIN OK
+
+## C. container rollback: candidate image -> image of the previous release (v2.0.0)
+images: hms:candidate (f01d848), hms:v2.0.0 (3309334)
+hms:candidate: healthy, image hms:candidate
+demo0001@A created, password from DEMO_PASSWORD_DESK
+GET /ViewAllPatients -> HTTP 200
+-- roll back: stop the candidate, start the previous image on the same volume
+hms:v2.0.0: healthy, image hms:v2.0.0
+GET /healthz -> HTTP 200
+demo0001@A exists, password unchanged
+GET /ViewAllPatients -> HTTP 200
+
+DRILL OK (A, B, C)
