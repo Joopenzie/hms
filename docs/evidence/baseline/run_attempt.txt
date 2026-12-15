@@ -1,0 +1,134 @@
+﻿# Attempt 1: install original requirements.txt on the current Python
+# Date: 2026-12-15 15:40 +05:00
+# Host: Windows 11, Python 3.15.2
+
+$ py -3.15 -m venv C:\dev\venvs\legacy-py315
+
+$ pip install -r requirements.txt
+Collecting click==7.1.2 (from -r requirements.txt (line 1))
+  Downloading click-7.1.2-py2.py3-none-any.whl.metadata (2.9 kB)
+Collecting Flask==1.1.2 (from -r requirements.txt (line 2))
+  Downloading Flask-1.1.2-py2.py3-none-any.whl.metadata (4.6 kB)
+Collecting Flask-SQLAlchemy==2.4.3 (from -r requirements.txt (line 3))
+  Downloading Flask_SQLAlchemy-2.4.3-py2.py3-none-any.whl.metadata (3.1 kB)
+Collecting Flask-WTF==0.14.3 (from -r requirements.txt (line 4))
+  Downloading Flask_WTF-0.14.3-py2.py3-none-any.whl.metadata (2.0 kB)
+Collecting gunicorn==20.0.4 (from -r requirements.txt (line 5))
+  Downloading gunicorn-20.0.4-py2.py3-none-any.whl.metadata (3.5 kB)
+Collecting itsdangerous==1.1.0 (from -r requirements.txt (line 6))
+  Downloading itsdangerous-1.1.0-py2.py3-none-any.whl.metadata (3.1 kB)
+Collecting Jinja2==2.11.2 (from -r requirements.txt (line 7))
+  Downloading Jinja2-2.11.2-py2.py3-none-any.whl.metadata (3.5 kB)
+Collecting MarkupSafe==1.1.1 (from -r requirements.txt (line 8))
+  Downloading MarkupSafe-1.1.1.tar.gz (19 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting python-dotenv==0.13.0 (from -r requirements.txt (line 9))
+  Downloading python_dotenv-0.13.0-py2.py3-none-any.whl.metadata (17 kB)
+Collecting SQLAlchemy==1.3.18 (from -r requirements.txt (line 10))
+  Downloading SQLAlchemy-1.3.18.tar.gz (6.0 MB)
+     ---------------------------------------- 6.0/6.0 MB 5.4 MB/s  0:00:01
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting Werkzeug==1.0.1 (from -r requirements.txt (line 11))
+  Downloading Werkzeug-1.0.1-py2.py3-none-any.whl.metadata (4.7 kB)
+Collecting WTForms==2.3.1 (from -r requirements.txt (line 12))
+  Downloading WTForms-2.3.1-py2.py3-none-any.whl.metadata (3.7 kB)
+Collecting setuptools>=3.0 (from gunicorn==20.0.4->-r requirements.txt (line 5))
+  Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Downloading click-7.1.2-py2.py3-none-any.whl (82 kB)
+Downloading Flask-1.1.2-py2.py3-none-any.whl (94 kB)
+Downloading Flask_SQLAlchemy-2.4.3-py2.py3-none-any.whl (17 kB)
+Downloading Flask_WTF-0.14.3-py2.py3-none-any.whl (13 kB)
+Downloading gunicorn-20.0.4-py2.py3-none-any.whl (77 kB)
+Downloading itsdangerous-1.1.0-py2.py3-none-any.whl (16 kB)
+Downloading Jinja2-2.11.2-py2.py3-none-any.whl (125 kB)
+Downloading python_dotenv-0.13.0-py2.py3-none-any.whl (17 kB)
+Downloading Werkzeug-1.0.1-py2.py3-none-any.whl (298 kB)
+Downloading WTForms-2.3.1-py2.py3-none-any.whl (169 kB)
+Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Building wheels for collected packages: MarkupSafe, SQLAlchemy
+  Building wheel for MarkupSafe (pyproject.toml): started
+  Building wheel for MarkupSafe (pyproject.toml): finished with status 'done'
+  Created wheel for MarkupSafe: filename=markupsafe-1.1.1-py3-none-any.whl size=12795 sha256=7d8a4435369dca38f15e2c7a0917b225c7393d32cca676b442a6385dcf587a17
+  Stored in directory: c:\users\unity\appdata\local\pip\cache\wheels\b9\08\a0\d1e37073ec57897603d9358c15dfcd279a2ea4cfc6efa6befd
+  Building wheel for SQLAlchemy (pyproject.toml): started
+  Building wheel for SQLAlchemy (pyproject.toml): finished with status 'done'
+  Created wheel for SQLAlchemy: filename=sqlalchemy-1.3.18-cp315-cp315-win_amd64.whl size=1185674 sha256=a851f704b39942ad1fea659468930ce4ef3e10d2fa40414d2eb31eb9c4caed18
+  Stored in directory: c:\users\unity\appdata\local\pip\cache\wheels\ca\f7\32\76a3245051787e219766df5ac84fedf9944b51b1a12c7d05ec
+Successfully built MarkupSafe SQLAlchemy
+Installing collected packages: python-dotenv, Werkzeug, SQLAlchemy, setuptools, MarkupSafe, itsdangerous, click, WTForms, Jinja2, gunicorn, Flask, Flask-WTF, Flask-SQLAlchemy
+
+Successfully installed Flask-1.1.2 Flask-SQLAlchemy-2.4.3 Flask-WTF-0.14.3 Jinja2-2.11.2 MarkupSafe-1.1.1 SQLAlchemy-1.3.18 WTForms-2.3.1 Werkzeug-1.0.1 click-7.1.2 gunicorn-20.0.4 itsdangerous-1.1.0 python-dotenv-0.13.0 setuptools-84.2.1
+
+# pip exit code: 0
+
+
+$ python scripts/smoke_legacy.py
+python 3.15.2 on Windows 11
+flask 1.1.2, werkzeug 1.0.1, sqlalchemy 1.3.18, flask_sqlalchemy 2.4.3
+IMPORT FAILED
+Traceback (most recent call last):
+  File "C:\dev\hms\scripts\smoke_legacy.py", line 38, in main
+    from hms import app
+  File "C:\dev\hms\__init__.py", line 4, in <module>
+    app = Flask(__name__)
+  File "C:\dev\venvs\legacy-py315\Lib\site-packages\flask\app.py", line 601, in __init__
+    self.add_url_rule(
+    ~~~~~~~~~~~~~~~~~^
+        self.static_url_path + "/<path:filename>",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        view_func=self.send_static_file,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\dev\venvs\legacy-py315\Lib\site-packages\flask\app.py", line 98, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "C:\dev\venvs\legacy-py315\Lib\site-packages\flask\app.py", line 1278, in add_url_rule
+    self.url_map.add(rule)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\dev\venvs\legacy-py315\Lib\site-packages\werkzeug\routing.py", line 1482, in add
+    rule.bind(self)
+    ~~~~~~~~~^^^^^^
+  File "C:\dev\venvs\legacy-py315\Lib\site-packages\werkzeug\routing.py", line 767, in bind
+    self.compile()
+    ~~~~~~~~~~~~^^
+  File "C:\dev\venvs\legacy-py315\Lib\site-packages\werkzeug\routing.py", line 840, in compile
+    self._build = self._compile_builder(False).__get__(self, None)
+                  ~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\dev\venvs\legacy-py315\Lib\site-packages\werkzeug\routing.py", line 967, in _compile_builder
+    dom_parts = _parts(dom_ops)
+  File "C:\dev\venvs\legacy-py315\Lib\site-packages\werkzeug\routing.py", line 957, in _parts
+    parts = parts or [ast.Str("")]
+                      ^^^^^^^
+AttributeError: module 'ast' has no attribute 'Str'
+
+# smoke exit code: 1
+
+
+# =====================================================================
+# Attempt 2: same requirements.txt on Python 3.8 (last version contemporary with the 2020 stack)
+# Date: 2026-12-15 15:43 +05:00
+
+$ py -3.8 -m venv C:\dev\venvs\legacy-py38
+$ pip install -r requirements.txt
+# pip exit code: 0
+
+$ python scripts/smoke_legacy.py
+python 3.8.10 on Windows 10
+flask 1.1.2, werkzeug 1.0.1, sqlalchemy 1.3.18, flask_sqlalchemy 2.4.3
+[PASS] GET /login: HTTP 200
+[PASS] POST /login as 12345678@A: HTTP 200
+[PASS] GET /ViewAllPatients: HTTP 200
+SMOKE OK
+
+# smoke exit code: 0
