@@ -1,0 +1,3 @@
+# The scripts also run on the legacy baseline (Python 3.8), see docs/evidence/baseline.
+extend = "../ruff.toml"
+target-version = "py38"
