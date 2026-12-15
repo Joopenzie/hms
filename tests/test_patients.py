@@ -142,6 +142,30 @@ def test_update_patient_invalid_age(desk, query):
     assert query("SELECT age FROM patient_details WHERE id = 1") == [(40,)]
 
 
+def test_update_form_get_without_selected_patient_redirects(desk):
+    # Before #14 the view returned None for GET: Flask answered 500.
+    response = desk.get("/UpdatePatient2")
+    assert response.status_code == 302
+    assert location(response) == "/UpdatePatient"
+
+
+def test_update_without_selected_patient_changes_nothing(desk, query):
+    response = desk.post("/UpdatePatient2", data=update_fields())
+    assert response.status_code == 302
+    assert location(response) == "/UpdatePatient"
+    assert ("danger", "Patient not found") in flashes(desk.get("/UpdatePatient"))
+    assert query("SELECT name FROM patient_details WHERE id = 1") == [("Alice",)]
+
+
+def test_invalid_update_for_deleted_patient_redirects(desk, query):
+    # Before #14 an invalid form for a patient that no longer exists returned None (500).
+    desk.post("/UpdatePatient", data={"patient_id": "1"})
+    query("DELETE FROM patient_details WHERE id = 1")
+    response = desk.post("/UpdatePatient2", data=update_fields(patient_age="1234"))
+    assert response.status_code == 302
+    assert location(response) == "/UpdatePatient"
+
+
 def test_update_unknown_patient(desk):
     response = desk.post("/UpdatePatient", data={"patient_id": "999"})
     assert ("danger", "Patient not found") in flashes(response)

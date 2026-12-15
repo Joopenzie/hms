@@ -1,0 +1,70 @@
+# Issue #14: cyclomatic complexity before and after (radon 6.0.1)
+# Acceptance: no function with CC > 10 (radon rank C or worse) in hms/.
+
+## Before: master 7228b81 (PR #39 merged)
+$ git worktree add --detach <tmp> 7228b81 && cd <tmp> && python -m radon cc -s -n C hms
+hms\cli.py
+    F 131:0 upgrade_db - C (18)
+    F 77:0 seed_demo - C (11)
+hms\config.py
+    F 65:0 load_config - C (12)
+hms\forms.py
+    M 52:4 pass_val.__call__ - C (11)
+hms\billing\routes.py
+    F 17:0 billing - C (12)
+hms\patients\routes.py
+    F 122:0 update_result - C (11)
+
+## After: branch refactor/14-billing-service 4e1e8e2
+$ python -m radon cc -s -n C hms
+(no output: no function ranked C or worse)
+
+## After: the refactored functions and their new helpers
+$ python -m radon cc -s hms/billing hms/patients hms/cli.py hms/config.py hms/forms.py | grep -E '^hms|billing|calculate_bill|room_rate|update_|_render_update_error|seed|upgrade|_read_users|_apply_|load_config|_profile_name|_secret_key|_refuse|pass_val'
+hms\billing\routes.py
+    F 16:0 billing - B (8)
+hms\billing\services.py
+    F 38:0 calculate_bill - A (3)
+    F 30:0 room_rate - A (2)
+hms\patients\routes.py
+    F 123:0 update_result - B (9)
+    F 100:0 update_patient - A (4)
+    F 149:0 _render_update_error - A (1)
+hms\patients\services.py
+    F 9:0 update_patient - A (2)
+hms/cli.py
+    F 174:0 _plan_upgrade - B (9)
+    F 86:0 _seed_user - A (5)
+    F 104:0 _seed_catalogue - A (5)
+    F 140:0 upgrade_db - A (5)
+    F 183:0 _apply_upgrade - A (4)
+    F 163:0 _read_users - A (3)
+    F 77:0 seed_demo - A (2)
+hms/config.py
+    F 65:0 load_config - A (4)
+    F 102:0 _refuse_production_debugger - A (4)
+    F 85:0 _apply_overrides - A (3)
+    F 92:0 _secret_key - A (3)
+    F 78:0 _profile_name - A (2)
+hms/forms.py
+    M 52:4 pass_val.__call__ - B (9)
+    C 46:0 pass_val - B (7)
+    M 47:4 pass_val.__init__ - A (2)
+
+## Average complexity, hms/ (radon cc -a -s hms | tail -1)
+before: Average complexity: A (3.182926829268293)
+after:  Average complexity: A (2.7755102040816326)
+
+## Full suite
+$ python -m pytest -q -p no:cacheprovider -W ignore::DeprecationWarning
+226 passed in 31.09s
+
+## Mutation smoke
+$ bash scripts/mutation_smoke.sh python
+KILLED    billing: general ward rate 2000 -> 2001
+KILLED    pharmacy: stock not decremented
+KILLED    update: address not saved
+KILLED    discharge: wrong status value
+KILLED    access: pharmacy page open to desk role
+KILLED    login: password not checked
+killed=6 survived=0 skipped=0
