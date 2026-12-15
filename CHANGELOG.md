@@ -11,6 +11,8 @@ creates a GitHub Release whose notes are the matching section below.
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-15
+
 ### Fixed
 
 - The admission date pre-filled on the create and update forms was the server's
@@ -94,7 +96,8 @@ documented upstream; this re-engineering starts from tag `v0-legacy-baseline`.
 
 Upstream release by the original authors (tag `v1.0.0`, ayushgd/hms).
 
-[Unreleased]: https://github.com/Joopenzie/hms/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/Joopenzie/hms/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/Joopenzie/hms/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/Joopenzie/hms/compare/v0-legacy-baseline...v2.0.0
 [1.0.1]: https://github.com/Joopenzie/hms/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Joopenzie/hms/releases/tag/v1.0.0
