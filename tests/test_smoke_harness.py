@@ -4,7 +4,7 @@ from pathlib import Path
 
 from helpers import MEDICINES
 
-REPO_DB = Path(__file__).resolve().parents[1] / "HMS.db"
+REPO_DB = Path(__file__).resolve().parents[1] / "hms" / "HMS.db"
 
 
 def _digest(path):

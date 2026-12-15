@@ -92,8 +92,8 @@ def install() -> None:
         return
     if "hms" in sys.modules:
         raise RuntimeError("hms was imported before the test database was redirected")
-    if str(REPO_DIR.parent) not in sys.path:
-        sys.path.insert(0, str(REPO_DIR.parent))  # the legacy code imports itself as `hms`
+    if str(REPO_DIR) not in sys.path:
+        sys.path.insert(0, str(REPO_DIR))  # the package lives in ./hms since #9
     workdir = Path(tempfile.mkdtemp(prefix="hms-tests-"))
     atexit.register(shutil.rmtree, workdir, ignore_errors=True)
     template = workdir / "template.db"

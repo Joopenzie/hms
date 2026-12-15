@@ -28,7 +28,7 @@ echo "## flask seed-demo"
 echo "## log in with every generated demo account"
 "$PY" - "$WORK/seed.txt" <<'PYCODE'
 import os, re, sys
-sys.path.insert(0, os.path.dirname(os.getcwd()))
+sys.path.insert(0, os.getcwd())
 from hms import app
 app.config["WTF_CSRF_ENABLED"] = False  # the test client cannot fetch CSRF tokens
 users = re.findall(r"^(\S+@[APD]) created, password (\S+)", open(sys.argv[1]).read(), re.M)

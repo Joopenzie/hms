@@ -1,1 +1,1 @@
-FLASK_APP=__init__
+FLASK_APP=hms

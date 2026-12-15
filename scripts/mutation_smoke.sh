@@ -12,7 +12,7 @@
 
 set -u
 PY="${1:-python}"
-TARGET="${2:-Routes.py}"
+TARGET="${2:-hms/Routes.py}"
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
 if ! git diff --quiet -- "$TARGET"; then

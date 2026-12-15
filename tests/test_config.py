@@ -10,7 +10,7 @@ from hms import app
 from hms.Config import ConfigError, load_config
 
 REPO_DIR = Path(__file__).resolve().parents[1]
-APP_SOURCES = sorted(REPO_DIR.glob("*.py"))
+APP_SOURCES = sorted((REPO_DIR / "hms").rglob("*.py"))
 # Keys that were committed at some point (F7: Config.py, F8: git history).
 LEAKED_KEYS = ("hospitalMS", "jhbsdkjhaskdn")
 
