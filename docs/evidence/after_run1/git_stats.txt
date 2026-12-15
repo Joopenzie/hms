@@ -1,0 +1,15 @@
+## commits on HEAD
+311
+
+## authors (git shortlog -sn HEAD)
+   131	RamVignesh B
+   116	Joopenzie
+    42	ayush
+    12	vibhor
+     6	chittaranjan390
+     2	ayushgd
+     2	vibh0012
+
+## first / last commit
+2020-06-26 c244ce6 Initial commit
+2026-12-15 1ab3a68 docs: evidence for the v2.0.0 release

@@ -1,0 +1,44 @@
+........................................................................ [ 31%]
+........................................................................ [ 62%]
+........................................................................ [ 93%]
+..............                                                           [100%]
+============================== warnings summary ===============================
+tests/test_access_control.py: 1 warning
+tests/test_known_bugs.py: 3 warnings
+tests/test_patients.py: 21 warnings
+  C:\dev\venvs\py312\Lib\site-packages\wtforms\fields\core.py:427: DeprecationWarning: Passing SelectField choices as tuples is deprecated and will be removed in wtforms 3.4. Please use SelectChoice instead.
+    return self.field_class(*self.args, **kw)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+-------- generated xml file: C:\dev\hms\docs\evidence\after\junit.xml ---------
+
+---------- coverage: platform win32, python 3.12.10-final-0 ----------
+Name                          Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------
+hms\__init__.py                  25      2      8      2    88%   28->31, 37-38
+hms\auth\__init__.py              2      0      0      0   100%
+hms\auth\decorators.py           25      0      6      0   100%
+hms\auth\routes.py               39      0     28      1    99%   53->57
+hms\billing\__init__.py           2      0      0      0   100%
+hms\billing\routes.py            39      0     20      1    98%   61->70
+hms\billing\services.py          24      0      6      0   100%
+hms\cli.py                      116      1     64      2    98%   125, 189->192
+hms\config.py                    56      0     12      0   100%
+hms\diagnostics\__init__.py       2      0      0      0   100%
+hms\diagnostics\routes.py        61      1     36      2    97%   27->26, 60
+hms\extensions.py                 4      0      0      0   100%
+hms\forms.py                    110     12     42      6    86%   16-18, 21-23, 29, 54, 97, 187, 191, 195
+hms\models.py                    66      5      0      0    92%   31, 60, 72, 85, 103
+hms\ops\__init__.py               2      0      0      0   100%
+hms\ops\routes.py                13      0      2      0   100%
+hms\patients\__init__.py          2      0      0      0   100%
+hms\patients\routes.py          109      0     72      3    98%   51->50, 87->86, 105->104
+hms\patients\services.py          6      0      2      0   100%
+hms\pharmacy\__init__.py          2      0      0      0   100%
+hms\pharmacy\routes.py           76      1     40      2    97%   28->27, 66
+hms\queries.py                    7      0      2      0   100%
+-------------------------------------------------------------------------
+TOTAL                           788     22    340     19    96%
+Coverage JSON written to file C:/dev/hms/docs/evidence/after/coverage.json
+
+230 passed, 25 warnings in 36.17s
