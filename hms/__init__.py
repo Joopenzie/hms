@@ -40,9 +40,9 @@ def create_app(config_name=None, environ=None, **overrides):
     csrf.init_app(app)
 
     # Imported here so that importing `hms` alone stays cheap and cycle-free.
-    from hms import auth, billing, cli, diagnostics, patients, pharmacy
+    from hms import auth, billing, cli, diagnostics, ops, patients, pharmacy
 
-    for blueprint in (auth.bp, patients.bp, pharmacy.bp, diagnostics.bp, billing.bp):
+    for blueprint in (auth.bp, patients.bp, pharmacy.bp, diagnostics.bp, billing.bp, ops.bp):
         app.register_blueprint(blueprint)
     cli.register(app)
 
