@@ -7,7 +7,6 @@ Note on field names, kept as-is: the "stt" select carries the STATE and the
 import datetime
 
 import pytest
-
 from helpers import TODAY, flashes, location, login
 
 ADMITTED = (TODAY - datetime.timedelta(days=1)).isoformat()

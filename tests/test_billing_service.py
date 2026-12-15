@@ -1,8 +1,11 @@
 """Unit tests for the bill calculation (issue #14): no Flask, no database."""
 
 import datetime
+import re
 
 import pytest
+from helpers import TODAY as SEED_TODAY
+from helpers import login
 
 from hms.billing.services import ROOM_RATES, Bill, UnknownBedType, calculate_bill, room_rate
 
@@ -64,9 +67,6 @@ def test_today_defaults_to_the_current_date():
 
 
 # --- the page: short stays used to show "0:00:00" / "1 day, 0:00:00" ------------
-import re  # noqa: E402
-
-from helpers import TODAY as SEED_TODAY, login  # noqa: E402
 
 
 @pytest.mark.parametrize("days,room", [(0, 0), (1, 2000)])

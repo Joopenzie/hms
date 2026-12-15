@@ -1,11 +1,13 @@
-from .extensions import db
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+
 from werkzeug.security import check_password_hash, generate_password_hash
+
+from .extensions import db
 
 
 def _utc_now():
     """Naive UTC timestamp, as datetime.utcnow() gave (deprecated in Python 3.12, #15)."""
-    return datetime.now(timezone.utc).replace(tzinfo=None)
+    return datetime.now(UTC).replace(tzinfo=None)
 
 
 # UserStore

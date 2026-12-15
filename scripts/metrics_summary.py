@@ -132,7 +132,8 @@ def main(directory: str) -> int:
         emit(f"| SLOC (source lines) | {sum(v['sloc'] for v in files.values())} | radon_raw.json |")
         biggest = max(files.items(), key=lambda kv: kv[1]["sloc"])
         emit(
-            f"| Largest module (SLOC) | `{biggest[0]}` ({biggest[1]['sloc']} SLOC, {biggest[1]['loc']} LOC) | radon_raw.json |"
+            f"| Largest module (SLOC) | `{biggest[0]}` "
+            f"({biggest[1]['sloc']} SLOC, {biggest[1]['loc']} LOC) | radon_raw.json |"
         )
 
     # --- complexity -----------------------------------------------------
@@ -196,7 +197,8 @@ def main(directory: str) -> int:
     junit = junit_counts(directory)
     if junit:
         emit(
-            f"| Tests (passed+xfail / failed / errors / skipped) | {junit['tests'] - junit['failures'] - junit['errors'] - junit['skipped']}"
+            "| Tests (passed+xfail / failed / errors / skipped) | "
+            f"{junit['tests'] - junit['failures'] - junit['errors'] - junit['skipped']}"
             f" / {junit['failures']} / {junit['errors']} / {junit['skipped']} (total {junit['tests']}) | junit.xml |"
         )
     else:

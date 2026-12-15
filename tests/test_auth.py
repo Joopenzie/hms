@@ -1,7 +1,6 @@
 """Characterisation: login, logout and session handling (user story US001)."""
 
 import pytest
-
 from helpers import USERS, flashes, location, login
 
 ROLE_HOME_LINKS = {

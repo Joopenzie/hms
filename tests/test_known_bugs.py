@@ -7,10 +7,7 @@ checked fact instead of a claim. Finding IDs refer to
 docs/evidence/baseline/FINDINGS.md; issue numbers to the backlog.
 """
 
-import pytest
-
 from helpers import flashes, hashed, login
-
 
 # --- F4: module-level shared state. FIXED in #10: per-user state lives in the session ---
 
@@ -18,9 +15,8 @@ from helpers import flashes, hashed, login
 def test_views_hold_no_module_level_state():
     """Regression guard for F4: no view may keep per-user data in a module global."""
     import ast
-    import inspect
-
     import importlib
+    import inspect
     import pkgutil
 
     import hms

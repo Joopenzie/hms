@@ -20,23 +20,22 @@ bp = Blueprint("pharmacy", __name__)
 def get_patient():
 
     form = Patient_delete()
-    if request.method == 'POST':
-        if form.validate_on_submit():
-            session['pid'] = int(form.patient_id.data)
-            # Query for patient details
-            patient = Patient_details.query.filter(Patient_details.id == int(form.patient_id.data))
-            for patient_1 in patient:
-                if patient_1:
-                    flash("Patient found!", "success")
-                    session['issue_med'] = None
-                    medicine = patient_medicines(patient_1)
-                    if medicine != None:
-                        return render_template(
-                            "get_patient_details.html", title="Search patient", patient=patient, medicine=medicine.all()
-                        )
-                    else:
-                        return render_template("get_patient_details.html", title="Search patient", patient=patient)
-            flash("patient not found", "danger")
+    if request.method == 'POST' and form.validate_on_submit():
+        session['pid'] = int(form.patient_id.data)
+        # Query for patient details
+        patient = Patient_details.query.filter(Patient_details.id == int(form.patient_id.data))
+        for patient_1 in patient:
+            if patient_1:
+                flash("Patient found!", "success")
+                session['issue_med'] = None
+                medicine = patient_medicines(patient_1)
+                if medicine is not None:
+                    return render_template(
+                        "get_patient_details.html", title="Search patient", patient=patient, medicine=medicine.all()
+                    )
+                else:
+                    return render_template("get_patient_details.html", title="Search patient", patient=patient)
+        flash("patient not found", "danger")
     return render_template("get_patient_details.html", title="Get Patient Details", form=form)
 
 
@@ -60,7 +59,7 @@ def issue_medicine():
         medid = med.id
         rate = med.medicine_amount
         # Update issue_med dict
-        if issue_med == None:
+        if issue_med is None:
             issue_med = {}
             issue_med[name] = {'name': name, 'quantity': quantity, 'medid': medid, 'rate': rate}
         else:
@@ -95,7 +94,7 @@ def update():
         patient = Patient_Medicine.query.filter(
             Patient_Medicine.patient_id == pid, Patient_Medicine.medicine_id == med_id
         ).first()
-        if patient == None:
+        if patient is None:
             # Query for Patient_Medicine
             db.session.add(Patient_Medicine(patient_id=pid, medicine_quantity=med_quant, medicine_id=med_id))
             medicine.medicine_quantity = new_quant

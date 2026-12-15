@@ -22,24 +22,22 @@ def main():
     if check_session():
         return render_template('index.html', user=session['user'])
     form = Login_form()
-    if request.method == 'POST':
-        # Validate the form
-        if form.validate_on_submit():
-            # Check the credentials
-            # Look the user up by login, then verify the hash (issue #11, F6).
-            user = UserStore.query.filter_by(login=request.form.get('username')).first()
-            if user is not None and user.check_password(request.form.get('password')):
-                if user.role not in ROLES:
-                    flash("This account has no role. Ask an administrator to assign one.", "danger")
-                    return render_template('login.html', title="Login", form=form)
-                flash("Login successful!", "success")
-                session['user'] = request.form.get('username')
-                session['role'] = user.role
-                session['stakeholder'] = user.role  # shown by index.html
-                return redirect(url_for('auth.main'))
-            else:
-                flash("Invalid credentials!", "danger")
+    if request.method == 'POST' and form.validate_on_submit():
+        # Check the credentials
+        # Look the user up by login, then verify the hash (issue #11, F6).
+        user = UserStore.query.filter_by(login=request.form.get('username')).first()
+        if user is not None and user.check_password(request.form.get('password')):
+            if user.role not in ROLES:
+                flash("This account has no role. Ask an administrator to assign one.", "danger")
                 return render_template('login.html', title="Login", form=form)
+            flash("Login successful!", "success")
+            session['user'] = request.form.get('username')
+            session['role'] = user.role
+            session['stakeholder'] = user.role  # shown by index.html
+            return redirect(url_for('auth.main'))
+        else:
+            flash("Invalid credentials!", "danger")
+            return render_template('login.html', title="Login", form=form)
     return render_template('login.html', title="Login", form=form)
 
 

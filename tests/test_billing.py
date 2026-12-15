@@ -7,7 +7,6 @@ Bill = days since admission x room rate + sum(medicine price x qty) + sum(test p
 import re
 
 import pytest
-
 from helpers import flashes, location, login
 
 

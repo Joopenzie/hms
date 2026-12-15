@@ -8,7 +8,6 @@ import re
 from pathlib import Path
 
 import pytest
-
 from helpers import USERS, flashes
 
 TEMPLATES = Path(__file__).resolve().parents[1] / "hms" / "templates"

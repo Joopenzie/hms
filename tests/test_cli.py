@@ -4,7 +4,6 @@ import re
 import sqlite3
 
 import pytest
-
 from helpers import flashes
 
 from hms.cli import DEMO_USERS, generate_password, password_is_valid

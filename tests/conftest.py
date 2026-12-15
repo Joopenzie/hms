@@ -14,9 +14,9 @@ import shutil
 import sqlite3
 from pathlib import Path
 
+import legacy_harness
 import pytest
 
-import legacy_harness
 from hms import create_app
 from hms.extensions import db
 

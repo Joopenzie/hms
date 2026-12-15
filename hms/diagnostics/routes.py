@@ -19,28 +19,27 @@ bp = Blueprint("diagnostics", __name__)
 def patient_diagnosis():
 
     form = Patient_delete()
-    if request.method == 'POST':
-        if form.validate_on_submit():
-            pid = int(form.patient_id.data)
-            session['pid'] = pid
-            patient = Patient_details.query.filter(Patient_details.id == int(form.patient_id.data))
-            for patient_1 in patient:
-                if patient_1:
-                    session['add_test'] = None
-                    flash("patient found", "success")
-                    # Query for patient_diagnostics
-                    if Patient_test.query.filter(Patient_test.patient_id == patient_1.id).first() == None:
-                        return render_template(
-                            "get_patient_diagnosis.html", title="Search patient", patient=patient, pid=pid
-                        )
-                    else:
-                        x = Patient_test.query.join(Diagnosis, Patient_test.test_id == Diagnosis.id).filter(
-                            Patient_test.patient_id == patient_1.id
-                        )
-                        return render_template(
-                            "get_patient_diagnosis.html", title="Search patient", patient=patient, pid=pid, tests=x
-                        )
-            flash("patient not found", "danger")
+    if request.method == 'POST' and form.validate_on_submit():
+        pid = int(form.patient_id.data)
+        session['pid'] = pid
+        patient = Patient_details.query.filter(Patient_details.id == int(form.patient_id.data))
+        for patient_1 in patient:
+            if patient_1:
+                session['add_test'] = None
+                flash("patient found", "success")
+                # Query for patient_diagnostics
+                if Patient_test.query.filter(Patient_test.patient_id == patient_1.id).first() is None:
+                    return render_template(
+                        "get_patient_diagnosis.html", title="Search patient", patient=patient, pid=pid
+                    )
+                else:
+                    x = Patient_test.query.join(Diagnosis, Patient_test.test_id == Diagnosis.id).filter(
+                        Patient_test.patient_id == patient_1.id
+                    )
+                    return render_template(
+                        "get_patient_diagnosis.html", title="Search patient", patient=patient, pid=pid, tests=x
+                    )
+        flash("patient not found", "danger")
     return render_template("get_patient_diagnosis.html", title="Get Patient Diagnostics", form=form)
 
 
@@ -54,7 +53,7 @@ def diagnostics():
         testname = form.diagnosis.data
         # Query for Diagnostics
         test = Diagnosis.query.filter(Diagnosis.test_name == testname).first()
-        if add_test == None:
+        if add_test is None:
             add_test = {}
             add_test[testname] = {'name': testname, 'amount': test.test_amount}
         else:

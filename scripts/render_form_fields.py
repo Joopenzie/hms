@@ -4,14 +4,17 @@ Used to prove a dependency upgrade does not change the UI: run it before and
 after, then diff. usage: python scripts/render_form_fields.py > fields.txt
 """
 
-import inspect, re, sys
+import inspect
+import re
+import sys
 
-sys.path.insert(0, ".")
-from hms import create_app
+sys.path.insert(0, ".")  # the imports below need the repository root on sys.path
+from hms import create_app  # noqa: E402
 
 app = create_app("testing", environ={"HMS_ENV": "testing", "SECRET_KEY": "x" * 32}, SQLALCHEMY_DATABASE_URI="sqlite://")
-from flask_wtf import FlaskForm
-from hms import forms
+from flask_wtf import FlaskForm  # noqa: E402
+
+from hms import forms  # noqa: E402
 
 with app.test_request_context():
     for name, cls in sorted(vars(forms).items()):

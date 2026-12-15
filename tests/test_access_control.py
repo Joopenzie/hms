@@ -5,7 +5,6 @@ session is missing or belongs to another role.
 """
 
 import pytest
-
 from helpers import flashes, hashed, location, login
 
 DENIED = ("danger", "You are not authorised to access that! Please login with proper credentials.")

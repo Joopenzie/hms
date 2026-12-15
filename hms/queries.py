@@ -8,7 +8,7 @@ def patient_medicines(patient):
 
     Shared by the pharmacy and billing blueprints; was Routes.med_patient."""
     mid = patient.id
-    if Patient_Medicine.query.filter(Patient_Medicine.patient_id == mid).first() == None:
+    if Patient_Medicine.query.filter(Patient_Medicine.patient_id == mid).first() is None:
         return None
     else:
         x = Patient_Medicine.query.join(Medicine, Patient_Medicine.medicine_id == Medicine.id).filter(

@@ -21,21 +21,20 @@ def create_patient():
 
     # If form has been submitted
     form = Patient_create()
-    if request.method == 'POST':
-        if form.validate_on_submit():
-            ssn_id = form.ssn_id.data
-            name = form.patient_name.data
-            age = form.patient_age.data
-            date = form.date.data
-            bed_type = form.Type_of_bed.data
-            address = form.address.data
-            state = request.form.get('stt')
-            city = request.form.get('state_list')
-            # Add the patient to the database
-            details = Patient_details(name, age, ssn_id, date, bed_type, address, city, state, status="Admitted")
-            db.session.add(details)
-            db.session.commit()
-            flash("Patient creation initiated successfully", "success")
+    if request.method == 'POST' and form.validate_on_submit():
+        ssn_id = form.ssn_id.data
+        name = form.patient_name.data
+        age = form.patient_age.data
+        date = form.date.data
+        bed_type = form.Type_of_bed.data
+        address = form.address.data
+        state = request.form.get('stt')
+        city = request.form.get('state_list')
+        # Add the patient to the database
+        details = Patient_details(name, age, ssn_id, date, bed_type, address, city, state, status="Admitted")
+        db.session.add(details)
+        db.session.commit()
+        flash("Patient creation initiated successfully", "success")
     return render_template("create_patient.html", title="Create Patient", form=form)
 
 
@@ -80,16 +79,15 @@ def delete_patient2():
 def search_patient():
 
     form = Patient_delete()
-    if request.method == 'POST':
-        if form.validate_on_submit():
-            session['pid'] = int(form.patient_id.data)
-            # Query for patient_details
-            patient = Patient_details.query.filter(Patient_details.id == int(form.patient_id.data))
-            for patient_1 in patient:
-                if patient_1:
-                    flash("patient found", "success")
-                    return render_template("search_patient.html", title="Search patient", patient=patient, form=form)
-            flash("patient not found", "danger")
+    if request.method == 'POST' and form.validate_on_submit():
+        session['pid'] = int(form.patient_id.data)
+        # Query for patient_details
+        patient = Patient_details.query.filter(Patient_details.id == int(form.patient_id.data))
+        for patient_1 in patient:
+            if patient_1:
+                flash("patient found", "success")
+                return render_template("search_patient.html", title="Search patient", patient=patient, form=form)
+        flash("patient not found", "danger")
     return render_template("search_patient.html", title="Search Patient", form=form)
 
 

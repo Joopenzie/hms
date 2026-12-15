@@ -1,7 +1,6 @@
 """Characterisation: pharmacy (US007) and diagnostics (US008)."""
 
 import pytest
-
 from helpers import flashes, location, login
 
 

@@ -2,9 +2,8 @@
 
 import sqlite3
 
-import pytest
-
 import legacy_harness
+import pytest
 from helpers import USERS, flashes
 
 

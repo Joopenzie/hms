@@ -1,14 +1,14 @@
-from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, SubmitField, IntegerField, SelectField
-from wtforms.validators import DataRequired, Email, Length, ValidationError
 import datetime
-from wtforms import widgets
+import re
+
+from flask_wtf import FlaskForm
+from wtforms import IntegerField, PasswordField, SelectField, StringField, SubmitField, widgets
 from wtforms.fields import DateField  # wtforms.fields.html5 was removed in WTForms 3.0 (#15)
+from wtforms.validators import DataRequired, Length, ValidationError
 
 # WTForms 3 renders IntegerField as type="number"; ssn_id and patient_id keep the
 # legacy type="text" via widget=TextInput() so the UI does not change (#15).
-from .models import UserStore, Patient_test, Patient_Medicine, Patient_details, Diagnosis, Medicine
-import re
+from .models import Diagnosis, Medicine, Patient_details
 
 
 class check_alpha(FlaskForm):
@@ -40,9 +40,8 @@ class check_med(FlaskForm):
         for medicine in medicines:
             if quant > medicine.medicine_quantity or quant < 0:
                 raise ValidationError(
-                    "Medicine quantity entered is more than available Quantity!. Available Quantity={}".format(
-                        medicine.medicine_quantity
-                    )
+                    "Medicine quantity entered is more than available Quantity!. "
+                    f"Available Quantity={medicine.medicine_quantity}"
                 )
 
 
@@ -81,7 +80,8 @@ class Login_form(FlaskForm):
             DataRequired(),
             Length(min=10, max=10, message=""),
             pass_val(
-                message="password should have atleast 1 numeric and 1 special character and 1 uppercase and should be 10 characters long"
+                message="password should have atleast 1 numeric and 1 special character and 1 uppercase "
+                "and should be 10 characters long"
             ),
         ],
     )
@@ -94,12 +94,12 @@ class check_length(FlaskForm):
         self.min = min
         self.max = max
         if not message:
-            self.message = "input length must be between {} and {}".format(min, max)
+            self.message = f"input length must be between {min} and {max}"
         self.message = message
 
     def __call__(self, form, field):
         size = len(str(field.data))
-        if Patient_details.query.filter_by(ssn_id=str(field.data)).first() != None:
+        if Patient_details.query.filter_by(ssn_id=str(field.data)).first() is not None:
             raise ValidationError("Patient with that id already exists!")
         if size < self.min or size > self.max:
             raise ValidationError(self.message)
@@ -197,9 +197,8 @@ class Patient_update(FlaskForm):
 
 # class for medicine issuing
 class issue_medicine_form(FlaskForm):
-    # Choices are filled per request in Routes.issue_medicine; the former
+    # Choices are filled per request in pharmacy.issue_medicine; the former
     # import-time Medicine.query here was unused (finding F16).
-    # medicine_name=StringField('Medicine name',validators=[DataRequired('Please enter medicine name '),check_alpha('medicine name has to be alphabet only')])
     medicine_name = SelectField('Select a medicine', choices=[], validators=[DataRequired()])
     quantity = IntegerField(
         'QUANTITY',

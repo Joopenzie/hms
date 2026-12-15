@@ -3,11 +3,10 @@
 import re
 import sqlite3
 
-import pytest
-from werkzeug.security import generate_password_hash
-
 import legacy_harness
+import pytest
 from helpers import USERS, flashes
+from werkzeug.security import generate_password_hash
 
 HASH = re.compile(r"^(pbkdf2:sha256:\d+\$[^$]+\$[0-9a-f]{64}|scrypt:\d+:\d+:\d+\$[^$]+\$[0-9a-f]+)$")
 
