@@ -1,0 +1,13 @@
+# Red run for #14 (update_result) before the refactor, commit f9421da + new tests
+# Command: python -m pytest -q -p no:cacheprovider -W ignore::DeprecationWarning tests/test_patients.py -k update | grep -E "^(FAILED|E  |[0-9]+ (failed|passed))"
+
+E           TypeError: The view function for 'patients.update_result' did not return a valid response. The function either returned None or ended without a return statement.
+E       AssertionError: assert ('danger', 'Patient not found') in [('success', 'Patient update intiated successfully!')]
+E        +  where [('success', 'Patient update intiated successfully!')] = flashes(<WrapperTestResponse 9819 bytes [200 OK]>)
+E        +    where <WrapperTestResponse 9819 bytes [200 OK]> = get('/UpdatePatient')
+E        +      where get = <FlaskClient <Flask 'hms'>>.get
+E           TypeError: The view function for 'patients.update_result' did not return a valid response. The function either returned None or ended without a return statement.
+FAILED tests/test_patients.py::test_update_form_get_without_selected_patient_redirects
+FAILED tests/test_patients.py::test_update_without_selected_patient_changes_nothing
+FAILED tests/test_patients.py::test_invalid_update_for_deleted_patient_redirects
+3 failed, 5 passed, 14 deselected in 2.61s
