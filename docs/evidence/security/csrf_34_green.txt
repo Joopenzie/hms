@@ -1,0 +1,26 @@
+# Issue #34 evidence: CSRF protection and POST-only state changes
+# commit: 6f424b0, date: 2026-12-15 18:09 +0500, Python 3.8.10
+
+## 1. CSRF tests (CSRF switched ON as in production): python -m pytest -v tests/test_csrf.py
+tests/test_csrf.py::test_every_post_form_in_the_templates_carries_a_token PASSED [ 20%]
+tests/test_csrf.py::test_post_without_token_is_rejected_on_every_route PASSED [ 40%]
+tests/test_csrf.py::test_discharge_works_with_the_token_from_the_page PASSED [ 60%]
+tests/test_csrf.py::test_state_changing_routes_refuse_get[/medicine_update-pharmacy] PASSED [ 80%]
+tests/test_csrf.py::test_state_changing_routes_refuse_get[/updatetest-diagnostics] PASSED [100%]
+============================== 5 passed in 0.72s ==============================
+
+## 2. full suite: python -m pytest -q
+184 passed in 14.23s
+
+## 3. characterisation tests: only the HTTP method of two requests changed, no assertion
+$ git diff 6a8dae5 HEAD -- tests/test_auth.py tests/test_patients.py tests/test_pharmacy_diagnostics.py tests/test_billing.py tests/test_access_control.py tests/test_known_bugs.py | grep -E '^[+-].*assert'
+(none)
+
+## 4. mutation smoke: bash scripts/mutation_smoke.sh <python>
+KILLED    billing: general ward rate 2000 -> 2001
+KILLED    pharmacy: stock not decremented
+KILLED    update: address not saved
+KILLED    discharge: wrong status value
+KILLED    access: pharmacy page open to desk role
+KILLED    login: password not checked
+killed=6 survived=0 skipped=0

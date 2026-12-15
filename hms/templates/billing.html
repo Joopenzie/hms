@@ -131,6 +131,7 @@
 <h2 class="text-center" style="color: var(--origin); font-weight: bold; width: 350px; border: 2px dashed var(--origin); margin: auto;">Grand Total: ₹{{ tbill + mbill + total|int }}</h2>
 <div class="text-center" >
   <form class="text-center" method="POST" action="{{url_for('billing.discharge')}}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
       <input name="pid" type="number" hidden value="{{patient[0].id}}"/>
       <br/>
        <div class="form-group text-center" >

@@ -1,0 +1,11 @@
+# Issue #34: CSRF tests BEFORE the fix (expected to fail)
+# commit: 6a8dae5 + uncommitted tests/test_csrf.py
+# date: 2026-12-15 18:08 +0500
+# command: python -m pytest -q tests/test_csrf.py
+
+FAILED tests/test_csrf.py::test_every_post_form_in_the_templates_carries_a_token
+FAILED tests/test_csrf.py::test_post_without_token_is_rejected_on_every_route
+FAILED tests/test_csrf.py::test_discharge_works_with_the_token_from_the_page
+FAILED tests/test_csrf.py::test_state_changing_routes_refuse_get[/medicine_update-pharmacy]
+FAILED tests/test_csrf.py::test_state_changing_routes_refuse_get[/updatetest-diagnostics]
+5 failed in 0.87s

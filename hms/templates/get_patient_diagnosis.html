@@ -84,6 +84,7 @@
   {% endif %}
   <div class="text-center" >
     <form class="text-center" method="POST" action="{{url_for('diagnostics.diagnostics')}}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
         <input name="pid" type="number" hidden value="{{patient[0].id}}"/>
         <br/>
          <div class="form-group text-center" >
