@@ -1,0 +1,10 @@
+[run]
+branch = true
+omit =
+    tests/*
+    scripts/*
+    */site-packages/*
+
+[report]
+show_missing = true
+skip_covered = false

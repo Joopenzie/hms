@@ -1,0 +1,150 @@
+# Characterisation test run on the UNCHANGED legacy code
+# commit: dfda910 (application code identical to v0-legacy-baseline: yes)
+# date: 2026-12-15 16:53 +0500, Python 3.8.10
+# command: python -m pytest -v --cov=. --cov-report=term-missing
+
+============================= test session starts =============================
+platform win32 -- Python 3.8.10, pytest-8.3.5, pluggy-1.5.0 -- C:\dev\venvs\legacy-py38\Scripts\python.exe
+rootdir: C:\dev\hms
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-5.0.0
+collecting ... collected 114 items
+
+tests/test_access_control.py::test_anonymous_user_is_redirected[/CreatePatient] PASSED [  0%]
+tests/test_access_control.py::test_anonymous_user_is_redirected[/DeletePatient] PASSED [  1%]
+tests/test_access_control.py::test_anonymous_user_is_redirected[/Diagnostics] PASSED [  2%]
+tests/test_access_control.py::test_anonymous_user_is_redirected[/FinalBilling] PASSED [  3%]
+tests/test_access_control.py::test_anonymous_user_is_redirected[/GetPatientDetails/Diagnostics] PASSED [  4%]
+tests/test_access_control.py::test_anonymous_user_is_redirected[/GetPatientDetails/Medicine] PASSED [  5%]
+tests/test_access_control.py::test_anonymous_user_is_redirected[/IssueMedicine] PASSED [  6%]
+tests/test_access_control.py::test_anonymous_user_is_redirected[/SearchPatient] PASSED [  7%]
+tests/test_access_control.py::test_anonymous_user_is_redirected[/UpdatePatient] PASSED [  7%]
+tests/test_access_control.py::test_anonymous_user_is_redirected[/UpdatePatient2] PASSED [  8%]
+tests/test_access_control.py::test_anonymous_user_is_redirected[/ViewAllPatients] PASSED [  9%]
+tests/test_access_control.py::test_anonymous_user_is_redirected[/deletepatient2] PASSED [ 10%]
+tests/test_access_control.py::test_anonymous_user_is_redirected[/index] PASSED [ 11%]
+tests/test_access_control.py::test_anonymous_user_is_redirected[/medicine_update] PASSED [ 12%]
+tests/test_access_control.py::test_anonymous_user_is_redirected[/updatetest] PASSED [ 13%]
+tests/test_access_control.py::test_anonymous_discharge_is_redirected PASSED [ 14%]
+tests/test_access_control.py::test_role_matrix[/CreatePatient-desk-desk] PASSED [ 14%]
+tests/test_access_control.py::test_role_matrix[/CreatePatient-desk-pharmacy] PASSED [ 15%]
+tests/test_access_control.py::test_role_matrix[/CreatePatient-desk-diagnostics] PASSED [ 16%]
+tests/test_access_control.py::test_role_matrix[/DeletePatient-desk-desk] PASSED [ 17%]
+tests/test_access_control.py::test_role_matrix[/DeletePatient-desk-pharmacy] PASSED [ 18%]
+tests/test_access_control.py::test_role_matrix[/DeletePatient-desk-diagnostics] PASSED [ 19%]
+tests/test_access_control.py::test_role_matrix[/Diagnostics-diagnostics-desk] PASSED [ 20%]
+tests/test_access_control.py::test_role_matrix[/Diagnostics-diagnostics-pharmacy] PASSED [ 21%]
+tests/test_access_control.py::test_role_matrix[/Diagnostics-diagnostics-diagnostics] PASSED [ 21%]
+tests/test_access_control.py::test_role_matrix[/FinalBilling-desk-desk] PASSED [ 22%]
+tests/test_access_control.py::test_role_matrix[/FinalBilling-desk-pharmacy] PASSED [ 23%]
+tests/test_access_control.py::test_role_matrix[/FinalBilling-desk-diagnostics] PASSED [ 24%]
+tests/test_access_control.py::test_role_matrix[/GetPatientDetails/Diagnostics-diagnostics-desk] PASSED [ 25%]
+tests/test_access_control.py::test_role_matrix[/GetPatientDetails/Diagnostics-diagnostics-pharmacy] PASSED [ 26%]
+tests/test_access_control.py::test_role_matrix[/GetPatientDetails/Diagnostics-diagnostics-diagnostics] PASSED [ 27%]
+tests/test_access_control.py::test_role_matrix[/GetPatientDetails/Medicine-pharmacy-desk] PASSED [ 28%]
+tests/test_access_control.py::test_role_matrix[/GetPatientDetails/Medicine-pharmacy-pharmacy] PASSED [ 28%]
+tests/test_access_control.py::test_role_matrix[/GetPatientDetails/Medicine-pharmacy-diagnostics] PASSED [ 29%]
+tests/test_access_control.py::test_role_matrix[/IssueMedicine-pharmacy-desk] PASSED [ 30%]
+tests/test_access_control.py::test_role_matrix[/IssueMedicine-pharmacy-pharmacy] PASSED [ 31%]
+tests/test_access_control.py::test_role_matrix[/IssueMedicine-pharmacy-diagnostics] PASSED [ 32%]
+tests/test_access_control.py::test_role_matrix[/SearchPatient-desk-desk] PASSED [ 33%]
+tests/test_access_control.py::test_role_matrix[/SearchPatient-desk-pharmacy] PASSED [ 34%]
+tests/test_access_control.py::test_role_matrix[/SearchPatient-desk-diagnostics] PASSED [ 35%]
+tests/test_access_control.py::test_role_matrix[/UpdatePatient-desk-desk] PASSED [ 35%]
+tests/test_access_control.py::test_role_matrix[/UpdatePatient-desk-pharmacy] PASSED [ 36%]
+tests/test_access_control.py::test_role_matrix[/UpdatePatient-desk-diagnostics] PASSED [ 37%]
+tests/test_access_control.py::test_role_matrix[/ViewAllPatients-desk-desk] PASSED [ 38%]
+tests/test_access_control.py::test_role_matrix[/ViewAllPatients-desk-pharmacy] PASSED [ 39%]
+tests/test_access_control.py::test_role_matrix[/ViewAllPatients-desk-diagnostics] PASSED [ 40%]
+tests/test_access_control.py::test_role_matrix[/index-None-desk] PASSED  [ 41%]
+tests/test_access_control.py::test_role_matrix[/index-None-pharmacy] PASSED [ 42%]
+tests/test_access_control.py::test_role_matrix[/index-None-diagnostics] PASSED [ 42%]
+tests/test_access_control.py::test_follow_up_routes_deny_other_roles[/UpdatePatient2-desk] PASSED [ 43%]
+tests/test_access_control.py::test_follow_up_routes_deny_other_roles[/deletepatient2-desk] PASSED [ 44%]
+tests/test_access_control.py::test_follow_up_routes_deny_other_roles[/medicine_update-pharmacy] PASSED [ 45%]
+tests/test_access_control.py::test_follow_up_routes_deny_other_roles[/updatetest-diagnostics] PASSED [ 46%]
+tests/test_access_control.py::test_role_comes_from_last_character_of_login PASSED [ 47%]
+tests/test_auth.py::test_login_succeeds_for_each_role[desk] PASSED       [ 48%]
+tests/test_auth.py::test_login_succeeds_for_each_role[pharmacy] PASSED   [ 49%]
+tests/test_auth.py::test_login_succeeds_for_each_role[diagnostics] PASSED [ 50%]
+tests/test_auth.py::test_login_redirects_to_main PASSED                  [ 50%]
+tests/test_auth.py::test_wrong_password_is_rejected PASSED               [ 51%]
+tests/test_auth.py::test_unknown_user_is_rejected PASSED                 [ 52%]
+tests/test_auth.py::test_password_policy_is_enforced_before_lookup PASSED [ 53%]
+tests/test_auth.py::test_short_username_is_rejected PASSED               [ 54%]
+tests/test_auth.py::test_logged_in_user_sees_index_on_login_page PASSED  [ 55%]
+tests/test_auth.py::test_index_page_for_logged_in_user PASSED            [ 56%]
+tests/test_auth.py::test_logout PASSED                                   [ 57%]
+tests/test_auth.py::test_logout_without_session_is_refused PASSED        [ 57%]
+tests/test_billing.py::test_room_charges[1-3-6000] PASSED                [ 58%]
+tests/test_billing.py::test_room_charges[2-10-80000] PASSED              [ 59%]
+tests/test_billing.py::test_room_charges[3-5-20000] PASSED               [ 60%]
+tests/test_billing.py::test_bill_includes_medicines_and_tests PASSED     [ 61%]
+tests/test_billing.py::test_bill_for_unknown_patient PASSED              [ 62%]
+tests/test_billing.py::test_discharge PASSED                             [ 63%]
+tests/test_billing.py::test_discharge_twice PASSED                       [ 64%]
+tests/test_known_bugs.py::test_two_desk_users_update_their_own_patients XFAIL [ 64%]
+tests/test_known_bugs.py::test_two_pharmacists_issue_medicine_to_their_own_patients XFAIL [ 65%]
+tests/test_known_bugs.py::test_medicine_cart_is_private XFAIL (F4: o...) [ 66%]
+tests/test_known_bugs.py::test_two_diagnostic_users_record_tests_for_their_own_patients XFAIL [ 67%]
+tests/test_known_bugs.py::test_billing_with_unknown_bed_type_shows_an_error XFAIL [ 68%]
+tests/test_known_bugs.py::test_confirming_empty_medicine_cart_is_handled XFAIL [ 69%]
+tests/test_known_bugs.py::test_confirming_empty_test_cart_is_handled XFAIL [ 70%]
+tests/test_known_bugs.py::test_new_diagnostic_test_can_be_selected_without_restart XFAIL [ 71%]
+tests/test_patients.py::test_create_patient PASSED                       [ 71%]
+tests/test_patients.py::test_create_patient_rejects_duplicate_ssn PASSED [ 72%]
+tests/test_patients.py::test_create_patient_validation[ssn_id-12345-id must be 9 digits long] PASSED [ 73%]
+tests/test_patients.py::test_create_patient_validation[patient_name-Dave2-Name cannot contain numbers/ symbols] PASSED [ 74%]
+tests/test_patients.py::test_create_patient_validation[patient_age-1234-age should be 1-3 digits long] PASSED [ 75%]
+tests/test_patients.py::test_create_patient_validation[address-Flat #4-Address can only contain alphabets, numbers, comma and periods!] PASSED [ 76%]
+tests/test_patients.py::test_create_patient_validation[date-2026-12-16-Date of Admission cannot exceed today&#39;s date!] PASSED [ 77%]
+tests/test_patients.py::test_search_existing_patient PASSED              [ 78%]
+tests/test_patients.py::test_search_unknown_patient PASSED               [ 78%]
+tests/test_patients.py::test_view_all_lists_admitted_patients_only PASSED [ 79%]
+tests/test_patients.py::test_update_patient_without_changing_state PASSED [ 80%]
+tests/test_patients.py::test_update_patient_with_new_state_and_city PASSED [ 81%]
+tests/test_patients.py::test_update_patient_state_without_city_is_refused PASSED [ 82%]
+tests/test_patients.py::test_update_patient_invalid_age PASSED           [ 83%]
+tests/test_patients.py::test_update_unknown_patient PASSED               [ 84%]
+tests/test_patients.py::test_delete_patient PASSED                       [ 85%]
+tests/test_patients.py::test_delete_unknown_patient PASSED               [ 85%]
+tests/test_patients.py::test_delete_confirmation_needs_post PASSED       [ 86%]
+tests/test_patients.py::test_delete_leaves_medicine_and_test_records PASSED [ 87%]
+tests/test_pharmacy_diagnostics.py::test_find_patient_for_medicines PASSED [ 88%]
+tests/test_pharmacy_diagnostics.py::test_find_unknown_patient_for_medicines PASSED [ 89%]
+tests/test_pharmacy_diagnostics.py::test_issue_medicine_updates_stock_and_patient_record PASSED [ 90%]
+tests/test_pharmacy_diagnostics.py::test_issuing_same_medicine_again_adds_to_patient_quantity PASSED [ 91%]
+tests/test_pharmacy_diagnostics.py::test_issue_more_than_stock_is_refused PASSED [ 92%]
+tests/test_pharmacy_diagnostics.py::test_patient_medicines_are_listed PASSED [ 92%]
+tests/test_pharmacy_diagnostics.py::test_find_patient_for_diagnostics PASSED [ 93%]
+tests/test_pharmacy_diagnostics.py::test_find_unknown_patient_for_diagnostics PASSED [ 94%]
+tests/test_pharmacy_diagnostics.py::test_add_diagnostic_test PASSED      [ 95%]
+tests/test_pharmacy_diagnostics.py::test_past_tests_are_listed PASSED    [ 96%]
+tests/test_smoke_harness.py::test_engine_points_at_the_per_test_database PASSED [ 97%]
+tests/test_smoke_harness.py::test_committed_database_is_not_touched PASSED [ 98%]
+tests/test_smoke_harness.py::test_login_page_renders PASSED              [ 99%]
+tests/test_smoke_harness.py::test_import_time_queries_saw_the_test_data PASSED [100%]
+
+---------- coverage: platform win32, python 3.8.10-final-0 -----------
+Name          Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------
+Config.py         8      0      0      0   100%
+Forms.py        124     15     48      8    84%   11-13, 16-18, 24, 46, 57-58, 69, 87, 155, 159, 163
+Models.py        58      5      0      0    91%   13, 41, 54, 66, 85
+Routes.py       371      2    160     21    96%   34->exit, 126->125, 172->183, 179->178, 208->207, 228->exit, 236->245, 237->236, 286->exit, 287->286, 327->344, 335->334, 375, 444->462, 451->450, 483, 526->557, 531->530, 543->547, 567->576, 589->592
+__init__.py       7      1      2      1    78%   8
+---------------------------------------------------------
+TOTAL           568     23    210     30    93%
+
+
+=========================== short test summary info ===========================
+XFAIL tests/test_known_bugs.py::test_two_desk_users_update_their_own_patients - F4: selected patient is a module global shared by all users (#10)
+XFAIL tests/test_known_bugs.py::test_two_pharmacists_issue_medicine_to_their_own_patients - F4: medicine cart and patient are module globals (#10)
+XFAIL tests/test_known_bugs.py::test_medicine_cart_is_private - F4: one user's cart is visible to another user (#10)
+XFAIL tests/test_known_bugs.py::test_two_diagnostic_users_record_tests_for_their_own_patients - F4: diagnostics cart is a module global (#10)
+XFAIL tests/test_known_bugs.py::test_billing_with_unknown_bed_type_shows_an_error - F18: unknown bed type leaves `charges` unbound -> HTTP 500 (#13)
+XFAIL tests/test_known_bugs.py::test_confirming_empty_medicine_cart_is_handled - F18: confirming an empty medicine cart iterates None -> HTTP 500 (#13)
+XFAIL tests/test_known_bugs.py::test_confirming_empty_test_cart_is_handled - F18: confirming an empty test cart iterates None -> HTTP 500 (#13)
+XFAIL tests/test_known_bugs.py::test_new_diagnostic_test_can_be_selected_without_restart - F16: diagnosis choices are frozen when Forms.py is imported (#9)
+======================= 106 passed, 8 xfailed in 4.04s ========================

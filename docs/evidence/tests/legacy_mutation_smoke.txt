@@ -1,0 +1,11 @@
+# Mutation smoke test against the legacy Routes.py
+# command: bash scripts/mutation_smoke.sh <python> Routes.py
+# date: 2026-12-15 16:53 +0500
+
+KILLED    billing: general ward rate 2000 -> 2001
+KILLED    pharmacy: stock not decremented
+KILLED    update: address not saved
+KILLED    discharge: wrong status value
+KILLED    access: pharmacy page open to desk role
+KILLED    login: password not checked
+killed=6 survived=0 skipped=0
