@@ -50,23 +50,15 @@ class pass_val(FlaskForm):
         self.message = message
 
     def __call__(self, form, field):
-        nflag = 0
-        cflag = 0
-        upflag = 0
+        # Simplified in #14 (CC 11); messages and their order are pinned by
+        # tests/test_password_validator.py.
         x = str(field.data)
-
-        for i in x:
-            if i == " ":
-                raise ValidationError('Space not allowed in passwords')
-                break
-            if i.isnumeric():
-                nflag += 1
-
-            if (not i.isalnum()) and (not i == ' '):
-                cflag += 1
-            if i.isupper():
-                upflag += 1
-        if nflag == 0 or cflag == 0 or upflag == 0:
+        if " " in x:
+            raise ValidationError('Space not allowed in passwords')
+        has_digit = any(c.isnumeric() for c in x)
+        has_symbol = any(not c.isalnum() for c in x)
+        has_upper = any(c.isupper() for c in x)
+        if not (has_digit and has_symbol and has_upper):
             raise ValidationError(self.message)
         if len(x) != 10:
             raise ValidationError("Password must be 10 characters long")
