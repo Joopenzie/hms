@@ -55,6 +55,12 @@ def test_unknown_or_empty_version_fails(tmp_path):
     assert run("Unreleased", path).returncode == 1
 
 
+def test_repository_changelog_has_notes_for_2_0_1():
+    result = run("2.0.1", ROOT / "CHANGELOG.md")
+    assert result.returncode == 0
+    assert "#44" in result.stdout
+
+
 def test_repository_changelog_has_notes_for_the_current_release():
     result = run("2.0.0", ROOT / "CHANGELOG.md")
     assert result.returncode == 0
