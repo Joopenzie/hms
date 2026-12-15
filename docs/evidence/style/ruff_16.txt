@@ -1,0 +1,47 @@
+# Issue #16: ruff lint and format (ruff 0.17.7, config ruff.toml + scripts/ruff.toml)
+# Acceptance: ruff check and ruff format --check clean.
+
+## Before: master ad292ad (PR #40 merged), same configuration copied in
+$ git worktree add --detach <tmp> ad292ad && cp ruff.toml <tmp>/ && cp scripts/ruff.toml <tmp>/scripts/ && cd <tmp>
+$ ruff check . --statistics
+19	I001  	[*] unsorted-imports
+16	E501  	[ ] line-too-long
+ 7	E711  	[ ] none-comparison
+ 5	SIM102	[ ] collapsible-if
+ 5	F401  	[*] unused-import
+ 2	W293  	[*] blank-line-with-whitespace
+ 2	E402  	[ ] module-import-not-at-top-of-file
+ 2	UP032 	[*] str-format
+ 1	UP017 	[*] datetime-timezone-utc
+ 1	E401  	[*] multiple-imports-on-one-line
+ 1	E702  	[ ] multiple-statements-on-one-line-semicolon
+ 1	B028  	[ ] no-explicit-stacklevel
+ 1	W291  	[*] trailing-whitespace
+Found 63 errors.
+[*] 31 fixable with `--fix` (10 unsafe fixes available with `--fix --unsafe-fixes`).
+$ ruff format --check . | tail -1
+45 files would be reformatted, 3 files already formatted
+
+## After: branch chore/16-ruff 3bd587d
+$ ruff check .
+All checks passed!
+$ ruff format --check .
+48 files already formatted
+
+## Behaviour unchanged
+$ python -m pytest -q -p no:cacheprovider -W ignore::DeprecationWarning | tail -1
+226 passed in 31.20s
+$ bash scripts/mutation_smoke.sh python
+KILLED    billing: general ward rate 2000 -> 2001
+KILLED    pharmacy: stock not decremented
+KILLED    update: address not saved
+KILLED    discharge: wrong status value
+KILLED    access: pharmacy page open to desk role
+KILLED    login: password not checked
+killed=6 survived=0 skipped=0
+$ legacy-py38/python -m py_compile scripts/*.py && echo ok   # scripts still run on the 3.8 baseline
+ok
+
+## Module names
+$ git ls-files '*.py' | grep -E '(^|/)[A-Z][^/]*\.py$' | wc -l   # Routes.py (split), Config.py, Forms.py, Models.py were renamed in #9: git show --stat 6dd1805
+0
