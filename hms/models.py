@@ -1,4 +1,4 @@
-from .Config import db
+from .extensions import db
 from datetime import datetime
 from werkzeug.security import check_password_hash, generate_password_hash
 

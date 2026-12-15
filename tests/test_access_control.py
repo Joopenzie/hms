@@ -109,7 +109,7 @@ def test_every_protected_view_declares_the_tested_roles(app):
     declares are the ones this module tests (so no route escapes the matrix)."""
     seen = {}
     for rule in app.url_map.iter_rules():
-        if rule.endpoint in ("main", "static"):
+        if rule.endpoint in ("auth.main", "static"):
             continue
         view = app.view_functions[rule.endpoint]
         assert hasattr(view, "required_roles"), "%s has no @role_required" % rule.rule

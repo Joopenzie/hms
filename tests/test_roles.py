@@ -16,7 +16,7 @@ def _rows(path, sql):
 
 
 @pytest.fixture
-def legacy_db(legacy, tmp_path):
+def legacy_db(tmp_path):
     """A database as the legacy version left it: plaintext passwords, no role column."""
     path = tmp_path / "legacy.db"
     legacy_harness.build_database(path, legacy=True)
@@ -24,16 +24,16 @@ def legacy_db(legacy, tmp_path):
     conn.execute("INSERT INTO user_store (login, password) VALUES ('oddlogin1', 'Odd@12345Z')")
     conn.commit()
     conn.close()
-    legacy_harness.point_engine_at(path)
-    legacy["db"].session.remove()
-    yield path
-    legacy["db"].session.remove()
-    legacy["db"].engine.dispose()
-    legacy_harness.point_engine_at(legacy_harness.template_path())
+    return path
 
 
-def test_upgrade_adds_role_column_and_assigns_roles_from_the_old_suffix(legacy, legacy_db):
-    result = legacy["app"].test_cli_runner().invoke(args=["upgrade-db"])
+@pytest.fixture
+def legacy_app(make_app, legacy_db):
+    return make_app(legacy_db)
+
+
+def test_upgrade_adds_role_column_and_assigns_roles_from_the_old_suffix(legacy_app, legacy_db):
+    result = legacy_app.test_cli_runner().invoke(args=["upgrade-db"])
     assert result.exit_code == 0, result.output
     roles = dict(_rows(legacy_db, "SELECT login, role FROM user_store"))
     assert roles["desk0001@A"] == "registration_desk_executive"
@@ -44,9 +44,9 @@ def test_upgrade_adds_role_column_and_assigns_roles_from_the_old_suffix(legacy, 
     assert len(list(legacy_db.parent.glob("legacy.db.bak-*"))) == 1
 
 
-def test_upgraded_legacy_user_logs_in_with_the_migrated_role(legacy, legacy_db):
-    legacy["app"].test_cli_runner().invoke(args=["upgrade-db"])
-    client = legacy["app"].test_client()
+def test_upgraded_legacy_user_logs_in_with_the_migrated_role(legacy_app, legacy_db):
+    legacy_app.test_cli_runner().invoke(args=["upgrade-db"])
+    client = legacy_app.test_client()
     username, password = USERS["pharmacy"]
     response = client.post("/login", data={"username": username, "password": password}, follow_redirects=True)
     assert ("success", "Login successful!") in flashes(response)
@@ -54,8 +54,8 @@ def test_upgraded_legacy_user_logs_in_with_the_migrated_role(legacy, legacy_db):
     assert client.get("/CreatePatient").status_code == 302
 
 
-def test_upgrade_is_idempotent(legacy, legacy_db):
-    runner = legacy["app"].test_cli_runner()
+def test_upgrade_is_idempotent(legacy_app, legacy_db):
+    runner = legacy_app.test_cli_runner()
     runner.invoke(args=["upgrade-db"])
     after_first = legacy_db.read_bytes()
     second = runner.invoke(args=["upgrade-db"])
@@ -65,18 +65,11 @@ def test_upgrade_is_idempotent(legacy, legacy_db):
     assert len(list(legacy_db.parent.glob("legacy.db.bak-*"))) == 1
 
 
-def test_seed_demo_assigns_roles(legacy, tmp_path):
+def test_seed_demo_assigns_roles(make_app, tmp_path):
     path = tmp_path / "seeded.db"
-    legacy_harness.point_engine_at(path)
-    legacy["db"].session.remove()
-    try:
-        runner = legacy["app"].test_cli_runner()
-        runner.invoke(args=["init-db"])
-        runner.invoke(args=["seed-demo"])
-    finally:
-        legacy["db"].session.remove()
-        legacy["db"].engine.dispose()
-        legacy_harness.point_engine_at(legacy_harness.template_path())
+    runner = make_app(path).test_cli_runner()
+    runner.invoke(args=["init-db"])
+    runner.invoke(args=["seed-demo"])
     assert dict(_rows(path, "SELECT login, role FROM user_store")) == {
         "demo0001@A": "registration_desk_executive",
         "demo0001@P": "pharmacy_executive",

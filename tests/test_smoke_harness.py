@@ -4,24 +4,29 @@ from pathlib import Path
 
 from helpers import MEDICINES
 
-REPO_DB = Path(__file__).resolve().parents[1] / "HMS.db"
+REPO_DIR = Path(__file__).resolve().parents[1]
+# Places a real database could live: legacy root, package dir, instance folder (#9).
+REAL_DBS = [REPO_DIR / "HMS.db", REPO_DIR / "hms" / "HMS.db", REPO_DIR / "instance" / "HMS.db"]
 
 
 def _digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
 
 
-def test_engine_points_at_the_per_test_database(legacy, app, db_path, query):
-    engine_db = Path(legacy["db"].engine.url.database).resolve()
+def test_engine_points_at_the_per_test_database(app, db_path, query):
+    from hms.extensions import db
+
+    with app.app_context():
+        engine_db = Path(db.engine.url.database).resolve()
     assert engine_db == db_path.resolve()
     # The seed data is what the app sees through this engine.
     assert query("SELECT medicine_name FROM medicine ORDER BY id") == [(m[1],) for m in MEDICINES]
 
 
-def test_committed_database_is_not_touched(client):
-    before = _digest(REPO_DB)
+def test_real_databases_are_not_touched(client):
+    before = [_digest(path) for path in REAL_DBS]
     client.get("/login")
-    assert _digest(REPO_DB) == before
+    assert [_digest(path) for path in REAL_DBS] == before
 
 
 def test_login_page_renders(client):
@@ -32,7 +37,7 @@ def test_login_page_renders(client):
 
 def test_forms_read_the_test_database(app):
     """Form choices must come from the test database, never from a real HMS.db."""
-    from hms import Forms
+    from hms import forms as Forms
 
     from helpers import DIAGNOSES
 
@@ -46,7 +51,7 @@ def test_forms_do_not_query_the_database_at_import():
     import ast
     import inspect
 
-    from hms import Forms
+    from hms import forms as Forms
 
     for node in ast.parse(inspect.getsource(Forms)).body:
         if isinstance(node, ast.ClassDef):

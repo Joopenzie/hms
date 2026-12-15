@@ -10,7 +10,7 @@
         <div class="login-form-2 text-center">
             <h3>Update patient</h3>
             {% if flag==0 %}
-            <form name="patient" method="POST" action={{url_for('update_patient')}} id="form1" novalidate>
+            <form name="patient" method="POST" action={{url_for('patients.update_patient')}} id="form1" novalidate>
                 
                 {{form.hidden_tag()}}
                 
@@ -67,7 +67,7 @@
 
             {% if flag==1 %}
             {% for patient in patient_s %}
-            <form name="patient" method="POST" action={{url_for('update_result')}} id="form1" novalidate>
+            <form name="patient" method="POST" action={{url_for('patients.update_result')}} id="form1" novalidate>
                 {{form.hidden_tag()}}
                 <div class="form-group">
                     <label>Patient ID</label>

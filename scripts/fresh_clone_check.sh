@@ -11,10 +11,10 @@ SHA=$(git -C "$REPO" rev-parse --short "$REF")
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
-echo "# fresh clone of $SHA into a temporary folder named hms"
-git clone -q --no-hardlinks "$REPO" "$WORK/hms"
-git -C "$WORK/hms" checkout -q "$SHA"
-cd "$WORK/hms"
+echo "# fresh clone of $SHA into a temporary folder named \"clone\" (since #9 the folder name does not matter)"
+git clone -q --no-hardlinks "$REPO" "$WORK/clone"
+git -C "$WORK/clone" checkout -q "$SHA"
+cd "$WORK/clone"
 
 echo "## tracked database / credential files (expect none)"
 git ls-files | grep -iE '\.(db|sqlite3?)$|\.db\.sql$|credential|(^|/)\.env$' || echo "none"
@@ -28,8 +28,9 @@ echo "## flask seed-demo"
 echo "## log in with every generated demo account"
 "$PY" - "$WORK/seed.txt" <<'PYCODE'
 import os, re, sys
-sys.path.insert(0, os.path.dirname(os.getcwd()))
-from hms import app
+sys.path.insert(0, os.getcwd())
+from hms import create_app
+app = create_app()  # same settings and database as the flask commands above
 app.config["WTF_CSRF_ENABLED"] = False  # the test client cannot fetch CSRF tokens
 users = re.findall(r"^(\S+@[APD]) created, password (\S+)", open(sys.argv[1]).read(), re.M)
 ok = True
@@ -44,5 +45,5 @@ print("FRESH CLONE OK" if ok and len(users) == 3 else "FRESH CLONE FAILED")
 sys.exit(0 if ok and len(users) == 3 else 1)
 PYCODE
 
-echo "## git status after setup (HMS.db must be ignored, not untracked)"
+echo "## git status after setup (instance/HMS.db must be ignored, not untracked)"
 git status --porcelain --untracked-files=all | grep -v '__pycache__' || echo "clean"

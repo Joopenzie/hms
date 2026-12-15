@@ -6,11 +6,10 @@ import pytest
 from flask import Flask
 from itsdangerous import BadSignature
 
-from hms import app
-from hms.Config import ConfigError, load_config
+from hms.config import ConfigError, load_config
 
 REPO_DIR = Path(__file__).resolve().parents[1]
-APP_SOURCES = sorted(REPO_DIR.glob("*.py"))
+APP_SOURCES = sorted((REPO_DIR / "hms").rglob("*.py"))
 # Keys that were committed at some point (F7: Config.py, F8: git history).
 LEAKED_KEYS = ("hospitalMS", "jhbsdkjhaskdn")
 
@@ -87,7 +86,7 @@ def test_sessions_do_not_survive_a_restart_without_secret_key():
         after.loads(before.dumps({"pid": 7}))
 
 
-def test_running_app_uses_the_testing_profile():
+def test_running_app_uses_the_testing_profile(app):
     assert app.config["HMS_ENV"] == "testing"
     assert app.config["SECRET_KEY"]
 

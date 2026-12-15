@@ -10,7 +10,7 @@
     <div>
         <div class="login-form-2 text-center">
             <h4>Get Patient Medications</h4>
-            <form name="patient" method="POST" action="{{url_for('get_patient')}}" id="form1" novalidate style="padding-top: 5px;">
+            <form name="patient" method="POST" action="{{url_for('pharmacy.get_patient')}}" id="form1" novalidate style="padding-top: 5px;">
                 {{form.hidden_tag()}}
                 <div class="form-group">
                     {{form.patient_id(class_="form-control",placeholder="PATIENT ID")}}
@@ -89,7 +89,7 @@
   </table>
   {% endif %}
   <div class="text-center" >
-    <form class="text-center" method="POST" action="{{url_for('issue_medicine')}}">
+    <form class="text-center" method="POST" action="{{url_for('pharmacy.issue_medicine')}}">
         <input name="pid" type="number" hidden value="{{patient[0].id}}"/>
         <br/>
          <div class="form-group text-center" >

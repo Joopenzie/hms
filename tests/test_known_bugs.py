@@ -19,10 +19,14 @@ def test_views_hold_no_module_level_state():
     import ast
     import inspect
 
-    from hms import Routes
+    import importlib
+    import pkgutil
 
-    tree = ast.parse(inspect.getsource(Routes))
-    assert not [node.lineno for node in ast.walk(tree) if isinstance(node, ast.Global)]
+    import hms
+
+    for info in pkgutil.walk_packages(hms.__path__, "hms."):
+        tree = ast.parse(inspect.getsource(importlib.import_module(info.name)))
+        assert not [node.lineno for node in ast.walk(tree) if isinstance(node, ast.Global)], info.name
 
 
 def test_two_desk_users_update_their_own_patients(make_client, query):

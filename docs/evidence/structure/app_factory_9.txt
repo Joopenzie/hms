@@ -1,0 +1,58 @@
+# Issue #9 evidence: application factory and blueprints
+# commit: 945e4e1, date: 2026-12-15 17:49 +0500, Python 3.8.10, pylint 3.2.7
+
+## 1. cyclic imports
+baseline (docs/evidence/baseline/pylint.txt, unique cycles):
+  hms -> hms.Routes
+  hms -> hms.Routes -> hms.Config
+  hms -> hms.Routes -> hms.Forms -> hms.Models -> hms.Config
+  hms -> hms.Routes -> hms.Models -> hms.Config
+now: $ pylint hms --disable=all --enable=cyclic-import
+Your code has been rated at 10.00/10 (previous run: 9.94/10, +0.06)
+
+## 2. package layout
+$ find hms -name '*.py' | sort
+hms/__init__.py
+hms/auth/__init__.py
+hms/auth/decorators.py
+hms/auth/routes.py
+hms/billing/__init__.py
+hms/billing/routes.py
+hms/cli.py
+hms/config.py
+hms/diagnostics/__init__.py
+hms/diagnostics/routes.py
+hms/extensions.py
+hms/forms.py
+hms/models.py
+hms/patients/__init__.py
+hms/patients/routes.py
+hms/pharmacy/__init__.py
+hms/pharmacy/routes.py
+hms/queries.py
+
+## 3. test suite: python -m pytest -q
+170 passed, 3 xfailed in 13.96s
+(includes tests/test_structure.py: URLs identical to the legacy 18 rules + /static; 5 blueprints;
+ create_app touches no database; every module imports in an empty directory; no global Flask app)
+
+## 4. characterisation assertions changed vs master (expect only the F4 guard line)
+$ git diff master -- tests/test_auth.py tests/test_patients.py tests/test_pharmacy_diagnostics.py tests/test_billing.py tests/test_access_control.py tests/test_known_bugs.py | grep -E '^[+-].*assert'
+-    assert not [node.lineno for node in ast.walk(tree) if isinstance(node, ast.Global)]
++        assert not [node.lineno for node in ast.walk(tree) if isinstance(node, ast.Global)], info.name
+
+## 5. mutation smoke: bash scripts/mutation_smoke.sh <python>
+KILLED    billing: general ward rate 2000 -> 2001
+KILLED    pharmacy: stock not decremented
+KILLED    update: address not saved
+KILLED    discharge: wrong status value
+KILLED    access: pharmacy page open to desk role
+KILLED    login: password not checked
+killed=6 survived=0 skipped=0
+
+## 6. fresh clone into a folder NOT named hms (F1): bash scripts/fresh_clone_check.sh <python>
+# fresh clone of 945e4e1 into a temporary folder named "clone" (since #9 the folder name does not matter)
+[PASS] login demo0001@A
+[PASS] login demo0001@P
+[PASS] login demo0001@D
+FRESH CLONE OK

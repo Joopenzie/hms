@@ -35,7 +35,7 @@ def role_required(*roles):
         def guarded(*args, **kwargs):
             if current_role() not in allowed:
                 flash(DENIED, "danger")
-                return redirect(url_for("main"))
+                return redirect(url_for("auth.main"))
             return view(*args, **kwargs)
 
         guarded.required_roles = allowed

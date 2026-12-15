@@ -99,7 +99,7 @@ jobs:
       - name: radon complexity and maintainability
         run: |
           mkdir -p radon
-          SRC=$(ls *.py | grep -v '^__init__.py$' | tr '\n' ' ')
+          SRC=hms
           radon cc -s -a $SRC | tee radon/cc.txt
           radon mi -s $SRC | tee radon/mi.txt
           radon raw -s $SRC > radon/raw.txt

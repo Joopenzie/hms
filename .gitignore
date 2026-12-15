@@ -27,3 +27,6 @@ coverage.xml
 app.yaml
 .gcloudignore
 main.py
+
+# Flask instance folder: default database location since #9
+instance/

@@ -1,17 +1,14 @@
-"""Fixtures for the characterisation (golden-master) tests.
+"""Fixtures for the HMS tests.
 
-These tests pin down the CURRENT behaviour of the legacy application before any
-refactoring (issue #5). They must keep passing, with unchanged assertions, after
-every refactoring step. Known bugs are written as strict xfail tests that assert
-the CORRECT behaviour; they turn green when the bug is fixed.
+The characterisation (golden-master) tests pin down the behaviour of the
+legacy application (issue #5). They must keep passing, with unchanged
+assertions, after every refactoring step. Known bugs are written as strict
+xfail tests that assert the CORRECT behaviour; they turn green when fixed.
 
-The database redirection happens earlier, in the ``legacy_harness`` plugin
-(see its docstring for why it cannot live in a fixture). Here:
-
-* each test gets its own copy of the template database. (Until #10 the
-  module-level shared state in ``Routes.py``, finding F4, also had to be reset
-  here; per-user state now lives in each client's session.)
+Since #9 every test gets a fresh application from ``create_app("testing")``
+bound to its own copy of the template database (see ``legacy_harness``).
 """
+import secrets
 import shutil
 import sqlite3
 from pathlib import Path
@@ -19,36 +16,48 @@ from pathlib import Path
 import pytest
 
 import legacy_harness
+from hms import create_app
+from hms.extensions import db
 
-# Must happen before anything imports `hms` (see legacy_harness).
-legacy_harness.install()
+# Settings source for test apps: never the developer's real environment.
+TEST_ENVIRON = {"HMS_ENV": "testing", "SECRET_KEY": secrets.token_hex(32)}
 
 
 @pytest.fixture(scope="session")
-def legacy():
-    """The legacy package, already imported against the template database."""
-    import hms
-    from hms import Routes
-    from hms.Config import db
-
-    hms.app.config.update(TESTING=True, WTF_CSRF_ENABLED=False)
-    return {"app": hms.app, "db": db, "routes": Routes}
-
-
-@pytest.fixture
-def db_path(tmp_path) -> Path:
-    path = tmp_path / "hms.db"
-    shutil.copyfile(legacy_harness.template_path(), path)
+def template_db(tmp_path_factory) -> Path:
+    path = tmp_path_factory.mktemp("template") / "template.db"
+    legacy_harness.build_database(path)
     return path
 
 
 @pytest.fixture
-def app(legacy, db_path):
-    legacy_harness.point_engine_at(db_path)
-    legacy["db"].session.remove()
-    yield legacy["app"]
-    legacy["db"].session.remove()
-    legacy_harness.point_engine_at(legacy_harness.template_path())
+def make_app():
+    """Factory: ``make_app(path)`` returns a testing app bound to the SQLite file ``path``."""
+    apps = []
+
+    def make(path):
+        app = create_app("testing", environ=TEST_ENVIRON,
+                         SQLALCHEMY_DATABASE_URI=legacy_harness.sqlite_uri(path))
+        apps.append(app)
+        return app
+
+    yield make
+    for app in apps:
+        with app.app_context():
+            db.session.remove()
+            db.get_engine(app).dispose()
+
+
+@pytest.fixture
+def db_path(tmp_path, template_db) -> Path:
+    path = tmp_path / "hms.db"
+    shutil.copyfile(template_db, path)
+    return path
+
+
+@pytest.fixture
+def app(make_app, db_path):
+    return make_app(db_path)
 
 
 @pytest.fixture
