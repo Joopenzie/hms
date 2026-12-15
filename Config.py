@@ -1,12 +1,97 @@
+"""Application configuration (issue #7, findings F7-F9).
+
+Settings come from environment variables; nothing secret is written in code.
+
+    HMS_ENV       development | testing | production (default: production)
+    SECRET_KEY    signs the session cookie. Required in production; when it is
+                  missing in development/testing a random key is generated, so
+                  sessions do not survive a restart there.
+    DATABASE_URL  SQLAlchemy URI (default: sqlite:///HMS.db)
+    SESSION_COOKIE_SECURE  true/false override (default: true in production)
+
+Production refuses to start without SECRET_KEY or with the Flask debugger
+switched on, so a misconfigured deployment fails fast instead of running
+with a guessable key or an interactive debugger.
+"""
 import os
+import secrets
+import warnings
+
 from flask_sqlalchemy import SQLAlchemy
-from hms import app, Flask
+from hms import app
 
-class Config(object):
-    SECRET_KEY = os.environ.get('SECRET_KEY') or "hospitalMS"
+ENV_VAR = "HMS_ENV"
+DEFAULT_ENV = "production"
+_TRUE = {"1", "true", "yes", "on"}
 
-#Database
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///HMS.db'
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+class ConfigError(RuntimeError):
+    """The environment does not describe a safe configuration."""
+
+
+class BaseConfig:
+    DEBUG = False
+    TESTING = False
+    SQLALCHEMY_DATABASE_URI = "sqlite:///HMS.db"
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SAMESITE = "Lax"
+    SESSION_COOKIE_SECURE = False
+
+
+class DevelopmentConfig(BaseConfig):
+    DEBUG = True
+
+
+class TestingConfig(BaseConfig):
+    TESTING = True
+    WTF_CSRF_ENABLED = False
+
+
+class ProductionConfig(BaseConfig):
+    SESSION_COOKIE_SECURE = True
+
+
+CONFIGS = {
+    "development": DevelopmentConfig,
+    "testing": TestingConfig,
+    "production": ProductionConfig,
+}
+
+
+def _flag(value):
+    return str(value).strip().lower() in _TRUE
+
+
+def load_config(environ=None):
+    """Return the settings dict for the environment described by ``environ``."""
+    environ = os.environ if environ is None else environ
+    name = environ.get(ENV_VAR, DEFAULT_ENV).strip().lower()
+    if name not in CONFIGS:
+        raise ConfigError("%s=%r is not one of %s" % (ENV_VAR, name, ", ".join(sorted(CONFIGS))))
+    cls = CONFIGS[name]
+    settings = {key: getattr(cls, key) for key in dir(cls) if key.isupper()}
+    settings["HMS_ENV"] = name
+
+    if environ.get("DATABASE_URL"):
+        settings["SQLALCHEMY_DATABASE_URI"] = environ["DATABASE_URL"]
+    if environ.get("SESSION_COOKIE_SECURE"):
+        settings["SESSION_COOKIE_SECURE"] = _flag(environ["SESSION_COOKIE_SECURE"])
+
+    secret = environ.get("SECRET_KEY", "")
+    if secret:
+        settings["SECRET_KEY"] = secret
+    elif name == "production":
+        raise ConfigError("SECRET_KEY must be set in production (see .env.example)")
+    else:
+        settings["SECRET_KEY"] = secrets.token_hex(32)
+        warnings.warn("SECRET_KEY is not set; using a random key, sessions end on restart")
+
+    if name == "production" and (_flag(environ.get("FLASK_DEBUG", "")) or environ.get("FLASK_ENV") == "development"):
+        raise ConfigError("the Flask debugger must not be enabled in production")
+    return settings
+
+
+app.config.update(load_config())
 
 db = SQLAlchemy(app)

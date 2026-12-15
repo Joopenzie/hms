@@ -21,6 +21,9 @@ import traceback
 
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(REPO_DIR))
+# Since #7 the app reads its settings from the environment; a local smoke run
+# uses the development profile (random SECRET_KEY) unless told otherwise.
+os.environ.setdefault("HMS_ENV", "development")
 
 
 def main() -> int:
