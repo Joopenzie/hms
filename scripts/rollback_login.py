@@ -38,9 +38,7 @@ def main(argv):
     mode, target, login, password = argv[1:]
     app = legacy_app(target) if mode == "legacy" else current_app(target)
     app.config["WTF_CSRF_ENABLED"] = False
-    response = app.test_client().post(
-        "/login", data={"username": login, "password": password}, follow_redirects=True
-    )
+    response = app.test_client().post("/login", data={"username": login, "password": password}, follow_redirects=True)
     ok = response.status_code == 200 and "Login successful" in response.get_data(as_text=True)
     print("%s app, %s: LOGIN %s" % (mode, login, "OK" if ok else "FAILED"))
     return 0 if ok else 1
