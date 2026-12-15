@@ -1,0 +1,15 @@
+# #20: custom validators in hms/forms.py, red (old forms.py) and green
+# Command: python -m pytest -q -p no:cacheprovider tests/test_validators.py | grep -E "^(FAILED|[0-9]+ (failed|passed))"
+
+## red: hms/forms.py from 357ac38 (git stash -- hms/forms.py)
+FAILED tests/test_validators.py::test_validators_are_not_forms[check_alpha]
+FAILED tests/test_validators.py::test_validators_are_not_forms[check_med] - A...
+FAILED tests/test_validators.py::test_validators_are_not_forms[pass_val] - As...
+FAILED tests/test_validators.py::test_validators_are_not_forms[check_length]
+FAILED tests/test_validators.py::test_empty_message_falls_back_to_the_default[validator1-Medicine Unavailable]
+FAILED tests/test_validators.py::test_empty_message_falls_back_to_the_default[validator2-password criteria not met]
+FAILED tests/test_validators.py::test_empty_message_falls_back_to_the_default[validator3-input length must be between 1 and 3]
+7 failed, 2 passed in 0.18s
+
+## green: fixed hms/forms.py
+9 passed in 0.04s
