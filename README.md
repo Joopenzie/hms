@@ -86,7 +86,8 @@ cp .env.example .env        # set HMS_ENV=development for a local run
 flask init-db               # create the tables
 flask seed-demo             # demo users (one per role) + demo catalogue
 ```
-`seed-demo` prints each generated demo password once. Set `DEMO_PASSWORD_DESK`,
+The database is created in the Flask instance folder (`instance/HMS.db`,
+git-ignored); set `DATABASE_URL` to use another file. `seed-demo` prints each generated demo password once. Set `DEMO_PASSWORD_DESK`,
 `DEMO_PASSWORD_PHARMACY` and `DEMO_PASSWORD_DIAGNOSTICS` to choose them instead.
 
 5. Run the application
