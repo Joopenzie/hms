@@ -9,3 +9,4 @@ from hms import Config  # noqa: E402,F401  (applies the configuration, creates d
 
 #Importing routes.py
 from hms import Routes
+from hms import cli  # noqa: E402,F401  (flask init-db / seed-demo, issue #8)
