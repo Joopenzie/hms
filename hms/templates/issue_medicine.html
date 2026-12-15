@@ -17,7 +17,7 @@
     <div>
         <div class="login-form-2 text-center">
             <h4>Issue Medicine</h4>
-            <form name='form1' method="POST" action="{{url_for('issue_medicine')}}" style="padding: 10px 10% 0px" novalidate>
+            <form name='form1' method="POST" action="{{url_for('pharmacy.issue_medicine')}}" style="padding: 10px 10% 0px" novalidate>
               {{form.hidden_tag()}}
               <div class="form-group" style="width: 300px; margin: auto; margin-bottom: 20px;">
                 {{form.medicine_name(class_="form-control selectpicker",placeholder="Medicine name")}}
@@ -63,7 +63,7 @@
       {% endfor %}
     </tbody>
   </table>
-  <form method="POST" action="{{url_for('update')}}" style="padding: 10px 10% 0px">
+  <form method="POST" action="{{url_for('pharmacy.update')}}" style="padding: 10px 10% 0px">
   <div class="form-group text-center">
     <input type="submit" class="btnSubmit" value="Update" style="color: var(--light); border-radius:2px; background-color: var(--origin); width: 200px; padding: 10px;"/>                   
   </div>

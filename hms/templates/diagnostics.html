@@ -5,7 +5,7 @@
     <div>
         <div class="login-form-2 text-center">
             <h4>Add Diagnosis</h4>
-            <form method="POST" action="{{url_for('diagnostics')}}" style="padding: 10px 10% 0px">
+            <form method="POST" action="{{url_for('diagnostics.diagnostics')}}" style="padding: 10px 10% 0px">
               {{form.hidden_tag()}}
                 <div class="form-group">
                    <!--- <input class="form-control" type="text" placeholder="Test Name" name="test" required/>-->
@@ -43,7 +43,7 @@
       {% endfor %}
     </tbody>
   </table>
-  <form method="POST" action="{{url_for('update_test')}}" style="padding: 10px 10% 0px">
+  <form method="POST" action="{{url_for('diagnostics.update_test')}}" style="padding: 10px 10% 0px">
     <div class="form-group text-center">
       <input type="submit" class="btnSubmit" value="Update" style="color: var(--light); border-radius:2px; background-color: var(--origin); width: 200px; padding: 10px;"/>                   
     </div>

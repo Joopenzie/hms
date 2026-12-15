@@ -10,7 +10,7 @@
     <div>
         <div class="login-form-2 text-center">
             <h4>Generate Patient Bill</h4>
-            <form name="patient" method="POST" action="{{url_for('billing')}}" id="form1" novalidate style="padding-top: 5px;">
+            <form name="patient" method="POST" action="{{url_for('billing.billing')}}" id="form1" novalidate style="padding-top: 5px;">
                 {{form.hidden_tag()}}
                 <div class="form-group">
                     {{form.patient_id(class_="form-control",placeholder="PATIENT ID")}}
@@ -130,7 +130,7 @@
 {% if patient %}
 <h2 class="text-center" style="color: var(--origin); font-weight: bold; width: 350px; border: 2px dashed var(--origin); margin: auto;">Grand Total: ₹{{ tbill + mbill + total|int }}</h2>
 <div class="text-center" >
-  <form class="text-center" method="POST" action="{{url_for('discharge')}}">
+  <form class="text-center" method="POST" action="{{url_for('billing.discharge')}}">
       <input name="pid" type="number" hidden value="{{patient[0].id}}"/>
       <br/>
        <div class="form-group text-center" >

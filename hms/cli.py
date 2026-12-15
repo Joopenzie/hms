@@ -22,13 +22,12 @@ import shutil
 import string
 
 import click
-
-from hms import app
-from hms.Config import db
+from flask.cli import with_appcontext
 from werkzeug.security import generate_password_hash
 
-from hms.auth import DESK, DIAGNOSTICS, LEGACY_SUFFIX_ROLE, PHARMACY
-from hms.Models import Diagnosis, Medicine, UserStore
+from hms.auth.decorators import DESK, DIAGNOSTICS, LEGACY_SUFFIX_ROLE, PHARMACY
+from hms.extensions import db
+from hms.models import Diagnosis, Medicine, UserStore
 
 # (login, environment variable, role). Since #12 the role is stored explicitly;
 # the A/P/D suffix is kept only so the demo logins stay recognisable.
@@ -64,14 +63,16 @@ def generate_password():
             return candidate
 
 
-@app.cli.command("init-db")
+@click.command("init-db")
+@with_appcontext
 def init_db():
     """Create all tables (existing tables and data are kept)."""
     db.create_all()
     click.echo("Database ready: %s" % db.engine.url)
 
 
-@app.cli.command("seed-demo")
+@click.command("seed-demo")
+@with_appcontext
 def seed_demo():
     """Create demo users and a demo catalogue; print generated passwords once."""
     for login, env_var, role in DEMO_USERS:
@@ -124,7 +125,8 @@ def _backup():
     click.echo("Backup: %s" % backup)
 
 
-@app.cli.command("upgrade-db")
+@click.command("upgrade-db")
+@with_appcontext
 def upgrade_db():
     """Bring a database made by an older version up to date, after a backup.
 
@@ -164,7 +166,14 @@ def upgrade_db():
         click.echo("%d user(s) without a role: %s" % (len(without_role), ", ".join(without_role)))
 
 
-@app.cli.command("migrate-passwords")
+@click.command("migrate-passwords")
+@with_appcontext
 def migrate_passwords():
     """Alias of upgrade-db, kept so the commands recorded for #11 still run."""
-    upgrade_db.callback()
+    click.get_current_context().invoke(upgrade_db)
+
+
+def register(app):
+    """Attach the commands to ``app`` (called by create_app)."""
+    for command in (init_db, seed_demo, upgrade_db, migrate_passwords):
+        app.cli.add_command(command)

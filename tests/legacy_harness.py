@@ -1,35 +1,26 @@
-"""Database redirection for the legacy test suite; ``install()`` is called when
-``tests/conftest.py`` is imported, i.e. during collection.
+"""Test databases for the HMS test suite.
 
-It must run before any fixture. The repository root contains ``__init__.py``,
-so pytest treats the root as a package and imports it when setting up the first
-test, before that test's fixtures run. Until #8, that import made ``Forms.py``
-query the database (finding F16); the engine must already point at the test
-database by then, so nothing can read or create a real ``HMS.db``. With this
-module every engine Flask-SQLAlchemy creates points at a temporary database
-built from the legacy schema and deterministic seed data.
+``build_database`` writes the legacy schema plus deterministic seed data to a
+SQLite file. ``conftest.py`` builds one template per session and copies it for
+every test; each test then gets its own application from ``create_app`` that
+points at that copy.
 
-How the redirection works: Flask-SQLAlchemy 2.x calls
-``_EngineConnector.get_uri()`` on every engine access and reconnects when the
-URI changes. Patching that method lets the fixtures in ``conftest.py`` give each
-test its own copy of the template database.
+Until #9 this module also patched Flask-SQLAlchemy's engine URI at import time:
+the package created a global app and queried the database while being
+imported (findings F15, F16), so the database had to be redirected before
+anything imported ``hms``. With the application factory that seam is gone.
 """
-import atexit
 import datetime
-import os
-import secrets
-import shutil
 import sqlite3
-import sys
-import tempfile
 from pathlib import Path
 
 from helpers import DIAGNOSES, MEDICINES, PATIENTS, ROLE, TODAY, USERS, hashed
 
-REPO_DIR = Path(__file__).resolve().parents[1]
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
-_STATE = {"uri": None, "template": None}
+
+def sqlite_uri(path: Path) -> str:
+    return "sqlite:///" + Path(path).as_posix()
 
 
 def build_database(path: Path, legacy: bool = False) -> None:
@@ -67,39 +58,3 @@ def build_database(path: Path, legacy: bool = False) -> None:
         conn.commit()
     finally:
         conn.close()
-
-
-def point_engine_at(path: Path) -> None:
-    _STATE["uri"] = "sqlite:///" + Path(path).as_posix()
-
-
-def template_path() -> Path:
-    return _STATE["template"]
-
-
-def _patch_flask_sqlalchemy() -> None:
-    import flask_sqlalchemy
-
-    def get_uri(self):  # replaces _EngineConnector.get_uri (Flask-SQLAlchemy 2.x)
-        return _STATE["uri"]
-
-    flask_sqlalchemy._EngineConnector.get_uri = get_uri  # pylint: disable=protected-access
-
-
-def install() -> None:
-    """Build the template database and redirect Flask-SQLAlchemy to it (idempotent)."""
-    if _STATE["template"] is not None:
-        return
-    if "hms" in sys.modules:
-        raise RuntimeError("hms was imported before the test database was redirected")
-    if str(REPO_DIR) not in sys.path:
-        sys.path.insert(0, str(REPO_DIR))  # the package lives in ./hms since #9
-    workdir = Path(tempfile.mkdtemp(prefix="hms-tests-"))
-    atexit.register(shutil.rmtree, workdir, ignore_errors=True)
-    template = workdir / "template.db"
-    build_database(template)
-    _STATE["template"] = template
-    _patch_flask_sqlalchemy()
-    point_engine_at(template)
-    os.environ.setdefault("HMS_ENV", "testing")  # Config.py reads both at import (#7)
-    os.environ.setdefault("SECRET_KEY", secrets.token_hex(32))

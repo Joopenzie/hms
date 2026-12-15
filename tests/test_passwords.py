@@ -45,19 +45,12 @@ def test_the_stored_hash_itself_is_not_a_password(client, db_path):
     assert ("success", "Login successful!") not in _login(client, login_name, stored)
 
 
-def test_seed_demo_stores_hashes(legacy, tmp_path, monkeypatch):
+def test_seed_demo_stores_hashes(make_app, tmp_path, monkeypatch):
     monkeypatch.setenv("DEMO_PASSWORD_DESK", "Desk@2026x")
     path = tmp_path / "seeded.db"
-    legacy_harness.point_engine_at(path)
-    legacy["db"].session.remove()
-    try:
-        runner = legacy["app"].test_cli_runner()
-        runner.invoke(args=["init-db"])
-        assert runner.invoke(args=["seed-demo"]).exit_code == 0
-    finally:
-        legacy["db"].session.remove()
-        legacy["db"].engine.dispose()
-        legacy_harness.point_engine_at(legacy_harness.template_path())
+    runner = make_app(path).test_cli_runner()
+    runner.invoke(args=["init-db"])
+    assert runner.invoke(args=["seed-demo"]).exit_code == 0
     stored = _users(path)
     assert stored["demo0001@A"] != "Desk@2026x"
     assert all(HASH.match(value) for value in stored.values())
@@ -67,34 +60,34 @@ def test_seed_demo_stores_hashes(legacy, tmp_path, monkeypatch):
 
 
 @pytest.fixture
-def plaintext_db(legacy, tmp_path):
+def plaintext_db(tmp_path):
     """A copy of the legacy-format database where passwords are stored in plaintext."""
     path = tmp_path / "legacy.db"
     legacy_harness.build_database(path, legacy=True)
-    legacy_harness.point_engine_at(path)
-    legacy["db"].session.remove()
-    yield path
-    legacy["db"].session.remove()
-    legacy["db"].engine.dispose()
-    legacy_harness.point_engine_at(legacy_harness.template_path())
+    return path
 
 
-def test_migration_backs_up_then_hashes_every_plaintext_password(legacy, plaintext_db):
+@pytest.fixture
+def legacy_app(make_app, plaintext_db):
+    return make_app(plaintext_db)
+
+
+def test_migration_backs_up_then_hashes_every_plaintext_password(legacy_app, plaintext_db):
     original = plaintext_db.read_bytes()
-    result = legacy["app"].test_cli_runner().invoke(args=["migrate-passwords"])
+    result = legacy_app.test_cli_runner().invoke(args=["migrate-passwords"])
     assert result.exit_code == 0, result.output
     backups = list(plaintext_db.parent.glob("legacy.db.bak-*"))
     assert len(backups) == 1
     assert backups[0].read_bytes() == original
     stored = _users(plaintext_db)
     assert all(HASH.match(value) for value in stored.values())
-    client = legacy["app"].test_client()
+    client = legacy_app.test_client()
     assert ("success", "Login successful!") in _login(client, *USERS["pharmacy"])
     assert "%d password(s) hashed" % len(USERS) in result.output
 
 
-def test_migration_is_idempotent(legacy, plaintext_db):
-    runner = legacy["app"].test_cli_runner()
+def test_migration_is_idempotent(legacy_app, plaintext_db):
+    runner = legacy_app.test_cli_runner()
     runner.invoke(args=["migrate-passwords"])
     after_first = plaintext_db.read_bytes()
     second = runner.invoke(args=["migrate-passwords"])
@@ -107,6 +100,6 @@ def test_migration_is_idempotent(legacy, plaintext_db):
 def test_login_view_does_not_filter_on_the_password_column():
     import inspect
 
-    from hms import Routes
+    from hms.auth import routes
 
-    assert "password=request" not in inspect.getsource(Routes.main).replace(" ", "")
+    assert "password=request" not in inspect.getsource(routes.main).replace(" ", "")

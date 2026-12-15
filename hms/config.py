@@ -6,8 +6,11 @@ Settings come from environment variables; nothing secret is written in code.
     SECRET_KEY    signs the session cookie. Required in production; when it is
                   missing in development/testing a random key is generated, so
                   sessions do not survive a restart there.
-    DATABASE_URL  SQLAlchemy URI (default: sqlite:///HMS.db)
+    DATABASE_URL  SQLAlchemy URI (default: HMS.db in the Flask instance folder)
     SESSION_COOKIE_SECURE  true/false override (default: true in production)
+
+``create_app`` (hms/__init__.py) applies these settings; this module does not
+import Flask or touch an application, so it can be tested on its own.
 
 Production refuses to start without SECRET_KEY or with the Flask debugger
 switched on, so a misconfigured deployment fails fast instead of running
@@ -16,9 +19,6 @@ with a guessable key or an interactive debugger.
 import os
 import secrets
 import warnings
-
-from flask_sqlalchemy import SQLAlchemy
-from hms import app
 
 ENV_VAR = "HMS_ENV"
 DEFAULT_ENV = "production"
@@ -32,7 +32,6 @@ class ConfigError(RuntimeError):
 class BaseConfig:
     DEBUG = False
     TESTING = False
-    SQLALCHEMY_DATABASE_URI = "sqlite:///HMS.db"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
@@ -91,7 +90,3 @@ def load_config(environ=None):
         raise ConfigError("the Flask debugger must not be enabled in production")
     return settings
 
-
-app.config.update(load_config())
-
-db = SQLAlchemy(app)

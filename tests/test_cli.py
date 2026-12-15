@@ -4,24 +4,19 @@ import sqlite3
 
 import pytest
 
-import legacy_harness
 from helpers import flashes
 
 from hms.cli import DEMO_USERS, generate_password, password_is_valid
 
 
 @pytest.fixture
-def fresh(legacy, tmp_path, monkeypatch):
+def fresh(make_app, tmp_path, monkeypatch):
     """The app pointed at a database file that does not exist yet."""
     for _, env_var, _ in DEMO_USERS:
         monkeypatch.delenv(env_var, raising=False)
     path = tmp_path / "fresh.db"
-    legacy_harness.point_engine_at(path)
-    legacy["db"].session.remove()
-    yield {"app": legacy["app"], "path": path, "runner": legacy["app"].test_cli_runner()}
-    legacy["db"].session.remove()
-    legacy["db"].engine.dispose()
-    legacy_harness.point_engine_at(legacy_harness.template_path())
+    app = make_app(path)
+    return {"app": app, "path": path, "runner": app.test_cli_runner()}
 
 
 def _tables(path):

@@ -3,7 +3,7 @@ from wtforms import StringField, PasswordField, SubmitField, IntegerField, Selec
 from wtforms.validators import DataRequired, Email, Length, ValidationError
 import datetime
 from wtforms.fields.html5 import DateField, widgets
-from .Models import UserStore, Patient_test, Patient_Medicine, Patient_details, Diagnosis, Medicine
+from .models import UserStore, Patient_test, Patient_Medicine, Patient_details, Diagnosis, Medicine
 import re
 
 class check_alpha(FlaskForm):

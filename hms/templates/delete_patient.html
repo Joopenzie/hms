@@ -9,7 +9,7 @@
     <div>
         <div class="login-form-2 text-center">
             <h3>Delete a Patient</h3>
-            <form name="patient" method="POST" action={{url_for('delete_patient')}} id="form1" novalidate>
+            <form name="patient" method="POST" action={{url_for('patients.delete_patient')}} id="form1" novalidate>
                 {{form.hidden_tag()}}
                 
                 <div class="form-group">
