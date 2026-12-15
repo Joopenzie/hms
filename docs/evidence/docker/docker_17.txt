@@ -1,0 +1,31 @@
+# Issue #17 evidence: container image
+# commit: 2472e4d, date: 2026-12-15 18:55 +0500, Docker 29.10.1, Docker Compose version v5.8.1
+# command: bash scripts/docker_check.sh
+
+## docker compose up --build
+ Image hms:local Built 
+ Container hms-check-web-1 Started 
+health: healthy
+## user inside the container
+uid=10001(hms) gid=10001(hms) groups=10001(hms)
+## GET /healthz
+HTTP 200
+## seed demo users (password chosen via env, not printed)
+demo0001@A created, password from DEMO_PASSWORD_DESK
+Demo catalogue: 3 medicines, 3 tests
+## log in over HTTP with a cookie jar
+POST /login -> HTTP 302
+GET /ViewAllPatients -> HTTP 200
+## restart: data on the volume and the session must survive (same SECRET_KEY)
+health: healthy
+GET /ViewAllPatients after restart -> HTTP 200
+demo0001@A exists, password unchanged
+## gunicorn errors in the log (expect none)
+none
+DOCKER CHECK OK
+
+## image size
+hms:local 229MB
+
+## python -m pytest -q
+189 passed, 21 warnings in 30.69s
