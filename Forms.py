@@ -165,10 +165,8 @@ class Patient_update(FlaskForm):
 
 # class for medicine issuing
 class issue_medicine_form(FlaskForm):
-    medicine = Medicine.query.all()
-    meds = []
-    for med in medicine:
-        meds.append(med.medicine_name)
+    # Choices are filled per request in Routes.issue_medicine; the former
+    # import-time Medicine.query here was unused (finding F16).
     #medicine_name=StringField('Medicine name',validators=[DataRequired('Please enter medicine name '),check_alpha('medicine name has to be alphabet only')])
     medicine_name = SelectField(
         'Select a medicine', choices=[], validators=[DataRequired()])
@@ -178,13 +176,14 @@ class issue_medicine_form(FlaskForm):
 
 
 class add_diagnosis(FlaskForm):
-    x = Diagnosis.query.all()
-    lst = []
-    label = ""
-    for i in x:
-        label = str(i.test_name)+"               :-      ₹"+str(i.test_amount)
-        lst.append((i.test_name, label))
-
-    diagnosis = SelectField('diagnosis', choices=lst, validators=[
+    diagnosis = SelectField('diagnosis', choices=[], validators=[
                             DataRequired('please select a test')])
     submit = SubmitField('Add')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Read on every request, not once at import (finding F16): new tests
+        # appear without a restart and the module imports on an empty database.
+        self.diagnosis.choices = [
+            (i.test_name, str(i.test_name)+"               :-      ₹"+str(i.test_amount))
+            for i in Diagnosis.query.all()]

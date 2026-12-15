@@ -1,6 +1,6 @@
 -- Legacy HMS schema, copied verbatim from the DDL part of HMS.db.sql (upstream 25d5867).
--- The legacy package queries the database while it is imported (finding F16), so the
--- test harness must build this schema BEFORE importing hms.
+-- Until #8 the legacy package queried the database while it was imported (finding F16), so the
+-- test harness builds this schema BEFORE importing hms. `flask init-db` builds the same tables from Models.py.
 CREATE TABLE IF NOT EXISTS "patient_test" (
 	"id"	INTEGER NOT NULL,
 	"patient_id"	INTEGER NOT NULL,

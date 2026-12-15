@@ -80,11 +80,20 @@ python -m venv .hms
 ```sh
 pip install -r requirements.txt
 ```
-4. Run the application
-```python
+4. Configure and create the database (nothing secret is committed; see `.env.example`)
+```sh
+cp .env.example .env        # set HMS_ENV=development for a local run
+flask init-db               # create the tables
+flask seed-demo             # demo users (one per role) + demo catalogue
+```
+`seed-demo` prints each generated demo password once. Set `DEMO_PASSWORD_DESK`,
+`DEMO_PASSWORD_PHARMACY` and `DEMO_PASSWORD_DIAGNOSTICS` to choose them instead.
+
+5. Run the application
+```sh
 flask run
 ```
-5. View the application on localhost
+6. View the application on localhost
 ```
 http://localhost:5000/
 ```
@@ -94,23 +103,9 @@ http://localhost:5000/
 
 #### Login Credentials:
 
-* Admin Executive
-```sh
-Username: 12345678@A
-Password: 12345678@A
-```
-
-* Pharmacist
-```sh
-Username: 12345678@P
-Password: 12345678@P
-```
-
-* Diagnostic Executive
-```sh
-Username: 12345678@D
-Password: 12345678@D
-```
+Demo accounts are created by `flask seed-demo` (see Installation): `demo0001@A`
+(registration desk), `demo0001@P` (pharmacy), `demo0001@D` (diagnostics).
+Passwords are not published here.
 
 *Note While creating new login credentials please set the ending character with accordance to the role of the stakeholder.*
 

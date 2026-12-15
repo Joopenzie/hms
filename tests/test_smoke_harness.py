@@ -14,7 +14,7 @@ def _digest(path):
 def test_engine_points_at_the_per_test_database(legacy, app, db_path, query):
     engine_db = Path(legacy["db"].engine.url.database).resolve()
     assert engine_db == db_path.resolve()
-    # Forms.py queried the DB while being imported (F16); it saw the test data.
+    # The seed data is what the app sees through this engine.
     assert query("SELECT medicine_name FROM medicine ORDER BY id") == [(m[1],) for m in MEDICINES]
 
 
@@ -30,10 +30,28 @@ def test_login_page_renders(client):
     assert b"login" in response.data.lower()
 
 
-def test_import_time_queries_saw_the_test_data(legacy):
-    """F16: Forms.py read the database at import. It must have read the test data."""
+def test_forms_read_the_test_database(app):
+    """Form choices must come from the test database, never from a real HMS.db."""
     from hms import Forms
 
     from helpers import DIAGNOSES
 
-    assert [choice[0] for choice in Forms.add_diagnosis.lst] == [d[1] for d in DIAGNOSES]
+    with app.test_request_context():
+        form = Forms.add_diagnosis()
+    assert [choice[0] for choice in form.diagnosis.choices] == [d[1] for d in DIAGNOSES]
+
+
+def test_forms_do_not_query_the_database_at_import():
+    """F16 guard: a class body that queries would run once, at import."""
+    import ast
+    import inspect
+
+    from hms import Forms
+
+    for node in ast.parse(inspect.getsource(Forms)).body:
+        if isinstance(node, ast.ClassDef):
+            for stmt in node.body:
+                if isinstance(stmt, ast.FunctionDef):
+                    continue
+                attrs = {n.attr for n in ast.walk(stmt) if isinstance(n, ast.Attribute)}
+                assert "query" not in attrs, "%s queries at import" % node.name

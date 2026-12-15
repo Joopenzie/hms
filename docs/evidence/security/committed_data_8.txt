@@ -1,0 +1,36 @@
+# Issue #8 evidence: no committed database or credentials; fresh-clone setup works
+# date: 2026-12-15 17:10 +0500, Python 3.8.10
+# command: bash scripts/fresh_clone_check.sh <python>   (generated passwords are redacted in the output)
+
+# fresh clone of 8c07b08 into a temporary folder named hms
+## tracked database / credential files (expect none)
+none
+## flask init-db
+Database ready: sqlite:///C:\Users\unity\AppData\Local\Temp\tmp.eN7qyqEmuQ\hms\HMS.db
+## flask seed-demo
+demo0001@A created, password <redacted>  (generated, shown once)
+demo0001@P created, password <redacted>  (generated, shown once)
+demo0001@D created, password <redacted>  (generated, shown once)
+Demo catalogue: 3 medicines, 3 tests
+## log in with every generated demo account
+[PASS] login demo0001@A
+[PASS] login demo0001@P
+[PASS] login demo0001@D
+FRESH CLONE OK
+## git status after setup (HMS.db must be ignored, not untracked)
+clean
+
+## files removed from the tree by this issue (still in history, treated as compromised)
+$ git diff --stat 1bd9fcd HEAD -- HMS.db HMS.db.sql 'docs/LOGIN CREDENTIALS.docx'
+ HMS.db                      | Bin 36864 -> 0 bytes
+ HMS.db.sql                  | 104 --------------------------------------------
+ docs/LOGIN CREDENTIALS.docx | Bin 13667 -> 0 bytes
+ 3 files changed, 104 deletions(-)
+
+## README no longer publishes passwords
+$ grep -c '12345678@' README.md
+0
+
+## test suite
+$ python -m pytest -q
+136 passed, 3 xfailed in 3.05s

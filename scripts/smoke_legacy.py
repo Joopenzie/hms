@@ -8,6 +8,10 @@ Imports the `hms` package, then uses Flask's test client to:
 It only reads the database (login does not write), so the committed HMS.db
 is left untouched.
 
+Since #8 the tree has no HMS.db or published demo account, so this script is
+meant for the baseline tag (`git checkout v0-legacy-baseline`). For the current
+tree use `scripts/fresh_clone_check.sh`.
+
 The legacy code uses absolute imports such as `from hms import app`, so the
 directory that CONTAINS the repository folder (which must be named `hms`)
 is put on sys.path below. Run from anywhere:

@@ -118,10 +118,9 @@ def test_confirming_empty_test_cart_is_handled(client):
     assert response.status_code in (200, 302)
 
 
-# --- F16: database queried at import time (issue #9) ----------------------------
+# --- F16: database queried at import time. FIXED in #8 (needed for init-db) ------
 
 
-@pytest.mark.xfail(reason="F16: diagnosis choices are frozen when Forms.py is imported (#9)", strict=True)
 def test_new_diagnostic_test_can_be_selected_without_restart(client, query):
     query("INSERT INTO diagnosis (id, test_name, test_amount) VALUES (3, 'X-ray', 400)")
     login(client, "diagnostics")
