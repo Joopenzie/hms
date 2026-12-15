@@ -100,3 +100,10 @@ def test_no_secret_literal_in_application_code(path):
     assert not re.search(r"SECRET_KEY\s*=\s*['\"]", source)
     assert not re.search(r"secret_key\s*=", source)
     assert "debug=True" not in source
+
+
+def test_csrf_protection_stays_on_outside_tests():
+    """#12 keeps CSRF enabled: only the testing profile switches it off."""
+    for name in ("production", "development"):
+        settings = load_config({"HMS_ENV": name, "SECRET_KEY": "k" * 64})
+        assert settings.get("WTF_CSRF_ENABLED", True) is True

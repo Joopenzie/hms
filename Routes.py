@@ -4,6 +4,7 @@ from flask import render_template, session, url_for, request, redirect, flash, s
 from .Forms import Login_form, Patient_create, Patient_delete, delete_result, Patient_update, issue_medicine_form, add_diagnosis
 from .Models import UserStore, Patient_test, Patient_Medicine, Patient_details, Diagnosis, Medicine
 from .Config import db
+from .auth import DESK, DIAGNOSTICS, PHARMACY, ROLES, current_role, login_required, role_required
 
 # Per-user working state lives in the user's own session (a signed cookie),
 # never in module variables shared by every request (finding F4, issue #10):
@@ -21,19 +22,10 @@ def inject_now():
 
 
 def check_session():
-    if 'user' not in session or not session['user']:
-        return None
-    else:
-        stakeholder_type = session['user'][-1]
-        if stakeholder_type == 'A':
-            session['stakeholder'] = 'registration_desk_executive'
-            return 'registration_desk_executive'
-        elif stakeholder_type == 'D':
-            session['stakeholder'] = 'diagnostic_executive'
-            return 'diagnostic_executive'
-        elif stakeholder_type == 'P':
-            session['stakeholder'] = 'pharmacy_executive'
-            return 'pharmacy_executive'
+    """Role of the logged-in user, or None. Since #12 the role comes from the
+    database (user_store.role, stored in the session at login), not from the
+    last character of the login name (finding F5)."""
+    return current_role()
 
 
 # ==================================================================================
@@ -54,8 +46,13 @@ def main():
             # Look the user up by login, then verify the hash (issue #11, F6).
             user = UserStore.query.filter_by(login=request.form.get('username')).first()
             if user is not None and user.check_password(request.form.get('password')):
+                if user.role not in ROLES:
+                    flash("This account has no role. Ask an administrator to assign one.", "danger")
+                    return render_template('login.html', title="Login", form=form)
                 flash("Login successful!", "success")
                 session['user'] = request.form.get('username')
+                session['role'] = user.role
+                session['stakeholder'] = user.role  # shown by index.html
                 return redirect(url_for('main'))
             else:
                 flash("Invalid credentials!", "danger")
@@ -64,10 +61,8 @@ def main():
 
 
 @app.route("/index")
+@login_required
 def index():
-    if not check_session():
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
     return render_template("index.html")
 
 # ==================================================================================
@@ -76,12 +71,8 @@ def index():
 
 
 @app.route("/CreatePatient", methods=['GET', 'POST'])
+@role_required(DESK)
 def create_patient():
-
-    # Check that an authorised user only can access this functionality
-    if check_session() != 'registration_desk_executive':
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
 
     # If form has been submitted
     form = Patient_create()
@@ -110,12 +101,8 @@ def create_patient():
 
 
 @app.route("/DeletePatient", methods=["GET", "POST"])
+@role_required(DESK)
 def delete_patient():
-
-    # Check that an authorised user only can access this functionality
-    if check_session() != 'registration_desk_executive':
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
 
     form = Patient_delete()
     if form.validate_on_submit():
@@ -133,12 +120,8 @@ def delete_patient():
 
 
 @app.route("/deletepatient2", methods=["GET", "POST"])
+@role_required(DESK)
 def delete_patient2():
-
-    # Check that an authorised user only can access this functionality
-    if check_session() != 'registration_desk_executive':
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
 
     form2 = delete_result()
     if form2.validate_on_submit():
@@ -160,12 +143,8 @@ def delete_patient2():
 
 
 @app.route("/SearchPatient", methods=["GET", "POST"])
+@role_required(DESK)
 def search_patient():
-
-    # Check that an authorised user only can access this functionality
-    if check_session() != 'registration_desk_executive':
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
 
     form = Patient_delete()
     if request.method == 'POST':
@@ -188,13 +167,9 @@ def search_patient():
 
 
 @app.route("/UpdatePatient", methods=["GET", "POST"])
+@role_required(DESK)
 def update_patient():
     flag = 0
-
-    # Check that an authorised user only can access this functionality
-    if check_session() != 'registration_desk_executive':
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
 
     form = Patient_delete()
     if form.validate_on_submit():
@@ -215,12 +190,8 @@ def update_patient():
 
 
 @app.route("/UpdatePatient2", methods=["GET", "POST"])
+@role_required(DESK)
 def update_result():
-
-    # Check that an authorised user only can access this functionality
-    if check_session() != 'registration_desk_executive':
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
 
     form = Patient_update()
     pid = session.get('pid')
@@ -296,12 +267,8 @@ def update_result():
 
 
 @app.route("/ViewAllPatients")
+@role_required(DESK)
 def view_patient():
-
-    # Check that an authorised user only can access this functionality
-    if check_session() != 'registration_desk_executive':
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
     # Query for all admitted patients
     patient = Patient_details.query.filter_by(status="Admitted")
     return render_template("view_patients.html", patients=patient)
@@ -313,12 +280,8 @@ def view_patient():
 
 
 @app.route("/GetPatientDetails/Medicine", methods=["GET", "POST"])
+@role_required(PHARMACY)
 def get_patient():
-
-    # Check that an authorised user only can access this functionality
-    if check_session() != 'pharmacy_executive':
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
 
     form = Patient_delete()
     if request.method == 'POST':
@@ -341,11 +304,8 @@ def get_patient():
 
 
 @app.route("/IssueMedicine", methods=["GET", "POST"])
+@role_required(PHARMACY)
 def issue_medicine():
-    # Check that an authorised user only can access this functionality
-    if check_session() != 'pharmacy_executive':
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
     issue_med = session.get('issue_med')
     form = issue_medicine_form()
     form.medicine_name.choices = []
@@ -376,11 +336,8 @@ def issue_medicine():
 
 
 @app.route("/medicine_update", methods=["GET", "POST"])
+@role_required(PHARMACY)
 def update():
-    # Check that an authorised user only can access this functionality
-    if check_session() != 'pharmacy_executive':
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
     issue_med = session.get('issue_med')
     pid = session.get('pid')
     for i in issue_med:
@@ -428,12 +385,8 @@ def med_patient(patient):
 
 
 @app.route("/GetPatientDetails/Diagnostics", methods=["GET", "POST"])
+@role_required(DIAGNOSTICS)
 def patient_diagnosis():
-
-    # Check that an authorised user only can access this functionality
-    if check_session() != 'diagnostic_executive':
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
 
     form = Patient_delete()
     if request.method == 'POST':
@@ -458,12 +411,8 @@ def patient_diagnosis():
 
 
 @app.route("/Diagnostics", methods=["GET", "POST"])
+@role_required(DIAGNOSTICS)
 def diagnostics():
-
-    # Check that an authorised user only can access this functionality
-    if check_session() != 'diagnostic_executive':
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
     pid = session.get('pid')
     add_test = session.get('add_test')
     form = add_diagnosis()
@@ -483,10 +432,8 @@ def diagnostics():
 
 
 @app.route('/updatetest', methods=['GET', 'POST'])
+@role_required(DIAGNOSTICS)
 def update_test():
-    if check_session() != 'diagnostic_executive':
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
     pid = session.get('pid')
     add_test = session.get('add_test')
     for i in add_test:
@@ -507,12 +454,8 @@ def update_test():
 # ==================================================================================
 
 @app.route('/FinalBilling', methods=["GET", "POST"])
+@role_required(DESK)
 def billing():
-
-    # Check that an authorised user only can access this functionality
-    if check_session() != 'registration_desk_executive':
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
     mbill = 0
     tbill = 0
     form = Patient_delete()
@@ -554,10 +497,8 @@ def billing():
 
 
 @app.route('/Discharge', methods=["POST"])
+@role_required(DESK)
 def discharge():
-    if check_session() != 'registration_desk_executive':
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
     patient = Patient_details.query.filter_by(
         id=request.form.get('pid')).first()
     if patient:
@@ -577,12 +518,10 @@ def discharge():
 
 
 @app.route("/logout")
+@login_required
 def logout():
-    # Remove user from the session
-    if not check_session():
-        flash('You are not authorised to access that! Please login with proper credentials.', 'danger')
-        return redirect(url_for('main'))
     if 'user' in session:
         session['user'] = None
+        session.pop('role', None)
         flash("Successfully Logged Out!", "success")
     return redirect(url_for('main'))

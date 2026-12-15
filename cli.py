@@ -6,8 +6,9 @@ set up with:
     flask init-db     # create the tables
     flask seed-demo   # demo users (one per role) and a demo medicine/test catalogue
 
-An existing database from the legacy version stores plaintext passwords (F6);
-`flask migrate-passwords` hashes them once, after backing up the file (#11).
+An existing database from the legacy version has plaintext passwords (F6) and
+no role column (F5); `flask upgrade-db` fixes both once, after backing up the
+file (#11, #12).
 
 Demo passwords are read from DEMO_PASSWORD_DESK, DEMO_PASSWORD_PHARMACY and
 DEMO_PASSWORD_DIAGNOSTICS; a missing one is generated and printed once.
@@ -24,14 +25,17 @@ import click
 
 from hms import app
 from hms.Config import db
+from werkzeug.security import generate_password_hash
+
+from hms.auth import DESK, DIAGNOSTICS, LEGACY_SUFFIX_ROLE, PHARMACY
 from hms.Models import Diagnosis, Medicine, UserStore
 
-# (login, environment variable). The last character of the login is the role
-# (A = registration desk, P = pharmacy, D = diagnostics) until #12.
+# (login, environment variable, role). Since #12 the role is stored explicitly;
+# the A/P/D suffix is kept only so the demo logins stay recognisable.
 DEMO_USERS = (
-    ("demo0001@A", "DEMO_PASSWORD_DESK"),
-    ("demo0001@P", "DEMO_PASSWORD_PHARMACY"),
-    ("demo0001@D", "DEMO_PASSWORD_DIAGNOSTICS"),
+    ("demo0001@A", "DEMO_PASSWORD_DESK", DESK),
+    ("demo0001@P", "DEMO_PASSWORD_PHARMACY", PHARMACY),
+    ("demo0001@D", "DEMO_PASSWORD_DIAGNOSTICS", DIAGNOSTICS),
 )
 # Demo catalogue: (name, price, stock) and (name, price). Invented sample data.
 DEMO_MEDICINES = (("Paracetamol", 20, 200), ("Amoxicillin", 60, 100), ("Ibuprofen", 35, 150))
@@ -70,7 +74,7 @@ def init_db():
 @app.cli.command("seed-demo")
 def seed_demo():
     """Create demo users and a demo catalogue; print generated passwords once."""
-    for login, env_var in DEMO_USERS:
+    for login, env_var, role in DEMO_USERS:
         if UserStore.query.filter_by(login=login).first():
             click.echo("%s exists, password unchanged" % login)
             continue
@@ -80,7 +84,7 @@ def seed_demo():
                 "%s must be 10 characters with a digit, an uppercase letter and a symbol" % env_var)
         generated = not password
         password = password or generate_password()
-        user = UserStore(login=login)
+        user = UserStore(login=login, role=role)
         user.set_password(password)
         db.session.add(user)
         click.echo("%s created, password %s" % (
@@ -107,27 +111,60 @@ def is_password_hash(value):
 def _sqlite_file():
     url = db.engine.url
     if url.drivername != "sqlite" or not url.database:
-        raise click.ClickException("migrate-passwords backs up SQLite files only; back up %s yourself" % url)
+        raise click.ClickException("upgrade-db backs up SQLite files only; back up %s yourself" % url)
     return url.database
+
+
+def _backup():
+    source = _sqlite_file()
+    backup = "%s.bak-%s" % (source, datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))
+    db.session.remove()
+    db.engine.dispose()  # release the file before copying it
+    shutil.copy2(source, backup)
+    click.echo("Backup: %s" % backup)
+
+
+@app.cli.command("upgrade-db")
+def upgrade_db():
+    """Bring a database made by an older version up to date, after a backup.
+
+    1. add the user_store.role column (#12) and fill it from the legacy login
+       suffix (A/P/D); users with another suffix get no role and are listed;
+    2. hash every plaintext password (#11).
+
+    Idempotent: when nothing needs changing, no backup is made and the file is
+    not touched.
+    """
+    engine = db.engine
+    columns = {row[1] for row in engine.execute("PRAGMA table_info(user_store)")}
+    has_role = "role" in columns
+    rows = engine.execute(
+        "SELECT id, login, password, %s FROM user_store ORDER BY id" % ("role" if has_role else "NULL")).fetchall()
+    plaintext = [(uid, pw) for uid, _, pw, _ in rows if not is_password_hash(pw)]
+    to_assign = [(uid, LEGACY_SUFFIX_ROLE[login[-1:]]) for uid, login, _, role in rows
+                 if role is None and login[-1:] in LEGACY_SUFFIX_ROLE]
+    without_role = [login for _, login, _, role in rows if role is None and login[-1:] not in LEGACY_SUFFIX_ROLE]
+
+    if has_role and not plaintext and not to_assign:
+        click.echo("nothing to upgrade")
+    else:
+        _backup()
+        with db.engine.begin() as conn:  # one transaction
+            if not has_role:
+                conn.execute("ALTER TABLE user_store ADD COLUMN role VARCHAR(32)")
+                click.echo("role column added")
+            for uid, role in to_assign:
+                conn.execute("UPDATE user_store SET role = ? WHERE id = ?", (role, uid))
+            for uid, password in plaintext:
+                conn.execute("UPDATE user_store SET password = ? WHERE id = ?",
+                             (generate_password_hash(password), uid))
+        click.echo("%d role(s) assigned from the legacy login suffix" % len(to_assign))
+    click.echo("%d password(s) hashed, %d already hashed" % (len(plaintext), len(rows) - len(plaintext)))
+    if without_role:
+        click.echo("%d user(s) without a role: %s" % (len(without_role), ", ".join(without_role)))
 
 
 @app.cli.command("migrate-passwords")
 def migrate_passwords():
-    """Hash every plaintext password, after backing up the database file.
-
-    Idempotent: rows that already hold a hash are skipped, and when nothing
-    needs changing no backup is made and the file is not touched.
-    """
-    plaintext = [user for user in UserStore.query.all() if not is_password_hash(user.password)]
-    if plaintext:
-        source = _sqlite_file()
-        backup = "%s.bak-%s" % (source, datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))
-        db.session.remove()
-        db.engine.dispose()  # release the file before copying it
-        shutil.copy2(source, backup)
-        click.echo("Backup: %s" % backup)
-        for user in UserStore.query.filter(UserStore.id.in_([u.id for u in plaintext])):
-            user.set_password(user.password)
-        db.session.commit()
-    click.echo("%d password(s) hashed, %d already hashed" % (
-        len(plaintext), UserStore.query.count() - len(plaintext)))
+    """Alias of upgrade-db, kept so the commands recorded for #11 still run."""
+    upgrade_db.callback()
