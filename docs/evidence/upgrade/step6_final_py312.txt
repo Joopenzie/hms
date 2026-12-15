@@ -1,0 +1,25 @@
+# Upgrade, final state on Python 3.12
+# commit: 319400b, date: 2026-12-15 18:42 +0500
+Python 3.12.10
+
+## pip-audit -r requirements.txt
+No known vulnerabilities found
+
+## python -m pytest -q
+184 passed, 21 warnings in 29.72s
+
+## mutation smoke
+KILLED    billing: general ward rate 2000 -> 2001
+KILLED    pharmacy: stock not decremented
+KILLED    update: address not saved
+KILLED    discharge: wrong status value
+KILLED    access: pharmacy page open to desk role
+KILLED    login: password not checked
+killed=6 survived=0 skipped=0
+
+## fresh clone
+[PASS] login demo0001@A
+[PASS] login demo0001@P
+[PASS] login demo0001@D
+FRESH CLONE OK
+clean
