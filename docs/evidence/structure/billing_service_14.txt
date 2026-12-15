@@ -1,0 +1,31 @@
+# Red run for #14 (billing): tests/test_billing_service.py at commit d004bcc, before hms/billing/services.py existed
+# Command: git worktree add --detach <tmp> d004bcc && cd <tmp> && python -m pytest -q -p no:cacheprovider -W ignore::DeprecationWarning tests/test_billing_service.py | grep -E "^(FAILED|ERROR|E  |[0-9]+ (failed|passed|error))"
+
+E   ModuleNotFoundError: No module named 'hms.billing.services'
+ERROR tests/test_billing_service.py
+1 error in 0.34s
+
+# Green: same file at 4e1e8e2
+17 passed in 1.26s
+
+
+# The two page tests alone against the legacy view (same commit d004bcc): imports (lines 1-4) and
+# lines 59-end copied into tests/test_billing_page_only.py, so the missing services import does not hide them.
+# Command: { sed -n 1,4p tests/test_billing_service.py; sed -n "59,$p" tests/test_billing_service.py; } > <tmp>/tests/test_billing_page_only.py && cd <tmp> && python -m pytest -q -p no:cacheprovider -W ignore::DeprecationWarning tests/test_billing_page_only.py | grep -E "^(FAILED|E  |[0-9]+ (failed|passed))"
+E       AssertionError: assert '0:00:00' == '0'
+E         
+E         - 0
+E         + 0:00:00
+E       assert ('0:00:00' not in '<!DOCTYPE h...dy>\n</html>'
+E         
+E         '0:00:00' is contained here:
+E           s: 1 day, 0:00:00
+E         ?           +++++++
+E                   </td>
+E                   <td colspan="3">
+E                     \U0001f3e5Room Charges: \u20b92000  ...
+E         
+E         ...Full output truncated (117 lines hidden), use '-vv' to show)
+FAILED tests/test_billing_page_only.py::test_bill_page_shows_whole_days_for_short_stays[0-0]
+FAILED tests/test_billing_page_only.py::test_bill_page_shows_whole_days_for_short_stays[1-2000]
+2 failed in 1.52s

@@ -1,0 +1,4 @@
+# Green run for #14 (update_result) after the refactor, commit 4e1e8e2
+# Command: python -m pytest -q -p no:cacheprovider -W ignore::DeprecationWarning tests/test_patients.py -k update | grep -E "^(FAILED|E  |[0-9]+ (failed|passed))"
+
+8 passed, 14 deselected in 2.38s
