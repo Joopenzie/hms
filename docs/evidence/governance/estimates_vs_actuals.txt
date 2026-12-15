@@ -1,0 +1,34 @@
+# PERT estimate vs recorded actual per issue (#20)
+# Source: GitHub issues of Joopenzie/hms, exported on 2026-12-15T14:50Z with
+#   gh issue list --state all --limit 60 --json number,title,state,body,comments
+# Estimate: 'PERT expected' row of the issue body (governance.md section 5).
+# Actual: the 'Actual: ≈X h' closing comment = GitHub timestamps from the previous PR's
+#   merge to this PR's creation. It is AI-pair wall time only: it excludes review and
+#   waiting for merge approval, and is a lower bound where work started before the window
+#   (noted in the comments of #14 and #17).
+
+| Issue | Estimate (h) | Actual (h) | Actual / estimate | Title |
+|---|---|---|---|---|
+| #1 | - | 0.70 | - | Capture legacy baseline: run attempt, metrics, diagrams, findings |
+| #3 | 2.08 | 0.50 | 0.24 | Governance: SDLC choice, stakeholders, objectives, backlog, schedule, risks |
+| #4 | 1.00 | 0.15 | 0.15 | Modernization strategy: weighted comparison of alternatives and target architecture |
+| #5 | 3.17 | 0.15 | 0.05 | Characterisation test safety net for the legacy behaviour |
+| #6 | 0.54 | 0.05 | 0.09 | Reproducible environment: UTF-8 requirements, dev/runtime split, .gitignore |
+| #7 | 0.83 | 0.06 | 0.07 | Configuration and secrets from environment, debug off by default |
+| #8 | 1.08 | 0.06 | 0.06 | Remove database and credential files from the working tree; add init-db and seed-demo commands |
+| #9 | 2.58 | 0.17 | 0.07 | App factory and blueprints; remove cyclic imports |
+| #10 | 1.67 | 0.10 | 0.06 | Eliminate module-level shared state (pid, issue_med, add_test) |
+| #11 | 1.38 | 0.07 | 0.05 | Hash passwords and migrate existing users |
+| #12 | 1.08 | 0.10 | 0.09 | Explicit role field and @role_required decorator |
+| #13 | 0.54 | 0.05 | 0.09 | Fix crash paths found in the baseline (billing unknown bed type, empty cart submit) |
+| #14 | 1.08 | 0.21 | 0.19 | Reduce complexity of billing and update_result; extract service layer |
+| #15 | 2.17 | 0.51 | 0.24 | Upgrade to Flask 3.x, Flask-SQLAlchemy 3.x, SQLAlchemy 2.x, current WTForms |
+| #16 | 0.54 | 0.14 | 0.26 | Code style: ruff, snake_case module names |
+| #17 | 1.08 | 0.08 | 0.07 | Dockerfile and docker-compose with healthcheck |
+| #18 | 1.12 | 0.10 | 0.09 | GitHub Actions CI: lint, tests with coverage gate, bandit, pip-audit, radon, Docker build |
+| #19 | 0.54 | 0.10 | 0.19 | Release workflow and CHANGELOG (v1.0.0) |
+| #20 | 1.58 | open | - | Evaluation: after-metrics, before/after table, rollback plan and rehearsal |
+| #21 | 3.00 | open | - | Final documentation: README, technical report (PDF), presentation outline, demo script |
+| #34 | 0.54 | 0.06 | 0.11 | CSRF gaps: non-WTForms POST forms and state-changing GET routes |
+
+Closed issues with both values: estimate 23.02 h, actual 2.66 h, actual / estimate 0.12.

@@ -10,12 +10,14 @@ from wtforms.validators import DataRequired, Length, ValidationError
 # legacy type="text" via widget=TextInput() so the UI does not change (#15).
 from .models import Diagnosis, Medicine, Patient_details
 
+# Field validators are plain callables (WTForms calls validator(form, field)).
+# Until #20 they inherited from FlaskForm without being forms, and three of them
+# overwrote their default message with an empty one.
 
-class check_alpha(FlaskForm):
+
+class check_alpha:
     def __init__(self, message):
-        if not message:
-            message = "input should contain alphabets only"
-        self.message = message
+        self.message = message or "input should contain alphabets only"
 
     def __call__(self, form, field):
         name = str(field.data)
@@ -23,19 +25,13 @@ class check_alpha(FlaskForm):
             raise ValidationError(self.message)
 
 
-class check_med(FlaskForm):
+class check_med:
     def __init__(self, message):
-        if not message:
-            self.message = "Medicine Unavailable"
-        self.message = message
+        self.message = message or "Medicine Unavailable"
 
     def __call__(self, form, field):
         name = form.medicine_name.data
         quant = field.data
-        '''
-        if Medicine.query.filter(Medicine.medicine_name==name).first()==None:
-            raise ValidationError('MEDICINE NOT FOUND IN DATABASE')
-        '''
         medicines = Medicine.query.filter(Medicine.medicine_name == name)
         for medicine in medicines:
             if quant > medicine.medicine_quantity or quant < 0:
@@ -48,11 +44,9 @@ class check_med(FlaskForm):
 # custom validator to check password while logging in
 
 
-class pass_val(FlaskForm):
+class pass_val:
     def __init__(self, message):
-        if not message:
-            self.message = "password criteria not met"
-        self.message = message
+        self.message = message or "password criteria not met"
 
     def __call__(self, form, field):
         # Simplified in #14 (CC 11); messages and their order are pinned by
@@ -89,13 +83,11 @@ class Login_form(FlaskForm):
 
 
 # custom validator to check length of integer input fields
-class check_length(FlaskForm):
+class check_length:
     def __init__(self, message, min=-1, max=-1):
         self.min = min
         self.max = max
-        if not message:
-            self.message = f"input length must be between {min} and {max}"
-        self.message = message
+        self.message = message or f"input length must be between {min} and {max}"
 
     def __call__(self, form, field):
         size = len(str(field.data))
@@ -135,15 +127,15 @@ class Patient_create(FlaskForm):
     address = StringField('enter address', validators=[DataRequired('enter the address')])
     submit = SubmitField('create')
 
-    def validate_date(form, date):
+    def validate_date(self, date):
         if date.data > datetime.date.today():
             raise ValidationError("Date of Admission cannot exceed today's date!")
 
-    def validate_patient_name(form, patient_name):
+    def validate_patient_name(self, patient_name):
         if not patient_name.data.isalpha():
             raise ValidationError("Name cannot contain numbers/ symbols")
 
-    def validate_address(form, address):
+    def validate_address(self, address):
         if not re.match("^[a-zA-Z0-9,. ]*$", address.data):
             raise ValidationError("Address can only contain alphabets, numbers, comma and periods!")
 
@@ -182,15 +174,15 @@ class Patient_update(FlaskForm):
     address = StringField('enter address', validators=[DataRequired('enter the address')])
     submit = SubmitField('update')
 
-    def validate_date(form, date):
+    def validate_date(self, date):
         if date.data > datetime.date.today():
             raise ValidationError("Date of Admission cannot exceed today's date!")
 
-    def validate_patient_name(form, patient_name):
+    def validate_patient_name(self, patient_name):
         if not patient_name.data.isalpha():
             raise ValidationError("Name cannot contain numbers/ symbols")
 
-    def validate_address(form, address):
+    def validate_address(self, address):
         if not re.match("^[a-zA-Z0-9,. ]*$", address.data):
             raise ValidationError("Address can only contain alphabets, numbers, comma and periods!")
 

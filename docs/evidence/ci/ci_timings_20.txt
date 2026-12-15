@@ -1,0 +1,17 @@
+# #20: CI duration on master, first green run (PR #33 merge) vs last run before the evaluation (PR #42 merge)
+# Command per run: gh api repos/Joopenzie/hms/actions/runs/<id>/jobs --jq '.jobs[] | [.name, .conclusion, .started_at, .completed_at] | @tsv'
+# Wall time = last job completed_at - first job started_at. Before #18 the project had no CI (finding F14).
+
+## run 49542316077
+test       success  2026-12-15T12:41:17Z 2026-12-15T12:42:17Z    60 s
+security   success  2026-12-15T12:41:17Z 2026-12-15T12:41:50Z    33 s
+metrics    success  2026-12-15T12:41:17Z 2026-12-15T12:41:35Z    18 s
+image      success  2026-12-15T12:42:20Z 2026-12-15T12:42:24Z     4 s
+wall time: 67 s
+
+## run 49564894930
+metrics    success  2026-12-15T14:36:11Z 2026-12-15T14:36:23Z    12 s
+test       success  2026-12-15T14:36:12Z 2026-12-15T14:37:36Z    84 s
+security   success  2026-12-15T14:36:12Z 2026-12-15T14:36:42Z    30 s
+image      success  2026-12-15T14:37:39Z 2026-12-15T14:38:17Z    38 s
+wall time: 126 s

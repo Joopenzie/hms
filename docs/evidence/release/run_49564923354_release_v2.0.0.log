@@ -1,0 +1,461 @@
+release	Set up job	﻿2026-12-15T14:36:20.6798134Z Current runner version: '2.338.2'
+release	Set up job	2026-12-15T14:36:20.6822747Z ##[group]Runner Image Provisioner
+release	Set up job	2026-12-15T14:36:20.6823535Z Hosted Compute Agent
+release	Set up job	2026-12-15T14:36:20.6824243Z Version: 20261111.635
+release	Set up job	2026-12-15T14:36:20.6824879Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+release	Set up job	2026-12-15T14:36:20.6825473Z Build Date: 2026-11-11T01:49:01Z
+release	Set up job	2026-12-15T14:36:20.6826152Z Worker ID: {d45ad549-e812-42f4-a6ba-167cd773b460}
+release	Set up job	2026-12-15T14:36:20.6826752Z Region: centralus
+release	Set up job	2026-12-15T14:36:20.6827258Z Cloud: Azure
+release	Set up job	2026-12-15T14:36:20.6827751Z ##[endgroup]
+release	Set up job	2026-12-15T14:36:20.6828955Z ##[group]Operating System
+release	Set up job	2026-12-15T14:36:20.6829562Z Ubuntu
+release	Set up job	2026-12-15T14:36:20.6830017Z 24.04.5
+release	Set up job	2026-12-15T14:36:20.6830482Z LTS
+release	Set up job	2026-12-15T14:36:20.6830947Z ##[endgroup]
+release	Set up job	2026-12-15T14:36:20.6831443Z ##[group]Runner Image
+release	Set up job	2026-12-15T14:36:20.6831995Z Image: ubuntu-24.04
+release	Set up job	2026-12-15T14:36:20.6832486Z Version: 20261129.29.1
+release	Set up job	2026-12-15T14:36:20.6833355Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+release	Set up job	2026-12-15T14:36:20.6835150Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+release	Set up job	2026-12-15T14:36:20.6835989Z ##[endgroup]
+release	Set up job	2026-12-15T14:36:20.6837251Z ##[group]GITHUB_TOKEN Permissions
+release	Set up job	2026-12-15T14:36:20.6839151Z Contents: write
+release	Set up job	2026-12-15T14:36:20.6839701Z Metadata: read
+release	Set up job	2026-12-15T14:36:20.6840237Z ##[endgroup]
+release	Set up job	2026-12-15T14:36:20.6841999Z Secret source: Actions
+release	Set up job	2026-12-15T14:36:20.6842868Z Cache mode: write
+release	Set up job	2026-12-15T14:36:20.6843461Z Prepare workflow directory
+release	Set up job	2026-12-15T14:36:20.7154267Z Prepare all required actions
+release	Set up job	2026-12-15T14:36:20.7210116Z Getting action download info
+release	Set up job	2026-12-15T14:36:21.0506315Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+release	Set up job	2026-12-15T14:36:21.2256325Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+release	Set up job	2026-12-15T14:36:21.4420685Z Complete job name: release
+release	Run actions/checkout@v7	﻿2026-12-15T14:36:21.5128209Z ##[group]Run actions/checkout@v7
+release	Run actions/checkout@v7	2026-12-15T14:36:21.5129024Z with:
+release	Run actions/checkout@v7	2026-12-15T14:36:21.5129370Z   fetch-depth: 0
+release	Run actions/checkout@v7	2026-12-15T14:36:21.5129738Z   repository: Joopenzie/hms
+release	Run actions/checkout@v7	2026-12-15T14:36:21.5132917Z   token: ***
+release	Run actions/checkout@v7	2026-12-15T14:36:21.5133265Z   ssh-strict: true
+release	Run actions/checkout@v7	2026-12-15T14:36:21.5133620Z   ssh-user: git
+release	Run actions/checkout@v7	2026-12-15T14:36:21.5133977Z   persist-credentials: true
+release	Run actions/checkout@v7	2026-12-15T14:36:21.5134499Z   clean: true
+release	Run actions/checkout@v7	2026-12-15T14:36:21.5134854Z   sparse-checkout-cone-mode: true
+release	Run actions/checkout@v7	2026-12-15T14:36:21.5135266Z   fetch-tags: false
+release	Run actions/checkout@v7	2026-12-15T14:36:21.5135615Z   show-progress: true
+release	Run actions/checkout@v7	2026-12-15T14:36:21.5135963Z   lfs: false
+release	Run actions/checkout@v7	2026-12-15T14:36:21.5136288Z   submodules: false
+release	Run actions/checkout@v7	2026-12-15T14:36:21.5136646Z   set-safe-directory: true
+release	Run actions/checkout@v7	2026-12-15T14:36:21.5137041Z   allow-unsafe-pr-checkout: false
+release	Run actions/checkout@v7	2026-12-15T14:36:21.5137607Z ##[endgroup]
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8354776Z Syncing repository: Joopenzie/hms
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8356917Z ##[group]Getting Git version info
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8357681Z Working directory is '/home/runner/work/hms/hms'
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8358930Z [command]/usr/bin/git version
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8449459Z git version 2.56.1
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8468689Z ##[endgroup]
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8478839Z Temporarily overriding HOME='/home/runner/work/_temp/7c1159d7-6cda-4020-941b-66101f19f8f4' before making global git config changes
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8480759Z Adding repository directory to the temporary git global config as a safe directory
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8484586Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hms/hms
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8535337Z Deleting the contents of '/home/runner/work/hms/hms'
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8539541Z ##[group]Determining repository object format
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8540770Z ##[endgroup]
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8541999Z ##[group]Initializing the repository
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8549623Z [command]/usr/bin/git init /home/runner/work/hms/hms
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8665263Z hint: Using 'master' as the name for the initial branch. This default branch name
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8666964Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8668681Z hint: to use in all of your new repositories, which will suppress this warning,
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8669786Z hint: call:
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8670425Z hint:
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8671209Z hint: 	git config --global init.defaultBranch <name>
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8672101Z hint:
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8673012Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8674522Z hint: 'development'. The just-created branch can be renamed via this command:
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8675611Z hint:
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8676276Z hint: 	git branch -m <name>
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8676991Z hint:
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8677938Z hint: Disable this message with "git config set advice.defaultBranchName false"
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8679431Z Initialized empty Git repository in /home/runner/work/hms/hms/.git/
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8682096Z [command]/usr/bin/git remote add origin https://github.com/Joopenzie/hms
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8742246Z ##[endgroup]
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8743399Z ##[group]Disabling automatic garbage collection
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8745677Z [command]/usr/bin/git config --local gc.auto 0
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8792636Z ##[endgroup]
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8793850Z ##[group]Setting up auth
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8794845Z Removing SSH command configuration
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8800032Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+release	Run actions/checkout@v7	2026-12-15T14:36:21.8853558Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+release	Run actions/checkout@v7	2026-12-15T14:36:21.9212620Z Removing HTTP extra header
+release	Run actions/checkout@v7	2026-12-15T14:36:21.9218877Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+release	Run actions/checkout@v7	2026-12-15T14:36:21.9262807Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+release	Run actions/checkout@v7	2026-12-15T14:36:21.9485109Z Removing includeIf entries pointing to credentials config files
+release	Run actions/checkout@v7	2026-12-15T14:36:21.9490427Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+release	Run actions/checkout@v7	2026-12-15T14:36:21.9531791Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+release	Run actions/checkout@v7	2026-12-15T14:36:21.9748008Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-953851d7-9842-4972-9512-f41110fd6217.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+release	Run actions/checkout@v7	2026-12-15T14:36:21.9793052Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hms/hms/.git.path /home/runner/work/_temp/git-credentials-953851d7-9842-4972-9512-f41110fd6217.config
+release	Run actions/checkout@v7	2026-12-15T14:36:21.9832786Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hms/hms/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-953851d7-9842-4972-9512-f41110fd6217.config
+release	Run actions/checkout@v7	2026-12-15T14:36:21.9872215Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-953851d7-9842-4972-9512-f41110fd6217.config
+release	Run actions/checkout@v7	2026-12-15T14:36:21.9911664Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-953851d7-9842-4972-9512-f41110fd6217.config
+release	Run actions/checkout@v7	2026-12-15T14:36:21.9948685Z ##[endgroup]
+release	Run actions/checkout@v7	2026-12-15T14:36:21.9954579Z ##[group]Fetching the repository
+release	Run actions/checkout@v7	2026-12-15T14:36:21.9955573Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7281900Z From https://github.com/Joopenzie/hms
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7283435Z  * [new branch]      dependabot/pip/jinja2-2.11.3 -> origin/dependabot/pip/jinja2-2.11.3
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7284581Z  * [new branch]      development        -> origin/development
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7285470Z  * [new branch]      master             -> origin/master
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7286396Z  * [new tag]         v0-legacy-baseline -> v0-legacy-baseline
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7287012Z  * [new tag]         v1.0.0             -> v1.0.0
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7287562Z  * [new tag]         v1.0.1             -> v1.0.1
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7288108Z  * [new tag]         v2.0.0             -> v2.0.0
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7289960Z [command]/usr/bin/git tag --list v2.0.0
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7335902Z v2.0.0
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7345363Z [command]/usr/bin/git rev-parse refs/tags/v2.0.0^{commit}
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7383729Z 33093344428186d775802ea82905e1a6015f3f20
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7395335Z ##[endgroup]
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7396333Z ##[group]Determining the checkout info
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7397407Z ##[endgroup]
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7399711Z [command]/usr/bin/git sparse-checkout disable
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7463726Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7506892Z ##[group]Checking out the ref
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7509717Z [command]/usr/bin/git checkout --progress --force refs/tags/v2.0.0
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7758900Z Note: switching to 'refs/tags/v2.0.0'.
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7759543Z 
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7759967Z You are in 'detached HEAD' state. You can look around, make experimental
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7760916Z changes and commit them, and you can discard any commits you make in this
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7761847Z state without impacting any branches by switching back to a branch.
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7762382Z 
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7762814Z If you want to create a new branch to retain commits you create, you may
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7763875Z do so (now or later) by using -c with the switch command. Example:
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7764693Z 
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7764953Z   git switch -c <new-branch-name>
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7765451Z 
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7765758Z Or undo this operation with:
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7766205Z 
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7766454Z   git switch -
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7767105Z 
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7767715Z Turn off this advice by setting config variable advice.detachedHead to false
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7768794Z 
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7769342Z HEAD is now at 3309334 Merge pull request #42 from Joopenzie/feature/19-release
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7772126Z ##[endgroup]
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7821520Z [command]/usr/bin/git log -1 --format=%H
+release	Run actions/checkout@v7	2026-12-15T14:36:22.7855663Z 33093344428186d775802ea82905e1a6015f3f20
+release	Run actions/setup-python@v7	﻿2026-12-15T14:36:22.8170115Z ##[group]Run actions/setup-python@v7
+release	Run actions/setup-python@v7	2026-12-15T14:36:22.8171031Z with:
+release	Run actions/setup-python@v7	2026-12-15T14:36:22.8171660Z   python-version: 3.12
+release	Run actions/setup-python@v7	2026-12-15T14:36:22.8172381Z   cache: pip
+release	Run actions/setup-python@v7	2026-12-15T14:36:22.8173079Z   cache-dependency-path: requirements*.txt
+release	Run actions/setup-python@v7	2026-12-15T14:36:22.8174125Z   check-latest: false
+release	Run actions/setup-python@v7	2026-12-15T14:36:22.8181500Z   token: ***
+release	Run actions/setup-python@v7	2026-12-15T14:36:22.8182453Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+release	Run actions/setup-python@v7	2026-12-15T14:36:22.8183658Z   update-environment: true
+release	Run actions/setup-python@v7	2026-12-15T14:36:22.8184590Z   allow-prereleases: false
+release	Run actions/setup-python@v7	2026-12-15T14:36:22.8185358Z   freethreaded: false
+release	Run actions/setup-python@v7	2026-12-15T14:36:22.8186038Z ##[endgroup]
+release	Run actions/setup-python@v7	2026-12-15T14:36:22.9175433Z ##[group]Installed versions
+release	Run actions/setup-python@v7	2026-12-15T14:36:22.9266167Z Successfully set up CPython (3.12.16)
+release	Run actions/setup-python@v7	2026-12-15T14:36:22.9268274Z ##[endgroup]
+release	Run actions/setup-python@v7	2026-12-15T14:36:22.9572944Z [command]/opt/hostedtoolcache/Python/3.12.16/x64/bin/pip cache dir
+release	Run actions/setup-python@v7	2026-12-15T14:36:23.2360490Z /home/runner/.cache/pip
+release	Run actions/setup-python@v7	2026-12-15T14:36:23.4256000Z Cache hit for: setup-python-Linux-x64-24.04-Ubuntu-python-3.12.16-pip-9295bd3e71b72d7244af5263e46845e086adb88d275758998200e5f870e04f8c
+release	Run actions/setup-python@v7	2026-12-15T14:36:24.0998982Z Received 7951381 of 7951381 (100.0%), 14.7 MBs/sec
+release	Run actions/setup-python@v7	2026-12-15T14:36:24.0999641Z Cache Size: ~8 MB (7951381 B)
+release	Run actions/setup-python@v7	2026-12-15T14:36:24.1025032Z [command]/usr/bin/tar -xf /home/runner/work/_temp/4219326f-74f7-4678-9a66-3f624e642825/cache.tzst -P -C /home/runner/work/hms/hms --use-compress-program unzstd
+release	Run actions/setup-python@v7	2026-12-15T14:36:24.1373250Z Cache restored successfully
+release	Run actions/setup-python@v7	2026-12-15T14:36:24.1390654Z Cache restored from key: setup-python-Linux-x64-24.04-Ubuntu-python-3.12.16-pip-9295bd3e71b72d7244af5263e46845e086adb88d275758998200e5f870e04f8c
+release	Tag must point at a commit on master	﻿2026-12-15T14:36:24.1543707Z ##[group]Run git merge-base --is-ancestor "$GITHUB_SHA" origin/master
+release	Tag must point at a commit on master	2026-12-15T14:36:24.1544458Z ^[[36;1mgit merge-base --is-ancestor "$GITHUB_SHA" origin/master^[[0m
+release	Tag must point at a commit on master	2026-12-15T14:36:24.1590117Z shell: /usr/bin/bash -e {0}
+release	Tag must point at a commit on master	2026-12-15T14:36:24.1590391Z env:
+release	Tag must point at a commit on master	2026-12-15T14:36:24.1590632Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Tag must point at a commit on master	2026-12-15T14:36:24.1591007Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+release	Tag must point at a commit on master	2026-12-15T14:36:24.1591361Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Tag must point at a commit on master	2026-12-15T14:36:24.1591684Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Tag must point at a commit on master	2026-12-15T14:36:24.1592027Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Tag must point at a commit on master	2026-12-15T14:36:24.1592344Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+release	Tag must point at a commit on master	2026-12-15T14:36:24.1592609Z ##[endgroup]
+release	Release notes from CHANGELOG.md	﻿2026-12-15T14:36:24.1730826Z ##[group]Run python scripts/changelog_section.py "${GITHUB_REF_NAME#v}" > release-notes.md
+release	Release notes from CHANGELOG.md	2026-12-15T14:36:24.1731408Z ^[[36;1mpython scripts/changelog_section.py "${GITHUB_REF_NAME#v}" > release-notes.md^[[0m
+release	Release notes from CHANGELOG.md	2026-12-15T14:36:24.1772337Z shell: /usr/bin/bash -e {0}
+release	Release notes from CHANGELOG.md	2026-12-15T14:36:24.1772586Z env:
+release	Release notes from CHANGELOG.md	2026-12-15T14:36:24.1772825Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Release notes from CHANGELOG.md	2026-12-15T14:36:24.1773191Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+release	Release notes from CHANGELOG.md	2026-12-15T14:36:24.1773543Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Release notes from CHANGELOG.md	2026-12-15T14:36:24.1773854Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Release notes from CHANGELOG.md	2026-12-15T14:36:24.1774416Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Release notes from CHANGELOG.md	2026-12-15T14:36:24.1774743Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+release	Release notes from CHANGELOG.md	2026-12-15T14:36:24.1775006Z ##[endgroup]
+release	Install dependencies	﻿2026-12-15T14:36:24.2045376Z ##[group]Run pip install -r requirements-dev.txt
+release	Install dependencies	2026-12-15T14:36:24.2045773Z ^[[36;1mpip install -r requirements-dev.txt^[[0m
+release	Install dependencies	2026-12-15T14:36:24.2086702Z shell: /usr/bin/bash -e {0}
+release	Install dependencies	2026-12-15T14:36:24.2086936Z env:
+release	Install dependencies	2026-12-15T14:36:24.2087178Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Install dependencies	2026-12-15T14:36:24.2087531Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+release	Install dependencies	2026-12-15T14:36:24.2087862Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Install dependencies	2026-12-15T14:36:24.2088161Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Install dependencies	2026-12-15T14:36:24.2088458Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Install dependencies	2026-12-15T14:36:24.2088762Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+release	Install dependencies	2026-12-15T14:36:24.2089018Z ##[endgroup]
+release	Install dependencies	2026-12-15T14:36:24.8721760Z Collecting blinker==1.9.0 (from -r /home/runner/work/hms/hms/requirements.txt (line 1))
+release	Install dependencies	2026-12-15T14:36:24.9323769Z   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+release	Install dependencies	2026-12-15T14:36:24.9578634Z Collecting click==8.5.1 (from -r /home/runner/work/hms/hms/requirements.txt (line 2))
+release	Install dependencies	2026-12-15T14:36:24.9685350Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+release	Install dependencies	2026-12-15T14:36:24.9893157Z Collecting Flask==3.1.3 (from -r /home/runner/work/hms/hms/requirements.txt (line 3))
+release	Install dependencies	2026-12-15T14:36:24.9999365Z   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+release	Install dependencies	2026-12-15T14:36:25.0193795Z Collecting Flask-SQLAlchemy==3.1.1 (from -r /home/runner/work/hms/hms/requirements.txt (line 4))
+release	Install dependencies	2026-12-15T14:36:25.0297906Z   Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl.metadata (3.4 kB)
+release	Install dependencies	2026-12-15T14:36:25.0551438Z Collecting Flask-WTF==1.2.2 (from -r /home/runner/work/hms/hms/requirements.txt (line 5))
+release	Install dependencies	2026-12-15T14:36:25.0661101Z   Downloading flask_wtf-1.2.2-py3-none-any.whl.metadata (3.4 kB)
+release	Install dependencies	2026-12-15T14:36:25.0883005Z Collecting gunicorn==27.0.1 (from -r /home/runner/work/hms/hms/requirements.txt (line 6))
+release	Install dependencies	2026-12-15T14:36:25.0990124Z   Downloading gunicorn-27.0.1-py3-none-any.whl.metadata (5.6 kB)
+release	Install dependencies	2026-12-15T14:36:25.1198589Z Collecting itsdangerous==2.2.0 (from -r /home/runner/work/hms/hms/requirements.txt (line 7))
+release	Install dependencies	2026-12-15T14:36:25.1302969Z   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+release	Install dependencies	2026-12-15T14:36:25.1493095Z Collecting Jinja2==3.1.6 (from -r /home/runner/work/hms/hms/requirements.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:25.1598694Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+release	Install dependencies	2026-12-15T14:36:25.2233928Z Collecting MarkupSafe==3.0.4 (from -r /home/runner/work/hms/hms/requirements.txt (line 9))
+release	Install dependencies	2026-12-15T14:36:25.2340108Z   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+release	Install dependencies	2026-12-15T14:36:25.2650270Z Collecting python-dotenv==1.2.4 (from -r /home/runner/work/hms/hms/requirements.txt (line 10))
+release	Install dependencies	2026-12-15T14:36:25.2759011Z   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+release	Install dependencies	2026-12-15T14:36:25.5278828Z Collecting SQLAlchemy==2.1.10 (from -r /home/runner/work/hms/hms/requirements.txt (line 11))
+release	Install dependencies	2026-12-15T14:36:25.5386305Z   Downloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+release	Install dependencies	2026-12-15T14:36:25.5610734Z Collecting typing_extensions==4.16.0 (from -r /home/runner/work/hms/hms/requirements.txt (line 12))
+release	Install dependencies	2026-12-15T14:36:25.5713693Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+release	Install dependencies	2026-12-15T14:36:25.5936977Z Collecting Werkzeug==3.1.9 (from -r /home/runner/work/hms/hms/requirements.txt (line 13))
+release	Install dependencies	2026-12-15T14:36:25.6044358Z   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+release	Install dependencies	2026-12-15T14:36:25.6242196Z Collecting WTForms==3.3.2 (from -r /home/runner/work/hms/hms/requirements.txt (line 14))
+release	Install dependencies	2026-12-15T14:36:25.6345846Z   Downloading wtforms-3.3.2-py3-none-any.whl.metadata (5.1 kB)
+release	Install dependencies	2026-12-15T14:36:25.6427307Z Collecting radon==6.0.1 (from -r /home/runner/work/hms/hms/requirements-metrics.txt (line 5))
+release	Install dependencies	2026-12-15T14:36:25.6437834Z   Using cached radon-6.0.1-py2.py3-none-any.whl.metadata (8.2 kB)
+release	Install dependencies	2026-12-15T14:36:25.6594345Z Collecting pylint==3.2.7 (from -r /home/runner/work/hms/hms/requirements-metrics.txt (line 6))
+release	Install dependencies	2026-12-15T14:36:25.6605178Z   Using cached pylint-3.2.7-py3-none-any.whl.metadata (12 kB)
+release	Install dependencies	2026-12-15T14:36:25.6671268Z Collecting bandit==1.7.10 (from -r /home/runner/work/hms/hms/requirements-metrics.txt (line 7))
+release	Install dependencies	2026-12-15T14:36:25.6681062Z   Using cached bandit-1.7.10-py3-none-any.whl.metadata (6.7 kB)
+release	Install dependencies	2026-12-15T14:36:25.6764212Z Collecting pip-audit==2.7.3 (from -r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:25.6774246Z   Using cached pip_audit-2.7.3-py3-none-any.whl.metadata (26 kB)
+release	Install dependencies	2026-12-15T14:36:25.7036659Z Collecting pytest==8.3.5 (from -r requirements-dev.txt (line 7))
+release	Install dependencies	2026-12-15T14:36:25.7142102Z   Downloading pytest-8.3.5-py3-none-any.whl.metadata (7.6 kB)
+release	Install dependencies	2026-12-15T14:36:25.7333327Z Collecting pytest-cov==5.0.0 (from -r requirements-dev.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:25.7437314Z   Downloading pytest_cov-5.0.0-py3-none-any.whl.metadata (27 kB)
+release	Install dependencies	2026-12-15T14:36:26.0902992Z Collecting coverage==7.6.1 (from -r requirements-dev.txt (line 9))
+release	Install dependencies	2026-12-15T14:36:26.1009626Z   Downloading coverage-7.6.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (8.3 kB)
+release	Install dependencies	2026-12-15T14:36:26.3492978Z Collecting ruff==0.17.7 (from -r requirements-dev.txt (line 11))
+release	Install dependencies	2026-12-15T14:36:26.3598950Z   Downloading ruff-0.17.7-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (20 kB)
+release	Install dependencies	2026-12-15T14:36:26.3748825Z Collecting mando<0.8,>=0.6 (from radon==6.0.1->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 5))
+release	Install dependencies	2026-12-15T14:36:26.3765306Z   Using cached mando-0.7.1-py2.py3-none-any.whl.metadata (7.4 kB)
+release	Install dependencies	2026-12-15T14:36:26.3821350Z Collecting colorama>=0.4.1 (from radon==6.0.1->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 5))
+release	Install dependencies	2026-12-15T14:36:26.3830714Z   Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+release	Install dependencies	2026-12-15T14:36:26.3951700Z Collecting platformdirs>=2.2.0 (from pylint==3.2.7->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 6))
+release	Install dependencies	2026-12-15T14:36:26.3962212Z   Using cached platformdirs-4.15.1-py3-none-any.whl.metadata (5.7 kB)
+release	Install dependencies	2026-12-15T14:36:26.4108839Z Collecting astroid<=3.3.0-dev0,>=3.2.4 (from pylint==3.2.7->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 6))
+release	Install dependencies	2026-12-15T14:36:26.4119522Z   Using cached astroid-3.2.4-py3-none-any.whl.metadata (4.5 kB)
+release	Install dependencies	2026-12-15T14:36:26.4335451Z Collecting isort!=5.13.0,<6,>=4.2.5 (from pylint==3.2.7->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 6))
+release	Install dependencies	2026-12-15T14:36:26.4346058Z   Using cached isort-5.13.2-py3-none-any.whl.metadata (12 kB)
+release	Install dependencies	2026-12-15T14:36:26.4388899Z Collecting mccabe<0.8,>=0.6 (from pylint==3.2.7->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 6))
+release	Install dependencies	2026-12-15T14:36:26.4398065Z   Using cached mccabe-0.7.0-py2.py3-none-any.whl.metadata (5.0 kB)
+release	Install dependencies	2026-12-15T14:36:26.4478607Z Collecting tomlkit>=0.10.1 (from pylint==3.2.7->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 6))
+release	Install dependencies	2026-12-15T14:36:26.4488223Z   Using cached tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)
+release	Install dependencies	2026-12-15T14:36:26.4807617Z Collecting dill>=0.3.6 (from pylint==3.2.7->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 6))
+release	Install dependencies	2026-12-15T14:36:26.4817537Z   Using cached dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+release	Install dependencies	2026-12-15T14:36:26.5079656Z Collecting PyYAML>=5.3.1 (from bandit==1.7.10->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 7))
+release	Install dependencies	2026-12-15T14:36:26.5091247Z   Using cached pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+release	Install dependencies	2026-12-15T14:36:26.5182445Z Collecting stevedore>=1.20.0 (from bandit==1.7.10->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 7))
+release	Install dependencies	2026-12-15T14:36:26.5191441Z   Using cached stevedore-5.10.0-py3-none-any.whl.metadata (2.3 kB)
+release	Install dependencies	2026-12-15T14:36:26.5383223Z Collecting rich (from bandit==1.7.10->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 7))
+release	Install dependencies	2026-12-15T14:36:26.5393404Z   Using cached rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+release	Install dependencies	2026-12-15T14:36:26.5459688Z Collecting CacheControl>=0.13.0 (from CacheControl[filecache]>=0.13.0->pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.5468967Z   Using cached cachecontrol-0.15.0-py3-none-any.whl.metadata (2.5 kB)
+release	Install dependencies	2026-12-15T14:36:26.5611259Z Collecting cyclonedx-python-lib<8,>=5 (from pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.5621302Z   Using cached cyclonedx_python_lib-7.6.2-py3-none-any.whl.metadata (6.7 kB)
+release	Install dependencies	2026-12-15T14:36:26.5660559Z Collecting html5lib>=1.1 (from pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.5669256Z   Using cached html5lib-1.1-py2.py3-none-any.whl.metadata (16 kB)
+release	Install dependencies	2026-12-15T14:36:26.5739692Z Collecting packaging>=23.0.0 (from pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.5749181Z   Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+release	Install dependencies	2026-12-15T14:36:26.5794980Z Collecting pip-api>=0.0.28 (from pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.5803507Z   Using cached pip_api-0.0.35-py3-none-any.whl.metadata (17 kB)
+release	Install dependencies	2026-12-15T14:36:26.5850367Z Collecting pip-requirements-parser>=32.0.0 (from pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.5859165Z   Using cached pip_requirements_parser-32.0.1-py3-none-any.whl.metadata (9.3 kB)
+release	Install dependencies	2026-12-15T14:36:26.5958469Z Collecting requests>=2.31.0 (from pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.5967812Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+release	Install dependencies	2026-12-15T14:36:26.6024317Z Collecting toml>=0.10 (from pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.6033273Z   Using cached toml-0.10.2-py2.py3-none-any.whl.metadata (7.1 kB)
+release	Install dependencies	2026-12-15T14:36:26.6190232Z Collecting iniconfig (from pytest==8.3.5->-r requirements-dev.txt (line 7))
+release	Install dependencies	2026-12-15T14:36:26.6293847Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+release	Install dependencies	2026-12-15T14:36:26.6470383Z Collecting pluggy<2,>=1.5 (from pytest==8.3.5->-r requirements-dev.txt (line 7))
+release	Install dependencies	2026-12-15T14:36:26.6572064Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+release	Install dependencies	2026-12-15T14:36:26.6722390Z Collecting license-expression<31,>=30 (from cyclonedx-python-lib<8,>=5->pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.6731865Z   Using cached license_expression-30.4.4-py3-none-any.whl.metadata (11 kB)
+release	Install dependencies	2026-12-15T14:36:26.6805971Z Collecting packageurl-python<2,>=0.11 (from cyclonedx-python-lib<8,>=5->pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.6815331Z   Using cached packageurl_python-0.17.6-py3-none-any.whl.metadata (5.1 kB)
+release	Install dependencies	2026-12-15T14:36:26.6883291Z Collecting py-serializable<2.0.0,>=1.1.0 (from cyclonedx-python-lib<8,>=5->pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.6892948Z   Using cached py_serializable-1.1.2-py3-none-any.whl.metadata (4.2 kB)
+release	Install dependencies	2026-12-15T14:36:26.6939582Z Collecting sortedcontainers<3.0.0,>=2.4.0 (from cyclonedx-python-lib<8,>=5->pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.6950089Z   Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+release	Install dependencies	2026-12-15T14:36:26.7004804Z Collecting boolean.py>=4.0 (from license-expression<31,>=30->cyclonedx-python-lib<8,>=5->pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.7014965Z   Using cached boolean_py-5.0-py3-none-any.whl.metadata (2.3 kB)
+release	Install dependencies	2026-12-15T14:36:26.7070745Z Collecting six (from mando<0.8,>=0.6->radon==6.0.1->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 5))
+release	Install dependencies	2026-12-15T14:36:26.7080296Z   Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+release	Install dependencies	2026-12-15T14:36:26.7128822Z Collecting defusedxml<0.8.0,>=0.7.1 (from py-serializable<2.0.0,>=1.1.0->cyclonedx-python-lib<8,>=5->pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.7138941Z   Using cached defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+release	Install dependencies	2026-12-15T14:36:26.7718256Z Collecting msgpack<2.0.0,>=0.5.2 (from CacheControl>=0.13.0->CacheControl[filecache]>=0.13.0->pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.7730172Z   Using cached msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+release	Install dependencies	2026-12-15T14:36:26.7891426Z Collecting filelock>=3.8.0 (from CacheControl[filecache]>=0.13.0->pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.7902030Z   Using cached filelock-4.6.1-py3-none-any.whl.metadata (2.3 kB)
+release	Install dependencies	2026-12-15T14:36:26.7962819Z Collecting webencodings (from html5lib>=1.1->pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.7973305Z   Using cached webencodings-0.6.1-py3-none-any.whl.metadata (3.4 kB)
+release	Install dependencies	2026-12-15T14:36:26.7997974Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from pip-api>=0.0.28->pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8)) (26.3)
+release	Install dependencies	2026-12-15T14:36:26.8113901Z Collecting pyparsing (from pip-requirements-parser>=32.0.0->pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.8123790Z   Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+release	Install dependencies	2026-12-15T14:36:26.9026699Z Collecting charset_normalizer<4,>=2 (from requests>=2.31.0->pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.9037741Z   Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+release	Install dependencies	2026-12-15T14:36:26.9115284Z Collecting idna<4,>=2.5 (from requests>=2.31.0->pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.9124375Z   Using cached idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+release	Install dependencies	2026-12-15T14:36:26.9229028Z Collecting urllib3<3,>=1.26 (from requests>=2.31.0->pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.9238430Z   Using cached urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+release	Install dependencies	2026-12-15T14:36:26.9318672Z Collecting certifi>=2023.5.7 (from requests>=2.31.0->pip-audit==2.7.3->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 8))
+release	Install dependencies	2026-12-15T14:36:26.9327691Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+release	Install dependencies	2026-12-15T14:36:26.9403207Z Collecting markdown-it-py>=2.2.0 (from rich->bandit==1.7.10->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 7))
+release	Install dependencies	2026-12-15T14:36:26.9412113Z   Using cached markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+release	Install dependencies	2026-12-15T14:36:26.9504686Z Collecting pygments<3.0.0,>=2.13.0 (from rich->bandit==1.7.10->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 7))
+release	Install dependencies	2026-12-15T14:36:26.9514138Z   Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+release	Install dependencies	2026-12-15T14:36:26.9553015Z Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->bandit==1.7.10->-r /home/runner/work/hms/hms/requirements-metrics.txt (line 7))
+release	Install dependencies	2026-12-15T14:36:26.9562085Z   Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+release	Install dependencies	2026-12-15T14:36:26.9728435Z Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+release	Install dependencies	2026-12-15T14:36:26.9855037Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+release	Install dependencies	2026-12-15T14:36:27.0095405Z Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+release	Install dependencies	2026-12-15T14:36:27.0231095Z Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl (25 kB)
+release	Install dependencies	2026-12-15T14:36:27.0353955Z Downloading flask_wtf-1.2.2-py3-none-any.whl (12 kB)
+release	Install dependencies	2026-12-15T14:36:27.0476072Z Downloading gunicorn-27.0.1-py3-none-any.whl (263 kB)
+release	Install dependencies	2026-12-15T14:36:27.0684356Z Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+release	Install dependencies	2026-12-15T14:36:27.0810138Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+release	Install dependencies	2026-12-15T14:36:27.0939575Z Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+release	Install dependencies	2026-12-15T14:36:27.1061513Z Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+release	Install dependencies	2026-12-15T14:36:27.1183885Z Downloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.8 MB)
+release	Install dependencies	2026-12-15T14:36:27.1659763Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 106.2 MB/s  0:00:00
+release	Install dependencies	2026-12-15T14:36:27.1763873Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+release	Install dependencies	2026-12-15T14:36:27.1890140Z Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+release	Install dependencies	2026-12-15T14:36:27.2021610Z Downloading wtforms-3.3.2-py3-none-any.whl (172 kB)
+release	Install dependencies	2026-12-15T14:36:27.2056099Z Using cached radon-6.0.1-py2.py3-none-any.whl (52 kB)
+release	Install dependencies	2026-12-15T14:36:27.2066351Z Using cached pylint-3.2.7-py3-none-any.whl (519 kB)
+release	Install dependencies	2026-12-15T14:36:27.2077901Z Using cached bandit-1.7.10-py3-none-any.whl (130 kB)
+release	Install dependencies	2026-12-15T14:36:27.2087690Z Using cached pip_audit-2.7.3-py3-none-any.whl (56 kB)
+release	Install dependencies	2026-12-15T14:36:27.2193292Z Downloading pytest-8.3.5-py3-none-any.whl (343 kB)
+release	Install dependencies	2026-12-15T14:36:27.2458668Z Downloading pytest_cov-5.0.0-py3-none-any.whl (21 kB)
+release	Install dependencies	2026-12-15T14:36:27.2581310Z Downloading coverage-7.6.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (239 kB)
+release	Install dependencies	2026-12-15T14:36:27.2714128Z Downloading ruff-0.17.7-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.7 MB)
+release	Install dependencies	2026-12-15T14:36:27.3471783Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.7/10.7 MB 144.3 MB/s  0:00:00
+release	Install dependencies	2026-12-15T14:36:27.3482678Z Using cached astroid-3.2.4-py3-none-any.whl (276 kB)
+release	Install dependencies	2026-12-15T14:36:27.3492933Z Using cached cyclonedx_python_lib-7.6.2-py3-none-any.whl (361 kB)
+release	Install dependencies	2026-12-15T14:36:27.3504711Z Using cached isort-5.13.2-py3-none-any.whl (92 kB)
+release	Install dependencies	2026-12-15T14:36:27.3511983Z Using cached license_expression-30.4.4-py3-none-any.whl (120 kB)
+release	Install dependencies	2026-12-15T14:36:27.3521996Z Using cached mando-0.7.1-py2.py3-none-any.whl (28 kB)
+release	Install dependencies	2026-12-15T14:36:27.3531530Z Using cached mccabe-0.7.0-py2.py3-none-any.whl (7.3 kB)
+release	Install dependencies	2026-12-15T14:36:27.3540745Z Using cached packageurl_python-0.17.6-py3-none-any.whl (36 kB)
+release	Install dependencies	2026-12-15T14:36:27.3645157Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+release	Install dependencies	2026-12-15T14:36:27.3673430Z Using cached py_serializable-1.1.2-py3-none-any.whl (22 kB)
+release	Install dependencies	2026-12-15T14:36:27.3681842Z Using cached defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+release	Install dependencies	2026-12-15T14:36:27.3690415Z Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+release	Install dependencies	2026-12-15T14:36:27.3698785Z Using cached boolean_py-5.0-py3-none-any.whl (26 kB)
+release	Install dependencies	2026-12-15T14:36:27.3707239Z Using cached cachecontrol-0.15.0-py3-none-any.whl (22 kB)
+release	Install dependencies	2026-12-15T14:36:27.3715885Z Using cached msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (475 kB)
+release	Install dependencies	2026-12-15T14:36:27.3725582Z Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+release	Install dependencies	2026-12-15T14:36:27.3733491Z Using cached dill-0.4.1-py3-none-any.whl (120 kB)
+release	Install dependencies	2026-12-15T14:36:27.3742111Z Using cached filelock-4.6.1-py3-none-any.whl (250 kB)
+release	Install dependencies	2026-12-15T14:36:27.3751150Z Using cached html5lib-1.1-py2.py3-none-any.whl (112 kB)
+release	Install dependencies	2026-12-15T14:36:27.3759670Z Using cached packaging-26.4-py3-none-any.whl (140 kB)
+release	Install dependencies	2026-12-15T14:36:27.3768441Z Using cached pip_api-0.0.35-py3-none-any.whl (123 kB)
+release	Install dependencies	2026-12-15T14:36:27.3777183Z Using cached pip_requirements_parser-32.0.1-py3-none-any.whl (35 kB)
+release	Install dependencies	2026-12-15T14:36:27.3785394Z Using cached platformdirs-4.15.1-py3-none-any.whl (95 kB)
+release	Install dependencies	2026-12-15T14:36:27.3794304Z Using cached pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)
+release	Install dependencies	2026-12-15T14:36:27.3805619Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+release	Install dependencies	2026-12-15T14:36:27.3814237Z Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+release	Install dependencies	2026-12-15T14:36:27.3823023Z Using cached idna-3.22-py3-none-any.whl (70 kB)
+release	Install dependencies	2026-12-15T14:36:27.3831402Z Using cached urllib3-2.8.1-py3-none-any.whl (137 kB)
+release	Install dependencies	2026-12-15T14:36:27.3840001Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+release	Install dependencies	2026-12-15T14:36:27.3848703Z Using cached rich-15.0.0-py3-none-any.whl (310 kB)
+release	Install dependencies	2026-12-15T14:36:27.3858062Z Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+release	Install dependencies	2026-12-15T14:36:27.3872954Z Using cached markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+release	Install dependencies	2026-12-15T14:36:27.3881731Z Using cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+release	Install dependencies	2026-12-15T14:36:27.3890051Z Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+release	Install dependencies	2026-12-15T14:36:27.3898162Z Using cached stevedore-5.10.0-py3-none-any.whl (56 kB)
+release	Install dependencies	2026-12-15T14:36:27.3906420Z Using cached toml-0.10.2-py2.py3-none-any.whl (16 kB)
+release	Install dependencies	2026-12-15T14:36:27.3914446Z Using cached tomlkit-0.15.3-py3-none-any.whl (55 kB)
+release	Install dependencies	2026-12-15T14:36:27.4019054Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+release	Install dependencies	2026-12-15T14:36:27.4046053Z Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+release	Install dependencies	2026-12-15T14:36:27.4054980Z Using cached webencodings-0.6.1-py3-none-any.whl (8.7 kB)
+release	Install dependencies	2026-12-15T14:36:27.6432197Z Installing collected packages: sortedcontainers, boolean.py, webencodings, urllib3, typing_extensions, tomlkit, toml, stevedore, six, ruff, PyYAML, python-dotenv, pyparsing, pygments, pluggy, platformdirs, pip-api, packaging, packageurl-python, msgpack, mdurl, mccabe, MarkupSafe, license-expression, itsdangerous, isort, iniconfig, idna, gunicorn, filelock, dill, defusedxml, coverage, colorama, click, charset_normalizer, certifi, blinker, astroid, WTForms, Werkzeug, SQLAlchemy, requests, pytest, pylint, py-serializable, pip-requirements-parser, markdown-it-py, mando, Jinja2, html5lib, rich, radon, pytest-cov, Flask, cyclonedx-python-lib, CacheControl, Flask-WTF, Flask-SQLAlchemy, bandit, pip-audit
+release	Install dependencies	2026-12-15T14:36:32.4686804Z 
+release	Install dependencies	2026-12-15T14:36:32.4726374Z Successfully installed CacheControl-0.15.0 Flask-3.1.3 Flask-SQLAlchemy-3.1.1 Flask-WTF-1.2.2 Jinja2-3.1.6 MarkupSafe-3.0.4 PyYAML-6.0.5 SQLAlchemy-2.1.10 WTForms-3.3.2 Werkzeug-3.1.9 astroid-3.2.4 bandit-1.7.10 blinker-1.9.0 boolean.py-5.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 colorama-0.4.6 coverage-7.6.1 cyclonedx-python-lib-7.6.2 defusedxml-0.7.1 dill-0.4.1 filelock-4.6.1 gunicorn-27.0.1 html5lib-1.1 idna-3.22 iniconfig-2.3.1 isort-5.13.2 itsdangerous-2.2.0 license-expression-30.4.4 mando-0.7.1 markdown-it-py-4.3.0 mccabe-0.7.0 mdurl-0.1.2 msgpack-1.2.4 packageurl-python-0.17.6 packaging-26.4 pip-api-0.0.35 pip-audit-2.7.3 pip-requirements-parser-32.0.1 platformdirs-4.15.1 pluggy-1.7.0 py-serializable-1.1.2 pygments-2.21.0 pylint-3.2.7 pyparsing-3.3.3 pytest-8.3.5 pytest-cov-5.0.0 python-dotenv-1.2.4 radon-6.0.1 requests-2.34.2 rich-15.0.0 ruff-0.17.7 six-1.17.0 sortedcontainers-2.4.0 stevedore-5.10.0 toml-0.10.2 tomlkit-0.15.3 typing_extensions-4.16.0 urllib3-2.8.1 webencodings-0.6.1
+release	Install dependencies	2026-12-15T14:36:32.4735204Z 
+release	Install dependencies	2026-12-15T14:36:32.4735797Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+release	Install dependencies	2026-12-15T14:36:32.4736198Z [notice] To update, run: pip install --upgrade pip
+release	Tests	﻿2026-12-15T14:36:32.6974375Z ##[group]Run python -m pytest -q
+release	Tests	2026-12-15T14:36:32.6974663Z ^[[36;1mpython -m pytest -q^[[0m
+release	Tests	2026-12-15T14:36:32.7013898Z shell: /usr/bin/bash -e {0}
+release	Tests	2026-12-15T14:36:32.7014275Z env:
+release	Tests	2026-12-15T14:36:32.7014498Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Tests	2026-12-15T14:36:32.7014852Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+release	Tests	2026-12-15T14:36:32.7015196Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Tests	2026-12-15T14:36:32.7015497Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Tests	2026-12-15T14:36:32.7015791Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Tests	2026-12-15T14:36:32.7016085Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+release	Tests	2026-12-15T14:36:32.7016348Z ##[endgroup]
+release	Tests	2026-12-15T14:36:41.7121782Z ........................................................................ [ 31%]
+release	Tests	2026-12-15T14:36:44.9382401Z ........................................................................ [ 62%]
+release	Tests	2026-12-15T14:36:52.4364804Z ........................................................................ [ 93%]
+release	Tests	2026-12-15T14:36:55.5020098Z ..............                                                           [100%]
+release	Tests	2026-12-15T14:36:55.5020670Z =============================== warnings summary ===============================
+release	Tests	2026-12-15T14:36:55.5020979Z tests/test_access_control.py: 1 warning
+release	Tests	2026-12-15T14:36:55.5021222Z tests/test_known_bugs.py: 3 warnings
+release	Tests	2026-12-15T14:36:55.5021445Z tests/test_patients.py: 21 warnings
+release	Tests	2026-12-15T14:36:55.5022164Z   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/wtforms/fields/core.py:427: DeprecationWarning: Passing SelectField choices as tuples is deprecated and will be removed in wtforms 3.4. Please use SelectChoice instead.
+release	Tests	2026-12-15T14:36:55.5022931Z     return self.field_class(*self.args, **kw)
+release	Tests	2026-12-15T14:36:55.5023090Z 
+release	Tests	2026-12-15T14:36:55.5023323Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+release	Tests	2026-12-15T14:36:55.5023672Z 230 passed, 25 warnings in 20.62s
+release	Publish GitHub Release	﻿2026-12-15T14:36:55.6562906Z ##[group]Run gh release create "$GITHUB_REF_NAME" --verify-tag --title "HMS $GITHUB_REF_NAME" --notes-file release-notes.md
+release	Publish GitHub Release	2026-12-15T14:36:55.6563573Z ^[[36;1mgh release create "$GITHUB_REF_NAME" --verify-tag --title "HMS $GITHUB_REF_NAME" --notes-file release-notes.md^[[0m
+release	Publish GitHub Release	2026-12-15T14:36:55.6603361Z shell: /usr/bin/bash -e {0}
+release	Publish GitHub Release	2026-12-15T14:36:55.6603576Z env:
+release	Publish GitHub Release	2026-12-15T14:36:55.6603801Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Publish GitHub Release	2026-12-15T14:36:55.6604332Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+release	Publish GitHub Release	2026-12-15T14:36:55.6604667Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Publish GitHub Release	2026-12-15T14:36:55.6604966Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Publish GitHub Release	2026-12-15T14:36:55.6605268Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+release	Publish GitHub Release	2026-12-15T14:36:55.6605657Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+release	Publish GitHub Release	2026-12-15T14:36:55.6608070Z   GH_TOKEN: ***
+release	Publish GitHub Release	2026-12-15T14:36:55.6608259Z ##[endgroup]
+release	Publish GitHub Release	2026-12-15T14:36:56.6166039Z https://github.com/Joopenzie/hms/releases/tag/v2.0.0
+release	Post Run actions/setup-python@v7	﻿2026-12-15T14:36:56.6287635Z Post job cleanup.
+release	Post Run actions/setup-python@v7	2026-12-15T14:36:56.7240887Z Cache hit occurred on the primary key setup-python-Linux-x64-24.04-Ubuntu-python-3.12.16-pip-9295bd3e71b72d7244af5263e46845e086adb88d275758998200e5f870e04f8c, not saving cache.
+release	Post Run actions/checkout@v7	﻿2026-12-15T14:36:56.7372038Z Post job cleanup.
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8118585Z [command]/usr/bin/git version
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8168022Z git version 2.56.1
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8197896Z Temporarily overriding HOME='/home/runner/work/_temp/619b50ad-45af-4a14-bb66-3e86e6de3e2f' before making global git config changes
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8198970Z Adding repository directory to the temporary git global config as a safe directory
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8201698Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hms/hms
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8236479Z Removing SSH command configuration
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8242447Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8278609Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8507229Z Removing HTTP extra header
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8511906Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8557986Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8793871Z Removing includeIf entries pointing to credentials config files
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8801047Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8839648Z includeif.gitdir:/home/runner/work/hms/hms/.git.path
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8840434Z includeif.gitdir:/home/runner/work/hms/hms/.git/worktrees/*.path
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8840959Z includeif.gitdir:/github/workspace/.git.path
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8841470Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8848291Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hms/hms/.git.path
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8884303Z /home/runner/work/_temp/git-credentials-953851d7-9842-4972-9512-f41110fd6217.config
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8896779Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hms/hms/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-953851d7\-9842\-4972\-9512\-f41110fd6217\.config
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8954425Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hms/hms/.git/worktrees/*.path
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.8996418Z /home/runner/work/_temp/git-credentials-953851d7-9842-4972-9512-f41110fd6217.config
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.9016175Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hms/hms/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-953851d7\-9842\-4972\-9512\-f41110fd6217\.config
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.9054356Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.9086349Z /github/runner_temp/git-credentials-953851d7-9842-4972-9512-f41110fd6217.config
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.9094229Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-953851d7\-9842\-4972\-9512\-f41110fd6217\.config
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.9199629Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.9234249Z /github/runner_temp/git-credentials-953851d7-9842-4972-9512-f41110fd6217.config
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.9243452Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-953851d7\-9842\-4972\-9512\-f41110fd6217\.config
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.9298834Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+release	Post Run actions/checkout@v7	2026-12-15T14:36:56.9534929Z Removing credentials config '/home/runner/work/_temp/git-credentials-953851d7-9842-4972-9512-f41110fd6217.config'
+release	Complete job	﻿2026-12-15T14:36:56.9684142Z Cleaning up orphan processes

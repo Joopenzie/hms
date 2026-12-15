@@ -1,0 +1,14 @@
+date:        2026-12-15T14:38:00Z
+commit:      1ab3a68e4f4ce1cc5041c019a501ea1dc53a3fe4
+describe:    v2.0.0-1-g1ab3a68
+layout:      target (source: hms)
+python:      Python 3.12.10
+tools:
+  astroid==3.2.4
+  bandit==1.7.10
+  coverage==7.6.1
+  pip_audit==2.7.3
+  pylint==3.2.7
+  pytest==8.3.5
+  pytest-cov==5.0.0
+  radon==6.0.1

@@ -1,0 +1,16 @@
+radon_cc: exit 0
+radon_cc_json: exit 0
+radon_mi: exit 0
+radon_mi_json: exit 0
+radon_raw: exit 0
+radon_raw_json: exit 0
+pylint: exit 30
+pylint_json: exit 30
+pylint_adjusted: exit 30
+pylint_adjusted_json: exit 30
+bandit_txt: exit 1
+bandit_json: exit 1
+pip_audit: exit 0
+pip_audit_json: exit 0
+pytest: exit 0
+summary: exit 0

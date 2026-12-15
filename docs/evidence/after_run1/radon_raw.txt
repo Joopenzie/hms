@@ -1,0 +1,276 @@
+hms\cli.py
+    LOC: 211
+    LLOC: 130
+    SLOC: 136
+    Comments: 10
+    Single comments: 13
+    Multi: 19
+    Blank: 43
+    - Comment Stats
+        (C % L): 5%
+        (C % S): 7%
+        (C + M % L): 14%
+hms\config.py
+    LOC: 106
+    LLOC: 61
+    SLOC: 60
+    Comments: 0
+    Single comments: 2
+    Multi: 14
+    Blank: 30
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 13%
+hms\extensions.py
+    LOC: 13
+    LLOC: 5
+    SLOC: 4
+    Comments: 2
+    Single comments: 2
+    Multi: 4
+    Blank: 3
+    - Comment Stats
+        (C % L): 15%
+        (C % S): 50%
+        (C + M % L): 46%
+hms\forms.py
+    LOC: 222
+    LLOC: 110
+    SLOC: 166
+    Comments: 16
+    Single comments: 15
+    Multi: 4
+    Blank: 37
+    - Comment Stats
+        (C % L): 7%
+        (C % S): 10%
+        (C + M % L): 9%
+hms\models.py
+    LOC: 103
+    LLOC: 67
+    SLOC: 66
+    Comments: 11
+    Single comments: 12
+    Multi: 0
+    Blank: 25
+    - Comment Stats
+        (C % L): 11%
+        (C % S): 17%
+        (C + M % L): 11%
+hms\queries.py
+    LOC: 17
+    LLOC: 10
+    SLOC: 10
+    Comments: 0
+    Single comments: 1
+    Multi: 2
+    Blank: 4
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 12%
+hms\__init__.py
+    LOC: 54
+    LLOC: 28
+    SLOC: 25
+    Comments: 3
+    Single comments: 3
+    Multi: 12
+    Blank: 14
+    - Comment Stats
+        (C % L): 6%
+        (C % S): 12%
+        (C + M % L): 28%
+hms\auth\decorators.py
+    LOC: 48
+    LLOC: 29
+    SLOC: 25
+    Comments: 1
+    Single comments: 3
+    Multi: 5
+    Blank: 15
+    - Comment Stats
+        (C % L): 2%
+        (C % S): 4%
+        (C + M % L): 12%
+hms\auth\routes.py
+    LOC: 57
+    LLOC: 42
+    SLOC: 40
+    Comments: 3
+    Single comments: 3
+    Multi: 3
+    Blank: 11
+    - Comment Stats
+        (C % L): 5%
+        (C % S): 8%
+        (C + M % L): 11%
+hms\auth\__init__.py
+    LOC: 5
+    LLOC: 3
+    SLOC: 2
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 2
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+hms\billing\routes.py
+    LOC: 70
+    LLOC: 42
+    SLOC: 58
+    Comments: 3
+    Single comments: 5
+    Multi: 0
+    Blank: 7
+    - Comment Stats
+        (C % L): 4%
+        (C % S): 5%
+        (C + M % L): 4%
+hms\billing\services.py
+    LOC: 50
+    LLOC: 34
+    SLOC: 30
+    Comments: 1
+    Single comments: 4
+    Multi: 4
+    Blank: 12
+    - Comment Stats
+        (C % L): 2%
+        (C % S): 3%
+        (C + M % L): 10%
+hms\billing\__init__.py
+    LOC: 5
+    LLOC: 3
+    SLOC: 2
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 2
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+hms\diagnostics\routes.py
+    LOC: 89
+    LLOC: 66
+    SLOC: 69
+    Comments: 6
+    Single comments: 5
+    Multi: 4
+    Blank: 11
+    - Comment Stats
+        (C % L): 7%
+        (C % S): 9%
+        (C + M % L): 11%
+hms\diagnostics\__init__.py
+    LOC: 5
+    LLOC: 3
+    SLOC: 2
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 2
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+hms\ops\routes.py
+    LOC: 23
+    LLOC: 14
+    SLOC: 13
+    Comments: 1
+    Single comments: 1
+    Multi: 3
+    Blank: 6
+    - Comment Stats
+        (C % L): 4%
+        (C % S): 8%
+        (C + M % L): 17%
+hms\ops\__init__.py
+    LOC: 5
+    LLOC: 3
+    SLOC: 2
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 2
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+hms\patients\routes.py
+    LOC: 177
+    LLOC: 113
+    SLOC: 136
+    Comments: 10
+    Single comments: 11
+    Multi: 4
+    Blank: 26
+    - Comment Stats
+        (C % L): 6%
+        (C % S): 7%
+        (C + M % L): 8%
+hms\patients\services.py
+    LOC: 25
+    LLOC: 10
+    SLOC: 12
+    Comments: 0
+    Single comments: 0
+    Multi: 8
+    Blank: 5
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 32%
+hms\patients\__init__.py
+    LOC: 5
+    LLOC: 3
+    SLOC: 2
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 2
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+hms\pharmacy\routes.py
+    LOC: 109
+    LLOC: 82
+    SLOC: 85
+    Comments: 10
+    Single comments: 9
+    Multi: 4
+    Blank: 11
+    - Comment Stats
+        (C % L): 9%
+        (C % S): 12%
+        (C + M % L): 13%
+hms\pharmacy\__init__.py
+    LOC: 5
+    LLOC: 3
+    SLOC: 2
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 2
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+** Total **
+    LOC: 1404
+    LLOC: 861
+    SLOC: 947
+    Comments: 77
+    Single comments: 95
+    Multi: 90
+    Blank: 272
+    - Comment Stats
+        (C % L): 5%
+        (C % S): 8%
+        (C + M % L): 12%
