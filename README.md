@@ -95,7 +95,7 @@ means restoring the backup: see [`docs/rollback.md`](docs/rollback.md).
 
 ```sh
 pip install -r requirements-dev.txt
-python -m pytest                          # 240 tests (CI fails under 90 % coverage)
+python -m pytest                          # full suite (CI fails under 90 % coverage)
 ruff check . && ruff format --check .     # lint and format
 bash scripts/mutation_smoke.sh python     # 6 injected bugs, all must be caught
 bash scripts/metrics.sh docs/evidence/after python    # radon, pylint, bandit, pip-audit, coverage
